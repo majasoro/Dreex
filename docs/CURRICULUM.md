@@ -18,3 +18,7 @@ Cada unidad tiene un banco de producción con rúbrica. Las diez son pilotos en 
 ## Objetivo de producción
 
 Ocho subniveles, 200 unidades, 4.000 ejercicios y 2.000 preguntas adicionales de evaluación. El objetivo también incluye 200 actividades de cada una de escucha, oralidad y escritura, 200 lecturas, 300 phrasal verbs, 500 colocaciones, 150 modismos, 300 familias léxicas, ocho evaluaciones de subnivel, diez simulacros B2, 40 proyectos y diez módulos de inglés profesional. La fase actual comprueba el motor con cinco unidades. Cada incremento se publicará al cumplir criterios editoriales y pedagógicos.
+
+## Unidades de referencia conservadas
+
+Present Simple, Present Perfect vs. Past Simple y Argumentation, Concession and Hedging conservan sus IDs y estado Review. Se añadieron muestras específicas de lectura y escucha para evaluación independiente, ejercicios de orden, selección múltiple y emparejamiento. El flujo oral y el escrito usan tareas separadas. Las muestras incluidas usan voz sintética identificada; las grabaciones y la validación docente corresponden al siguiente hito.

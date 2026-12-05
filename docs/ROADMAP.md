@@ -19,3 +19,9 @@ Esta fase añade cinco unidades en revisión y verifica el ciclo de evidencia co
 2. Diez referencias en **Review** y flujo de evaluación humana para texto o grabación, integrado con la administración local.
 3. Pruebas de autorización, aislamiento y revisión; verificación real de foco, teclado y vista móvil.
 4. Siguiente hito: revisión independiente con docentes, calibración de mínimos y bancos inéditos, grabación académica y verificación cruzada de accesibilidad. No se planifica producir las 200 unidades antes de aprobar ese hito.
+
+## Cierre técnico de Alpha 0.5
+
+Se completa la conexión de Studio, las transiciones editoriales, el catálogo y las revisiones históricas. También se integran la orientación del grafo, la reevaluación, el ciclo de corrección y la configuración privada de Codespaces. La publicación se verifica con datos de prueba.
+
+Queda pendiente la validación académica independiente de las tres unidades, sus grabaciones, la nivelación de los nodos restantes y una prueba de despliegue en un Codespace real. Estos pasos preceden a la producción masiva.

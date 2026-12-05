@@ -185,6 +185,7 @@ try {
     picker.dispatchEvent(new Event('change'));
   })()`);
   await until(() => evaluate('document.querySelector("#studioSource").value.includes("en-alpha-present-simple")'));
+  await until(() => evaluate('document.querySelector("#studioRender details")?.textContent.includes("¿Quién") || document.querySelector("#studioRender").textContent.includes("productionWriting")'));
   await evaluate('document.querySelector("#studioForm").requestSubmit(document.querySelector("#studioForm button[type=submit]"))');
   await until(() => evaluate('document.querySelector("#studioStatus").textContent.includes("Versión 1 guardada.")'));
   console.log('Navegador real: Academic Studio abre capítulos y guarda una revisión versionada.');

@@ -53,3 +53,17 @@ Las pruebas verifican la matriz, los currículos histórico y piloto, el motor d
 La **Academia piloto** tiene diez unidades. Si agotas las formas iniciales de evaluación o transferencia, abre **Práctica correctiva** para volver a intentarlo. El calendario distingue las próximas fechas, los repasos vencidos y el refuerzo. Con el servidor local, las tareas abiertas pueden enviarse desde la academia y revisarse en **Administración → Entregas para revisión**. La tarea oral admite una grabación WAV, WebM, M4A u Ogg de hasta 1 MB.
 
 Para verificar teclado y móvil en un navegador real ejecuta `node qa/browser.mjs`. Usa Brave de forma predeterminada en macOS o indica el ejecutable de un navegador Chromium con `DREEX_BROWSER`. La prueba crea su propio servidor, cuentas y perfil de navegador temporales.
+
+## Academic Studio y conclusión de Alpha 0.5
+
+En **Administración → Academic Studio** edita capítulos, bancos, rúbricas, referencias y transcripciones. Adjunta grabaciones por separado para la unidad y su evaluación. Las versiones Draft y Review quedan fuera del catálogo. Para publicar se requiere una revisión académica nueva, evidencia de los cuatro controles y una aprobación de una cuenta revisora distinta del autor. El administrador publica el manuscrito validado sin editarlo. El aula conserva las evidencias de las revisiones anteriores.
+
+Para habilitar un revisor, la persona designada debe tener una cuenta de estudiante activa en el servidor. Desde la terminal del servidor, ejecuta `node server/grant-reviewer.mjs correo-del-revisor@example.com`. Su sesión anterior se invalida y al volver a entrar tendrá acceso a Academic Studio con permisos de revisión. Los datos y grabaciones se guardan fuera del repositorio.
+
+## GitHub Codespaces
+
+1. Crea o reconstruye el Codespace desde la rama del proyecto para cargar [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json). El contenedor usa Node.js 22 y reenvía el puerto 8000.
+2. Ejecuta `node server/http.mjs`. En **Ports**, verifica que el puerto 8000 indique **Private** y abre la URL HTTPS reenviada. GitHub reenvía los puertos como privados de forma predeterminada. El servidor valida el nombre exacto del Codespace, el puerto y el origen, y usa cookies seguras en el acceso HTTPS. [Puertos en Codespaces](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace) · [Visibilidad y seguridad](https://docs.github.com/en/codespaces/reference/security-in-github-codespaces)
+3. Usa el flujo normal para crear una cuenta de estudiante. Si el almacén privado de ese entorno es nuevo, crea su primer administrador con la herramienta de administración descrita arriba. Las cuentas del servidor local y el almacenamiento del navegador no se trasladan automáticamente a otro origen.
+
+En localhost, ejecuta el mismo comando y abre `http://localhost:8000`. Para verificar usa `node --test` y `node qa/browser.mjs`. La suite simula el proxy de Codespaces en localhost; el despliegue real en GitHub sigue pendiente de una prueba en un Codespace.

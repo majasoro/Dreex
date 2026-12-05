@@ -17,3 +17,11 @@ La escritura, conversación y mediación requieren juicios sobre cumplimiento, a
 La política expone `recognition`, `mastery`, `minimumEvidence`, `intervals`, `retryDays` y `reuseDays`. El mínimo inicial es un reactivo cerrado por forma. Sigue siendo una decisión del piloto por su tamaño, y una forma que no alcanza el mínimo configurado no acredita dominio. Tras dos fallos se exige práctica correctiva sin ayudas y se elige una variante inédita antes de volver a utilizar formas. La reutilización espera el intervalo configurado.
 
 La escritura se valora en relación con el encargo, la organización y el uso del idioma según su rúbrica. La producción oral exige una grabación y añade un criterio de inteligibilidad en su tarea piloto. El revisor selecciona **logrado**, **parcial** o **por revisar** por criterio y escribe retroalimentación. El servidor vincula la valoración con el revisor autenticado, fecha y revisión académica de la unidad. Una entrega pendiente no acredita la habilidad. Una valoración humana puede sumar evidencia independiente en esa tarea; los resultados no se convierten en nivel global MCER.
+
+## Reglas al cierre de Alpha 0.5
+
+La política separa los mínimos por fase de los de habilidad. Evaluación, transferencia, suficiencia, reevaluación y repaso usan mínimos separados en las unidades de referencia. La acreditación por habilidad exige dos o más muestras distintas, según la política aplicable. La ruta de unidad de pilotos históricos conserva su compatibilidad de navegación y se muestra como ruta de práctica; no acredita por sí misma una habilidad.
+
+El máximo histórico, la evidencia reciente y el riesgo de olvido se muestran por separado. La reevaluación usa un banco alternativo transcurrido el intervalo y respeta los prerrequisitos disponibles. El audio con transcripción consultada cuenta como lectura, y los reactivos gramaticales no acreditan habilidades productivas.
+
+Cada reentrega conserva el vínculo a la entrega anterior, su rúbrica, fechas y valoración. La recomendación identifica la tarea oral o escrita que debe corregirse. Se mantiene pendiente hasta la revisión humana. Los resultados internos no son certificación.

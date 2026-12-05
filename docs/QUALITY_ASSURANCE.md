@@ -22,3 +22,9 @@ Las pruebas automatizadas verifican consistencia del catálogo, ciclos, vínculo
 Las credenciales, los progresos y las entregas se mantienen fuera de los archivos públicos de la app. El servidor usa una lista de archivos servidos y nunca publica cuentas ni datos de revisión. Las rutas de audio comprueban dueño o rol. Las escrituras exigen el mismo origen; la autorización se comprueba después de procesar cuerpos asíncronos. El registro, recuperación y entregas tienen límites además del límite de inicio de sesión. Los mensajes de la cola se renderizan como texto.
 
 La autenticación y los límites están diseñados para el servidor local. El inicio de sesión distingue una cuenta inexistente para conservar la migración desde modo estático. El progreso previo se mantiene ligado a navegador y origen; el administrador no obtiene acceso al almacenamiento de progreso. Para recuperación conserva una copia privada del directorio de datos del servidor y del perfil de navegador. Una instalación en red requiere HTTPS, verificación de correo y controles de operación revisados antes de exponerla.
+
+## Cierre técnico de Alpha 0.5
+
+Las pruebas cubren las transiciones con roles separados, el rechazo de publicar contenido cambiado o incompleto, el acceso privado al audio, la selección de revisión publicada, la consulta de evidencias anteriores y el rechazo de orígenes ajenos. La suite de navegador usa perfiles y cuentas desechables para verificar el catálogo publicado y productionWriting.
+
+Se valida el proxy de Codespaces por simulación HTTP, incluidos origen exacto, cabeceras de reenvío y atributo Secure. No se inició un Codespace real. Las unidades existentes no se publicaron ni se declararon validadas académicamente.

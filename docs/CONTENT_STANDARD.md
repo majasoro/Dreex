@@ -19,3 +19,7 @@ Los bancos de esta fase usan preguntas cerradas, texto, corrección, transformac
 Las diez unidades abarcan A1.1, A1.2, A2.1, A2.2, B1.1, B1.2, B2.1 y B2.2. Los bancos de diagnóstico, práctica, evaluación, transferencia, recuperación y retención tienen consignas distintas. La práctica correctiva puede ofrecer pistas; para reabrir la evaluación debe superarse sin usarlas. Los cambios preservan IDs de los ejercicios históricos. El audio reproducido por síntesis se indica en la interfaz. La transcripción sigue disponible como apoyo accesible y cambia el tipo de evidencia.
 
 Toda unidad permanece en **Review** hasta comprobar lenguaje, objetivos, accesibilidad, condiciones de escucha y rúbricas. La fuente académica se registra como referencia; el texto y los reactivos son originales.
+
+## Publicación editorial
+
+Draft y Review son versiones privadas de edición. Validated exige un manuscrito Review de otro autor y evidencia registrada en los cuatro controles. Published exige ese mismo manuscrito validado, una revisión académica nueva, bancos suficientes, capítulos, rúbricas de Speaking y Writing, una grabación de lección y una grabación independiente cuando la evaluación tiene escucha. Antes de publicar se valida el vínculo curricular. Las tres unidades de referencia incluidas siguen en Review.

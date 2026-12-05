@@ -52,8 +52,36 @@ function preview(unit) {
       area.append(table);
     }
   }
-  const items = Object.entries(unit.banks ?? {}).map(([key, rows]) => key + ': ' + (Array.isArray(rows) ? rows.length : 0));
-  area.append(studioNode('p', 'Bancos de actividades: ' + items.join(' · ')));
+  for (const [bank, rows] of Object.entries(unit.banks ?? {})) {
+    if (!Array.isArray(rows) || !rows.length) continue;
+    const details = studioNode('details');
+    details.append(studioNode('summary', bank + ' · ' + rows.length));
+    const list = studioNode('ol');
+    for (const row of rows) {
+      const entry = studioNode('li', row.prompt);
+      if (Array.isArray(row.options)) {
+        const choices = studioNode('ul');
+        for (const option of row.options) choices.append(studioNode('li', option.label));
+        entry.append(choices);
+      }
+      if (Array.isArray(row.rubric)) {
+        const rubric = studioNode('ul');
+        for (const criterion of row.rubric) rubric.append(studioNode('li', criterion));
+        entry.append(rubric);
+      }
+      list.append(entry);
+    }
+    details.append(list);
+    area.append(details);
+  }
+  if (unit.listening) area.append(studioNode('h4', 'Transcripción base'), studioNode('p', unit.listening));
+  if (unit.stimuli?.assessment?.listening) area.append(studioNode('h4', 'Transcripción de evaluación'),
+    studioNode('p', unit.stimuli.assessment.listening));
+  if (unit.sourceLinks?.length) {
+    const sources = studioNode('ul');
+    for (const link of unit.sourceLinks) sources.append(studioNode('li', link.label + ' · ' + link.url));
+    area.append(studioNode('h4', 'Referencias adicionales'), sources);
+  }
   studioElements.playback.replaceChildren();
   for (const [label, asset] of [['Lección', unit.audioAsset], ['Evaluación', unit.stimuli?.assessment?.audioAsset]]) {
     if (!/^[a-f0-9]{32}$/.test(asset ?? '')) continue;
