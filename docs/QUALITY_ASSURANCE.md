@@ -14,7 +14,7 @@ Las pruebas automatizadas verifican consistencia del catálogo, ciclos, vínculo
 ## Verificación del motor 2.0
 
 - `node --test` ejecuta pruebas unitarias y de integración, incluidos casos de historial, reintentos, suficiencia, evidencia por competencia, entregas, autorización y aislamiento.
-- `node qa/browser.mjs` ejecuta controles en Brave o Chromium con un perfil efímero, servidor en loopback y datos de prueba independientes. La variable `DREEX_BROWSER` permite elegir el ejecutable. Comprueba navegación, teclado, foco y vista de 390 px.
+- `node qa/browser.mjs` ejecuta controles en Brave o Chromium con un perfil efímero, servidor en loopback y datos de prueba independientes. La variable `DREEX_BROWSER` permite elegir el ejecutable. Comprueba navegación, teclado, foco y vista de 390 px. También registra una cuenta de prueba, verifica que su entrega escrita quede pendiente, la revisa con otra cuenta de administrador y vuelve al perfil del estudiante para comprobar la rúbrica y el estado de escritura.
 - La revisión docente, validación de niveles, grabaciones académicas y pruebas con lectores de pantalla siguen siendo criterios externos. Consultar los resultados ejecutados en [STATUS.md](STATUS.md).
 
 ## Auditoría de seguridad

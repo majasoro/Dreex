@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createDreexServer } from '../server/http.mjs';
-import { token } from '../server/accounts.mjs';
+import { accountStore, passwordFields, token } from '../server/accounts.mjs';
 
 const executable = process.env.DREEX_BROWSER ??
   '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser';
@@ -26,7 +26,11 @@ async function until(operation) {
 }
 
 try {
-  server = createDreexServer({ directory: join(root, 'server') });
+  const directory = join(root, 'server');
+  server = createDreexServer({ directory });
+  const adminPassword = token(16);
+  accountStore(directory).create({ email: 'reviewer@example.test', name: 'Revisor de prueba', role: 'admin',
+    disabled: false, version: 0, ...await passwordFields(adminPassword) });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const origin = 'http://127.0.0.1:' + server.address().port;
@@ -122,6 +126,64 @@ try {
   assert.equal(await evaluate('Boolean(document.querySelector("#sidebar.open"))'), false);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true);
   console.log('Navegador real: registro, navegación de academia, teclado y foco, menú y ancho a 390 px.');
+
+  await cdp('Emulation.clearDeviceMetricsOverride');
+  async function openUnit() {
+    await exists('#accountLink[data-go="account"]');
+    await click('#nav [data-go="learning"]');
+    const unit = '[data-learning-unit="en-a11-town-services"]:not([data-learning-phase])';
+    await exists(unit);
+    await click(unit);
+  }
+  async function leaveSession() {
+    await click('#accountLink');
+    await exists('#signOut');
+    await click('#signOut');
+    await exists('#accountLink[data-go="access"]');
+  }
+  async function login(email, passphrase) {
+    await click('#accountLink[data-go="access"]');
+    await exists('#accountForm');
+    await evaluate(`(() => {
+      const form = document.querySelector('#accountForm');
+      form.elements.email.value = ${JSON.stringify(email)};
+      form.elements.password.value = ${JSON.stringify(passphrase)};
+      form.requestSubmit();
+    })()`);
+    await exists('#accountLink[data-go="account"]');
+  }
+  await openUnit();
+  await click('[data-learning-phase="intro"]');
+  await evaluate('document.querySelector("[data-pedagogy-phase=intro]").requestSubmit()');
+  await exists('[data-learning-phase="production"]');
+  await click('[data-learning-phase="production"]');
+  await evaluate(`(() => {
+    const form = document.querySelector('[data-pedagogy-phase="production"]');
+    form.querySelector('textarea').value = 'There is a pharmacy by the market. There are two cafés next to it.';
+    form.requestSubmit();
+  })()`);
+  await until(() => evaluate('document.body.innerText.includes("Entrega enviada al servidor.")'));
+  assert.equal(await evaluate('document.querySelector("#app").textContent.includes("Writing · Sin evaluar · 1 pendiente(s)")'), true);
+  await leaveSession();
+  await login('reviewer@example.test', adminPassword);
+  await click('#adminLink:not([hidden])');
+  await exists('#reviewQueue form');
+  await evaluate(`(() => {
+    const form = document.querySelector('#reviewQueue form');
+    for (const rating of form.querySelectorAll('select')) rating.value = 'logrado';
+    form.querySelector('textarea').value = 'La respuesta describe dos lugares y usa las formas singular y plural.';
+    form.requestSubmit();
+  })()`);
+  await until(() => evaluate('document.querySelector("#reviewStatus").textContent === "Revisión guardada."'));
+  await cdp('Page.navigate', { url: origin });
+  await exists('#adminLink:not([hidden])');
+  await leaveSession();
+  await login('browser@example.test', password);
+  await openUnit();
+  await until(() => evaluate('document.body.innerText.includes("Revisión de Revisor de prueba")'));
+  assert.equal(await evaluate('document.querySelector("#app").textContent.includes("Writing · Independiente")'), true);
+  console.log('Navegador real: envío del estudiante, revisión en Administración y rúbrica visible en su cuenta.');
+
 } finally {
   socket?.close();
   if (browser?.pid && browser.exitCode === null) {
