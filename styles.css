@@ -1,0 +1,1067 @@
+/* define los colores y medidas que comparte la interfaz. */
+:root {
+  --bg: #f5f6fa;
+  --paper: #fff;
+  --ink: #172239;
+  --muted: #65738a;
+  --line: #e0e5ef;
+  --accent: #2457d6;
+  --accent-soft: #edf2ff;
+  --nav: #101d36;
+  --nav-ink: #d9e2f6;
+  --green: #087f62;
+  --green-soft: #e6f7ef;
+  --shadow: 0 4px 20px #1a2a4610;
+  --r: 16px;
+  --font: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* aplica la tipografía y el fondo a toda la página. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.55;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a, input, textarea, select {
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+h1, h2, h3, p {
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: clamp(26px,3vw,38px);
+  line-height: 1.12;
+  letter-spacing: -1.3px;
+}
+
+h2 {
+  font-size: 22px;
+  letter-spacing: -.5px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+small, .muted {
+  color: var(--muted);
+}
+
+/* distribuye el menú lateral y el contenido principal. */
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0,1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--nav);
+  color: var(--nav-ink);
+  padding: 25px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 24px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #3b68e5;
+  color: white;
+  font-weight: 800;
+  font-size: 23px;
+}
+
+.brand b {
+  color: white;
+  font-size: 18px;
+  letter-spacing: -.4px;
+}
+
+.brand small {
+  display: block;
+  color: #aab9d7;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+}
+
+.nav-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #8ea2c4;
+  margin: 20px 12px 7px;
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  color: var(--nav-ink);
+  text-align: left;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: #263b62;
+  color: #fff;
+}
+
+.nav-btn.active {
+  box-shadow: inset 3px 0 #7193ff;
+}
+
+.nav-btn span:first-child {
+  width: 22px;
+  text-align: center;
+  font-size: 12px;
+  opacity: .8;
+}
+
+.sidebar-foot {
+  padding: 18px 12px;
+  color: #9eb1d0;
+  font-size: 11px;
+}
+
+.main {
+  min-width: 0;
+}
+
+/* agrupa las acciones visibles en todas las pantallas. */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 30px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.topbar .crumb {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-weight: 650;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.btn.secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn:hover {
+  filter: brightness(.96);
+}
+
+.content {
+  padding: 30px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 750;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* da un encabezado común a los módulos y a la pantalla de inicio. */
+.intro {
+  margin-bottom: 24px;
+  max-width: 900px;
+}
+
+.intro p {
+  color: var(--muted);
+}
+
+.hero {
+  background: linear-gradient(115deg,#14284b,#2452b9);
+  color: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.hero:after {
+  content: 'B2+';
+  position: absolute;
+  right: 16px;
+  bottom: -48px;
+  font-size: 170px;
+  line-height: 1;
+  letter-spacing: -15px;
+  font-weight: 900;
+  color: #ffffff0d;
+  pointer-events: none;
+}
+
+.hero .eyebrow {
+  color: #abc1ff;
+}
+
+.hero p {
+  color: #dce7ff;
+  max-width: 690px;
+}
+
+.hero .btn {
+  background: #fff;
+  color: #2146a4;
+}
+
+.hero .btn.secondary {
+  background: transparent;
+  color: white;
+  border-color: #ffffff55;
+}
+
+/* organiza tarjetas, indicadores y bloques reutilizables. */
+.grid {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+}
+
+.grid.two {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.stat {
+  font-size: 30px;
+  font-weight: 760;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.section {
+  margin-top: 24px;
+}
+
+.bar {
+  height: 8px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.bar > div {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width .2s;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+}
+
+.pill {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.pill.green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+/* presenta los filtros, pestañas y campos de los módulos. */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.tabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.tab.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+input[type=search], input[type=text], input[type=number], select, textarea {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  padding: 10px 12px;
+  max-width: 100%;
+}
+
+input[type=search] {
+  flex: 1;
+  min-width: 180px;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* distingue los temas pendientes de los completados. */
+.items {
+  display: grid;
+  gap: 8px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 23px minmax(0,1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 13px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  margin: 4px 0 0;
+}
+
+.item b {
+  font-size: 14px;
+}
+
+.item .example {
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 3px;
+}
+
+.item .detail {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.item.done {
+  background: var(--green-soft);
+  border-color: transparent;
+}
+
+.item.done .detail {
+  color: var(--muted);
+}
+
+.item-id {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.notice {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 13px 16px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  margin: 14px 0;
+}
+
+/* permite desplazar las tablas cuando falta espacio. */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+/* organiza el calendario en semanas y sesiones. */
+.week {
+  margin-bottom: 13px;
+}
+
+.week summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.week summary::-webkit-details-marker {
+  display: none;
+}
+
+.week summary:after {
+  content: '+';
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.week[open] summary:after {
+  content: '−';
+}
+
+.week-body {
+  padding: 0 16px 16px;
+}
+
+.day {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr) auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.day input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+
+.day b {
+  font-size: 13px;
+}
+
+.day small {
+  display: block;
+}
+
+.day.today {
+  background: var(--accent-soft);
+  border-radius: 8px;
+}
+
+.day-task {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ajusta los enlaces y tarjetas de la biblioteca. */
+.resource {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.resource p {
+  font-size: 13px;
+  color: var(--muted);
+  flex: 1;
+}
+
+.resource h3 {
+  margin: 0;
+}
+
+.resource .btn {
+  margin-top: auto;
+}
+
+/* marca las respuestas del cuestionario y su resultado. */
+.quiz-option {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 10px 13px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 7px 0;
+}
+
+.quiz-option.correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.quiz-option.wrong {
+  border-color: #bd3b3b;
+  color: #bd3b3b;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 10px 0 5px;
+}
+
+.error-row {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.error-row:last-child {
+  border: 0;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 20px;
+  text-align: center;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.footer {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding: 18px 30px;
+}
+
+.hidden {
+  display: none!important;
+}
+
+/* cambia los colores cuando el usuario activa el tema oscuro. */
+body.dark {
+  --bg: #0e1626;
+  --paper: #182337;
+  --ink: #e6edf9;
+  --muted: #a9b7d0;
+  --line: #2c3b55;
+  --accent: #8caaff;
+  --accent-soft: #243658;
+  --green: #8ce1c2;
+  --green-soft: #173b36;
+  --shadow: none;
+}
+
+body.dark .btn:not(.secondary) {
+  background: #4169de;
+  color: white;
+}
+
+body.dark .hero .btn {
+  background: white;
+  color: #2146a4;
+}
+
+body.dark .hero .btn.secondary {
+  background: transparent;
+  color: white;
+}
+
+/* adapta el menú y el contenido a pantallas medianas. */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 10;
+    transform: translateX(-100%);
+    transition: transform .2s;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 0 0 0 100vmax #0005;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 10px 14px;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .grid.two {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .hero:after {
+    font-size: 110px;
+    bottom: -30px;
+    letter-spacing: -8px;
+  }
+
+  .footer {
+    padding: 16px 18px;
+  }
+
+  .topbar .crumb {
+    display: none;
+  }
+
+}
+
+/* da espacio a las acciones y tarjetas en pantallas pequeñas. */
+@media (max-width: 440px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grid.resources {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .stat {
+    font-size: 25px;
+  }
+
+  .day {
+    grid-template-columns: 22px minmax(0,1fr);
+  }
+
+  .day .btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .actions {
+    gap: 5px;
+  }
+
+  .btn {
+    padding: 8px 10px;
+  }
+
+  .item {
+    grid-template-columns: 23px minmax(0,1fr);
+  }
+
+  .item-id {
+    display: none;
+  }
+
+}
+
+/* quita los controles de navegación al imprimir. */
+@media print {
+  .sidebar, .topbar, .footer, .toolbar, .btn, .menu-toggle {
+    display: none!important;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .card, .item {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .hero {
+    color: #111;
+    background: white;
+    border: 1px solid #ddd;
+  }
+
+  .hero p, .hero .eyebrow {
+    color: #333;
+  }
+
+  body {
+    background: white;
+    color: #111;
+  }
+
+}
+
+/* presenta el alcance y las fichas de la biblioteca en la portada. */
+.landing-hero {
+  padding-block: clamp(32px, 7vw, 76px);
+}
+
+.landing-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2.35rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+
+.scope-grid,
+.library-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.library-grid {
+  margin-top: 12px;
+}
+
+.library-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.library-art {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--accent-soft) url("./assets/library.jpg") no-repeat;
+  background-size: 400% 200%;
+}
+
+.art-exam { background-position: 0 0; }
+.art-reference { background-position: 33.333% 0; }
+.art-audio { background-position: 66.667% 0; }
+.art-cards { background-position: 100% 0; }
+.art-news { background-position: 0 100%; }
+.art-writing { background-position: 33.333% 100%; }
+.art-speaking { background-position: 66.667% 100%; }
+.art-book { background-position: 100% 100%; }
+
+.library-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: 16px;
+}
+
+.library-copy h3 {
+  margin-top: 10px;
+}
+
+.library-copy .btn {
+  align-self: flex-start;
+}
+
+/* mantiene los formularios cortos y deja espacio para los mensajes de estado. */
+.account-card {
+  max-width: 640px;
+}
+
+.account-card input:not([type=checkbox]) {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.account-card fieldset {
+  margin: 16px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.plan-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin: 12px 0;
+  color: var(--ink);
+}
+
+/* enciende la lámpara en el tema claro y atenúa la luz en el oscuro. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-lamp {
+  position: relative;
+  display: inline-block;
+  width: 23px;
+  height: 23px;
+  flex: none;
+}
+
+.theme-lamp::before {
+  position: absolute;
+  inset: 9px 0 0;
+  background: radial-gradient(ellipse at top, #ffcc55 5%, #ffcc5550 55%, transparent 75%);
+  content: '';
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: top center;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.theme-lamp::after {
+  position: absolute;
+  inset: 9px 6px 3px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
+  content: '';
+}
+
+.theme-lamp-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 2px 4px auto;
+  height: 9px;
+  background-color: #b87513;
+  clip-path: polygon(23% 0, 77% 0, 100% 100%, 0 100%);
+  transition: background-color 250ms ease;
+}
+
+.theme-toggle[aria-pressed="true"] .theme-lamp::before {
+  opacity: 0;
+  transform: scale(.65);
+}
+
+.theme-toggle[aria-pressed="true"] .theme-lamp-shade {
+  background-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-lamp::before,
+  .theme-lamp-shade {
+    transition: none;
+  }
+}
+
+/* muestra por separado la teoría, el ejemplo y la revisión de las actividades. */
+.lesson {
+  margin-bottom: 16px;
+}
+
+.lesson > h3 {
+  margin-top: 16px;
+}
+
+.lesson-example,
+.lesson blockquote {
+  margin: 12px 0;
+  padding: 12px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.lesson-example b {
+  display: block;
+}
+
+.lesson-tasks {
+  padding-inline-start: 1.5rem;
+}
+
+.lesson-tasks li + li {
+  margin-top: 12px;
+}
+
+.lesson details {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson summary {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lesson details p {
+  margin-top: 8px;
+}
+
+/* da espacio a las opciones y mantiene juntas la pregunta y sus respuestas. */
+.academy-unit {
+  margin-top: 16px;
+}
+
+.academy-form fieldset {
+  min-inline-size: 0;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.academy-form legend {
+  max-width: 100%;
+  padding-inline: 4px;
+  font-weight: 600;
+}
+
+.academy-form fieldset label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
+}
+
+.academy-result:not(:empty) {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.academy-result li + li {
+  margin-top: 6px;
+}

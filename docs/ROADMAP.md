@@ -1,0 +1,10 @@
+# Hoja de ruta provisional
+
+El roadmap mencionado en el encargo no estaba en la carpeta compartida. Esta secuencia permite avanzar con entregables verificables y queda pendiente de conciliar con el documento original.
+
+| Etapa | Entrega | Criterio verificable |
+| --- | --- | --- |
+| 0 · línea base | Archivo histórico, inventario de funciones y auditoría técnica y académica | El archivo histórico es autónomo y la app disponible sigue ejecutándose. El JSON de línea base coincide con su fuente y se registran las limitaciones. |
+| 1 · correspondencia y piloto | Matriz AVI, brechas priorizadas, arquitectura inicial y una unidad A1 | Cada ficha del índice tiene enlace de origen y correspondencia trazable. El piloto tiene teoría, seis preguntas funcionales, retroalimentación y un intento persistente por perfil. |
+| Siguiente · primer bloque A1 | Secuencia corta de unidades con lectura, escucha, interacción y escritura | Revisar pedagógicamente el objetivo, las consignas y la evaluación de cada unidad. Probar navegación, accesibilidad y persistencia en navegador. |
+| Posterior · cobertura por nivel | Completar A1 y continuar con A2, B1 y B2/B2+ | Publicar unidades por lotes, medir cobertura por objetivo y habilidad, y mantener la compatibilidad de datos entre entregas. |

@@ -1,0 +1,2682 @@
+{
+  "schemaVersion": 1,
+  "source": "https://avi.cuaed.unam.mx/practica-ingles.html",
+  "reviewedOn": "2026-12-04",
+  "units": [
+    {
+      "level": "A1-",
+      "title": "Presente de be I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_1/ing1_u1_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-1",
+          "title": "Verb to be"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Pronombres de sujeto I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_1/ing1_u1_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-0",
+          "title": "Subject pronouns"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Determinantes posesivos I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_1/ing1_u1_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-5",
+          "title": "Possessive adjectives"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Preguntas con wh- I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_1/ing1_u1_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-16",
+          "title": "Question words"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Órdenes y prohibiciones",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_1/ing1_u1_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-15",
+          "title": "Imperatives"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Presente de be II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_2/ing1_u2_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-1",
+          "title": "Verb to be"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Pronombres de sujeto II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_2/ing1_u2_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-0",
+          "title": "Subject pronouns"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Posesivo con ’s I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_2/ing1_u2_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-7",
+          "title": "Possessive ’s"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Determinantes posesivos II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_2/ing1_u2_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-5",
+          "title": "Possessive adjectives"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Preguntas con wh- y why",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_2/ing1_u2_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-16",
+          "title": "Question words"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Selección de a o an",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_2/ing1_u2_t6/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-2",
+          "title": "Articles"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Adjetivos descriptivos I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_2/ing1_u2_t7/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "A1-",
+      "title": "Presente de have",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_3/ing1_u3_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-13",
+          "title": "Have / Have got"
+        },
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Presente de like y love",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_3/ing1_u3_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        },
+        {
+          "legacyId": "grammar-A2-20",
+          "title": "Gerunds and infinitives"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Causa con because",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_3/ing1_u3_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-22",
+          "title": "Basic conjunctions"
+        },
+        {
+          "legacyId": "writing-0",
+          "title": "Essay"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Pronombres de posesión",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_3/ing1_u3_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-6",
+          "title": "Possessive pronouns"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Posesivo con ’s II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_3/ing1_u3_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-7",
+          "title": "Possessive ’s"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Demostrativos con sustantivos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_3/ing1_u3_t6/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-4",
+          "title": "Demonstratives"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Adjetivos descriptivos II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_3/ing1_u3_t7/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "A1-",
+      "title": "Presente habitual y auxiliares",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_4/ing1_u4_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Sujeto impersonal it",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_4/ing1_u4_t2/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "A1-",
+      "title": "Frecuencia I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_4/ing1_u4_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-11",
+          "title": "Adverbs of frequency"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "At, on e in temporales",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_4/ing1_u4_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-18",
+          "title": "Prepositions of time"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Unión y secuencia básica",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_4/ing1_u4_t5/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-22",
+          "title": "Basic conjunctions"
+        },
+        {
+          "legacyId": "connectors-0",
+          "title": "Adición"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Invitaciones con let’s",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_4/ing1_u4_t6/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "A1-",
+      "title": "Construcciones existenciales en presente",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_5/ing1_u5_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-12",
+          "title": "There is / There are"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Frecuencia II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_5/ing1_u5_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-11",
+          "title": "Adverbs of frequency"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Localización con preposiciones",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_5/ing1_u5_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-19",
+          "title": "Prepositions of place"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Pronombres de objeto",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_5/ing1_u5_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-8",
+          "title": "Object pronouns"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Cantidad con nombres contables e incontables",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_5/ing1_u5_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-14",
+          "title": "Quantifiers"
+        },
+        {
+          "legacyId": "grammar-A1-20",
+          "title": "Countable and uncountable nouns"
+        },
+        {
+          "legacyId": "grammar-A1-21",
+          "title": "Some / Any"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Formación del plural",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_5/ing1_u5_t6/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-3",
+          "title": "Singular and plural nouns"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Habilidad y permiso con can",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_6/ing1_u6_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-14",
+          "title": "Can / Can’t"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Introducción a was y were",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_6/ing1_u6_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-1",
+          "title": "Verb to be"
+        },
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        }
+      ]
+    },
+    {
+      "level": "A1-",
+      "title": "Afirmativas regulares en pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_1/U_6/ing1_u6_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        },
+        {
+          "legacyId": "grammar-A2-1",
+          "title": "Regular and irregular verbs"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Afirmación, negación y pregunta con was y were",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_1/ing2_u1_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        },
+        {
+          "legacyId": "grammar-A1-1",
+          "title": "Verb to be"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Construcciones existenciales en pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_1/ing2_u1_t2/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "A1+",
+      "title": "Preguntas de información I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_1/ing2_u1_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-16",
+          "title": "Question words"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Preposiciones de tiempo",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_1/ing2_u1_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-18",
+          "title": "Prepositions of time"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Descripción con adjetivos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_1/ing2_u1_t5/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "A1+",
+      "title": "Pasado simple y auxiliar did",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_2/ing2_u2_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Anclajes temporales del pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_2/ing2_u2_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Regularidad verbal en pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_2/ing2_u2_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-1",
+          "title": "Regular and irregular verbs"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Secuencia de acciones",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_2/ing2_u2_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "connectors-6",
+          "title": "Secuencia"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Preguntas de información II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_2/ing2_u2_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-16",
+          "title": "Question words"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Repaso del presente habitual",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_3/ing2_u3_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Presente progresivo I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_3/ing2_u3_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-10",
+          "title": "Present continuous"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Presente progresivo II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_3/ing2_u3_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-10",
+          "title": "Present continuous"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Marcadores de hábito y acción en curso",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_3/ing2_u3_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        },
+        {
+          "legacyId": "grammar-A1-10",
+          "title": "Present continuous"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Comparación de superioridad",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_4/ing2_u4_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-11",
+          "title": "Comparatives"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Comparación con less",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_4/ing2_u4_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-11",
+          "title": "Comparatives"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Igualdad con as…as",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_4/ing2_u4_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-13",
+          "title": "As...as"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Grados extremos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_4/ing2_u4_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-12",
+          "title": "Superlatives"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Progresivo para planes acordados",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_5/ing2_u5_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-10",
+          "title": "Present continuous for future"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Intenciones con going to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_5/ing2_u5_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-9",
+          "title": "Be going to"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Futuro con will",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_5/ing2_u5_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Repaso de preguntas abiertas",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_5/ing2_u5_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-16",
+          "title": "Question words"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Peticiones y usos de would",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_2/U_5/ing2_u5_t5/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-4",
+          "title": "Would for past habits"
+        },
+        {
+          "legacyId": "grammar-B1-9",
+          "title": "Second conditional"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Consejos con should",
+      "url": "https://avi.cuaed.unam.mx/ https:/avi.cuaed.unam.mx/uapa/avi/ing_2/U_6/ing2_u6_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-16",
+          "title": "Should / Shouldn’t"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Construcción del presente perfecto",
+      "url": "https://avi.cuaed.unam.mx/ https:/avi.cuaed.unam.mx/uapa/avi/ing_2/U_6/ing2_u6_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-3",
+          "title": "Present perfect simple"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Participios regulares e irregulares",
+      "url": "https://avi.cuaed.unam.mx/ https:/avi.cuaed.unam.mx/uapa/avi/ing_2/U_6/ing2_u6_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-1",
+          "title": "Regular and irregular verbs"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Adverbios temporales con el perfecto",
+      "url": "https://avi.cuaed.unam.mx/ https:/avi.cuaed.unam.mx/uapa/avi/ing_2/U_6/ing2_u6_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-6",
+          "title": "Already / Yet / Just"
+        },
+        {
+          "legacyId": "grammar-A2-7",
+          "title": "Ever / Never"
+        }
+      ]
+    },
+    {
+      "level": "A1+",
+      "title": "Duración con since y for",
+      "url": "https://avi.cuaed.unam.mx/ https:/avi.cuaed.unam.mx/uapa/avi/ing_2/U_6/ing2_u6_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-5",
+          "title": "Since / For"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Contraste de dos presentes y pasado simple",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_1/ing3_u1_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        },
+        {
+          "legacyId": "grammar-A1-10",
+          "title": "Present continuous"
+        },
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Objetos pronominales",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_1/ing3_u1_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-8",
+          "title": "Object pronouns"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Adverbios y expresiones de frecuencia",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_1/ing3_u1_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-11",
+          "title": "Adverbs of frequency"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Progresivo de pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_2/ing3_u2_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-2",
+          "title": "Past continuous"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Pasado en curso frente a evento terminado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_2/ing3_u2_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-2",
+          "title": "Past continuous"
+        },
+        {
+          "legacyId": "grammar-B1-2",
+          "title": "Narrative tenses"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Secuencia narrativa y coordinación",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_2/ing3_u2_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "connectors-6",
+          "title": "Secuencia"
+        },
+        {
+          "legacyId": "grammar-A1-22",
+          "title": "Basic conjunctions"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Simultaneidad e interrupción con while y when",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_2/ing3_u2_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-2",
+          "title": "Past continuous"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Verbos que seleccionan -ing",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_3/ing3_u3_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-20",
+          "title": "Gerunds and infinitives"
+        },
+        {
+          "legacyId": "grammar-B1-22",
+          "title": "Gerund vs. infinitive patterns"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Preferencias con like, enjoy, love y hate",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_3/ing3_u3_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-20",
+          "title": "Gerunds and infinitives"
+        },
+        {
+          "legacyId": "grammar-B1-22",
+          "title": "Gerund vs. infinitive patterns"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Deseo y necesidad con need, want y have",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_3/ing3_u3_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-20",
+          "title": "Gerunds and infinitives"
+        },
+        {
+          "legacyId": "grammar-A2-17",
+          "title": "Must / Have to"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Creencias con think, know y believe",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_3/ing3_u3_t4/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "A2-",
+      "title": "Hábitos anteriores con used to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_3/ing3_u3_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-3",
+          "title": "Used to"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Contables e incontables",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_4/ing3_u4_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-20",
+          "title": "Countable and uncountable nouns"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Cantidad indefinida",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_4/ing3_u4_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-14",
+          "title": "Quantifiers"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Artículos definidos e indefinidos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_4/ing3_u4_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-2",
+          "title": "Articles"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Pronombres y adverbios indefinidos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_4/ing3_u4_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-25",
+          "title": "Indefinite pronouns"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Superioridad e inferioridad",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_5/ing3_u5_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-11",
+          "title": "Comparatives"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Superlativos con most y least",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_5/ing3_u5_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-12",
+          "title": "Superlatives"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Igualdad de grado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_5/ing3_u5_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-13",
+          "title": "As...as"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Comparativos y superlativos irregulares",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_5/ing3_u5_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-11",
+          "title": "Comparatives"
+        },
+        {
+          "legacyId": "grammar-A2-12",
+          "title": "Superlatives"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Uso de adjetivos descriptivos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_5/ing3_u5_t5/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "A2-",
+      "title": "Predicciones y decisiones con will",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_6/ing3_u6_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Planes e indicios con going to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_6/ing3_u6_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-9",
+          "title": "Be going to"
+        }
+      ]
+    },
+    {
+      "level": "A2-",
+      "title": "Marcadores para hablar del futuro",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_3/U_6/ing3_u6_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        },
+        {
+          "legacyId": "grammar-A2-9",
+          "title": "Be going to"
+        },
+        {
+          "legacyId": "grammar-A2-10",
+          "title": "Present continuous for future"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Formas del presente simple",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_1/ing4_u1_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Will en las tres formas",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_1/ing4_u1_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Condicional para regularidades",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_1/ing4_u1_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-22",
+          "title": "Zero conditional"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Condicional de futuro posible I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_1/ing4_u1_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-23",
+          "title": "First conditional"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Consejo con should y ought to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_2/ing4_u2_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-16",
+          "title": "Should / Shouldn’t"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Contraste modal would y will",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_2/ing4_u2_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        },
+        {
+          "legacyId": "grammar-B1-9",
+          "title": "Second conditional"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Obligación con must y have to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_2/ing4_u2_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-17",
+          "title": "Must / Have to"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Hábitos y estados del pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_3/ing4_u3_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-3",
+          "title": "Used to"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Presente perfecto I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_3/ing4_u3_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-3",
+          "title": "Present perfect simple"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Presente perfecto II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_4/ing4_u4_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-3",
+          "title": "Present perfect simple"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Duración y actividad con el perfecto continuo",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_4/ing4_u4_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-0",
+          "title": "Present perfect continuous"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Adverbios vinculados al presente perfecto",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_4/ing4_u4_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-6",
+          "title": "Already / Yet / Just"
+        },
+        {
+          "legacyId": "grammar-A2-7",
+          "title": "Ever / Never"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Punto de inicio y duración",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_4/ing4_u4_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-5",
+          "title": "Since / For"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Pasiva simple de presente y pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_5/ing4_u5_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Distancia y número con demostrativos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_5/ing4_u5_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-4",
+          "title": "Demonstratives"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Selección del participio",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_5/ing4_u5_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-1",
+          "title": "Regular and irregular verbs"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Condicional de futuro posible II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_6/ing4_u6_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-23",
+          "title": "First conditional"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Hipótesis con segundo condicional",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_6/ing4_u6_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-9",
+          "title": "Second conditional"
+        }
+      ]
+    },
+    {
+      "level": "A2+",
+      "title": "Pasado y participio regular e irregular",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_4/U_6/ing4_u6_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-1",
+          "title": "Regular and irregular verbs"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Pasado terminado frente a experiencia",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_1/ing5_u1_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-4",
+          "title": "Present perfect vs. past simple"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Adverbios de experiencia y de pasado reciente",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_1/ing5_u1_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-6",
+          "title": "Already / Yet / Just"
+        },
+        {
+          "legacyId": "grammar-A2-7",
+          "title": "Ever / Never"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Expresiones adverbiales",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_1/ing5_u1_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-11",
+          "title": "Adverbs of frequency"
+        },
+        {
+          "legacyId": "grammar-A2-26",
+          "title": "Adverbs of manner"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Formas del presente habitual",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_2/ing5_u2_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Formas del presente en curso",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_2/ing5_u2_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-10",
+          "title": "Present continuous"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Hábitos frente a acciones en curso",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_2/ing5_u2_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        },
+        {
+          "legacyId": "grammar-A1-10",
+          "title": "Present continuous"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Pasado progresivo",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_3/ing5_u3_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-2",
+          "title": "Past continuous"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Repaso de used to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_3/ing5_u3_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-3",
+          "title": "Used to"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Ubicación temporal con adverbios",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_3/ing5_u3_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-6",
+          "title": "Already / Yet / Just"
+        },
+        {
+          "legacyId": "grammar-A2-7",
+          "title": "Ever / Never"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Pasado progresivo con while y when",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_3/ing5_u3_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-2",
+          "title": "Past continuous"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Repaso de will",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_4/ing5_u4_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Repaso de going to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_4/ing5_u4_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-9",
+          "title": "Be going to"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Elección entre will y going to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_4/ing5_u4_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        },
+        {
+          "legacyId": "grammar-A2-9",
+          "title": "Be going to"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Expresiones como soon y next…",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_4/ing5_u4_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        },
+        {
+          "legacyId": "grammar-A2-9",
+          "title": "Be going to"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Obligación frente a consejo",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_5/ing5_u5_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-16",
+          "title": "Should / Shouldn’t"
+        },
+        {
+          "legacyId": "grammar-A2-17",
+          "title": "Must / Have to"
+        },
+        {
+          "legacyId": "grammar-A2-18",
+          "title": "Mustn’t / Don’t have to"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Reflexivos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_5/ing5_u5_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-27",
+          "title": "Reflexive pronouns"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Comparación con adjetivos y adverbios",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_6/ing5_u6_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-11",
+          "title": "Comparatives"
+        },
+        {
+          "legacyId": "grammar-A2-26",
+          "title": "Adverbs of manner"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Superlativos con adjetivos y adverbios",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_6/ing5_u6_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-12",
+          "title": "Superlatives"
+        },
+        {
+          "legacyId": "grammar-A2-26",
+          "title": "Adverbs of manner"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Igualdad con adjetivos y adverbios",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_6/ing5_u6_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-13",
+          "title": "As...as"
+        },
+        {
+          "legacyId": "grammar-A2-26",
+          "title": "Adverbs of manner"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Comparativos frente a superlativos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_6/ing5_u6_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-11",
+          "title": "Comparatives"
+        },
+        {
+          "legacyId": "grammar-A2-12",
+          "title": "Superlatives"
+        }
+      ]
+    },
+    {
+      "level": "B1-",
+      "title": "Elección entre grados de comparación",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_5/U_6/ing5_u6_t5/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-11",
+          "title": "Comparatives"
+        },
+        {
+          "legacyId": "grammar-A2-12",
+          "title": "Superlatives"
+        },
+        {
+          "legacyId": "grammar-A2-13",
+          "title": "As...as"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Habilidad, petición y consejo con modales",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_1/ing6_u1_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-14",
+          "title": "Can / Can’t"
+        },
+        {
+          "legacyId": "grammar-A2-19",
+          "title": "Could"
+        },
+        {
+          "legacyId": "grammar-A2-16",
+          "title": "Should / Shouldn’t"
+        },
+        {
+          "legacyId": "grammar-B1-9",
+          "title": "Second conditional"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Formas del perfecto continuo de presente",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_1/ing6_u1_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-0",
+          "title": "Present perfect continuous"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "For y since con duración",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_1/ing6_u1_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-5",
+          "title": "Since / For"
+        },
+        {
+          "legacyId": "grammar-B1-0",
+          "title": "Present perfect continuous"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Anterioridad con had y participio",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_2/ing6_u2_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-1",
+          "title": "Past perfect simple"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Hipótesis contrafactual sobre el pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_2/ing6_u2_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-10",
+          "title": "Third conditional"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Límites temporales con until y by the time",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_2/ing6_u2_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-1",
+          "title": "Past perfect simple"
+        },
+        {
+          "legacyId": "grammar-B1-8",
+          "title": "Future perfect"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Formas del participio",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_2/ing6_u2_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-1",
+          "title": "Regular and irregular verbs"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Pasiva progresiva de presente",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_3/ing6_u3_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        },
+        {
+          "legacyId": "grammar-B2-9",
+          "title": "Advanced passive structures"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Pasiva en futuro",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_3/ing6_u3_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        },
+        {
+          "legacyId": "grammar-B2-9",
+          "title": "Advanced passive structures"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Pasiva con have been",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_3/ing6_u3_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        },
+        {
+          "legacyId": "grammar-B2-9",
+          "title": "Advanced passive structures"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Adverbios de tiempo en contexto",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_3/ing6_u3_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-6",
+          "title": "Already / Yet / Just"
+        },
+        {
+          "legacyId": "grammar-A2-7",
+          "title": "Ever / Never"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Repaso de since y for",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_3/ing6_u3_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-5",
+          "title": "Since / For"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Gerundio como complemento de preposición",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_4/ing6_u4_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-29",
+          "title": "Verb + preposition patterns"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Patrones de preferencia con -ing",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_4/ing6_u4_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-20",
+          "title": "Gerunds and infinitives"
+        },
+        {
+          "legacyId": "grammar-B1-22",
+          "title": "Gerund vs. infinitive patterns"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Preposiciones en contexto",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_4/ing6_u4_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-18",
+          "title": "Prepositions of time"
+        },
+        {
+          "legacyId": "grammar-A1-19",
+          "title": "Prepositions of place"
+        },
+        {
+          "legacyId": "grammar-B2-34",
+          "title": "Dependent prepositions"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Estructura del grupo nominal",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_5/ing6_u5_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B2-19",
+          "title": "Complex noun phrases"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Selección de artículos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_5/ing6_u5_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-2",
+          "title": "Articles"
+        },
+        {
+          "legacyId": "grammar-B2-20",
+          "title": "Advanced articles"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Relativas especificativas y explicativas",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_5/ing6_u5_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-18",
+          "title": "Defining relative clauses"
+        },
+        {
+          "legacyId": "grammar-B1-19",
+          "title": "Non-defining relative clauses"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Elección de relativo, incluidos whose y when",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_5/ing6_u5_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-24",
+          "title": "Basic relative clauses"
+        },
+        {
+          "legacyId": "grammar-B1-18",
+          "title": "Defining relative clauses"
+        },
+        {
+          "legacyId": "grammar-B1-19",
+          "title": "Non-defining relative clauses"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Contraste de primer y segundo condicional",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_6/ing6_u6_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-23",
+          "title": "First conditional"
+        },
+        {
+          "legacyId": "grammar-B1-9",
+          "title": "Second conditional"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Discurso indirecto y retroceso temporal",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_6/ing6_u6_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-13",
+          "title": "Reported speech"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Marcadores de tiempo terminado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_6/ing6_u6_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        }
+      ]
+    },
+    {
+      "level": "B1+",
+      "title": "Cambio de referencia temporal al reportar",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_6/U_6/ing6_u6_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-13",
+          "title": "Reported speech"
+        },
+        {
+          "legacyId": "grammar-B2-11",
+          "title": "Advanced reported speech"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Presente simple como repaso",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_1/ing7_u1_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Presente perfecto como repaso",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_1/ing7_u1_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-3",
+          "title": "Present perfect simple"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Presente perfecto continuo como repaso",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_1/ing7_u1_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-0",
+          "title": "Present perfect continuous"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Contraste del presente y los dos perfectos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_1/ing7_u1_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        },
+        {
+          "legacyId": "grammar-A2-3",
+          "title": "Present perfect simple"
+        },
+        {
+          "legacyId": "grammar-B1-0",
+          "title": "Present perfect continuous"
+        },
+        {
+          "legacyId": "grammar-B2-0",
+          "title": "Advanced tense contrasts"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Pasado simple como repaso",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_2/ing7_u2_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Pasado perfecto como repaso",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_2/ing7_u2_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-1",
+          "title": "Past perfect simple"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Pasado perfecto progresivo",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_2/ing7_u2_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B2-1",
+          "title": "Past perfect continuous"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Referencias presente y pasada con perfectos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_2/ing7_u2_t4/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-3",
+          "title": "Present perfect simple"
+        },
+        {
+          "legacyId": "grammar-B1-1",
+          "title": "Past perfect simple"
+        },
+        {
+          "legacyId": "grammar-B2-0",
+          "title": "Advanced tense contrasts"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Pasiva en presente simple",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_3/ing7_u3_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Pasiva en presente progresivo",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_3/ing7_u3_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        },
+        {
+          "legacyId": "grammar-B2-9",
+          "title": "Advanced passive structures"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Pasiva en presente perfecto",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_3/ing7_u3_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        },
+        {
+          "legacyId": "grammar-B2-9",
+          "title": "Advanced passive structures"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Pasiva en pasado simple",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_3/ing7_u3_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Pasiva en pasado progresivo",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_3/ing7_u3_t5/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        },
+        {
+          "legacyId": "grammar-B2-9",
+          "title": "Advanced passive structures"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Contraste de cinco tiempos en pasiva",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_3/ing7_u3_t6/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-12",
+          "title": "Passive voice"
+        },
+        {
+          "legacyId": "grammar-B2-9",
+          "title": "Advanced passive structures"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Contraste de seis tiempos narrativos y perfectos",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_4/ing7_u4_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-2",
+          "title": "Narrative tenses"
+        },
+        {
+          "legacyId": "grammar-B2-0",
+          "title": "Advanced tense contrasts"
+        },
+        {
+          "legacyId": "grammar-B2-1",
+          "title": "Past perfect continuous"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Marcadores de pasado y experiencia",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_4/ing7_u4_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A2-0",
+          "title": "Past simple"
+        },
+        {
+          "legacyId": "grammar-A2-6",
+          "title": "Already / Yet / Just"
+        },
+        {
+          "legacyId": "grammar-A2-7",
+          "title": "Ever / Never"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Secuencia y subordinación temporal",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_4/ing7_u4_t3/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "connectors-6",
+          "title": "Secuencia"
+        },
+        {
+          "legacyId": "grammar-A2-2",
+          "title": "Past continuous"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Planes con progresivo y going to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_5/ing7_u5_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-10",
+          "title": "Present continuous for future"
+        },
+        {
+          "legacyId": "grammar-A2-9",
+          "title": "Be going to"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Uso del presente habitual",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_5/ing7_u5_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A1-9",
+          "title": "Present simple"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Acciones en curso en el futuro",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_5/ing7_u5_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-7",
+          "title": "Future continuous"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Acciones terminadas antes de un plazo futuro",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_5/ing7_u5_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-8",
+          "title": "Future perfect"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "By frente a when en la referencia temporal",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_5/ing7_u5_t5/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-8",
+          "title": "Future perfect"
+        },
+        {
+          "legacyId": "grammar-A2-2",
+          "title": "Past continuous"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Cantidad y pronombres indefinidos I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_6/ing7_u6_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-14",
+          "title": "Quantifiers"
+        },
+        {
+          "legacyId": "grammar-A2-25",
+          "title": "Indefinite pronouns"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Cantidad y pronombres indefinidos II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_6/ing7_u6_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-14",
+          "title": "Quantifiers"
+        },
+        {
+          "legacyId": "grammar-A2-25",
+          "title": "Indefinite pronouns"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Cantidad y determinantes",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_6/ing7_u6_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-14",
+          "title": "Quantifiers"
+        },
+        {
+          "legacyId": "grammar-B2-21",
+          "title": "Advanced quantifiers"
+        }
+      ]
+    },
+    {
+      "level": "B2-",
+      "title": "Fórmulas para preguntas indirectas",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_7/U_6/ing7_u6_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-17",
+          "title": "Indirect questions"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Sistema modal de habilidad, permiso y obligación",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_1/ing8_u1_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-14",
+          "title": "Can / Can’t"
+        },
+        {
+          "legacyId": "grammar-A2-16",
+          "title": "Should / Shouldn’t"
+        },
+        {
+          "legacyId": "grammar-A2-17",
+          "title": "Must / Have to"
+        },
+        {
+          "legacyId": "grammar-A2-19",
+          "title": "Could"
+        },
+        {
+          "legacyId": "grammar-B1-20",
+          "title": "Modal verbs of possibility"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Adaptación con be y get used to",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_1/ing8_u1_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-5",
+          "title": "Be used to"
+        },
+        {
+          "legacyId": "grammar-B1-6",
+          "title": "Get used to"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Modalidad de presente y predicción",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_2/ing8_u2_t1/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-A1-14",
+          "title": "Can / Can’t"
+        },
+        {
+          "legacyId": "grammar-A2-8",
+          "title": "Future with will"
+        },
+        {
+          "legacyId": "grammar-A2-16",
+          "title": "Should / Shouldn’t"
+        },
+        {
+          "legacyId": "grammar-A2-17",
+          "title": "Must / Have to"
+        },
+        {
+          "legacyId": "grammar-B1-20",
+          "title": "Modal verbs of possibility"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Posibilidad y deducción con modal perfecto",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_2/ing8_u2_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B2-5",
+          "title": "Past modal deduction"
+        },
+        {
+          "legacyId": "grammar-B2-7",
+          "title": "Past possibility"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Hipótesis irreales del presente",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_3/ing8_u3_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-9",
+          "title": "Second conditional"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Hipótesis irreales del pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_3/ing8_u3_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-10",
+          "title": "Third conditional"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Deseos y arrepentimiento con wish e if only",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_3/ing8_u3_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-26",
+          "title": "Wish / If only"
+        },
+        {
+          "legacyId": "grammar-B2-13",
+          "title": "Advanced wish structures"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Crítica, posibilidad y deducción retrospectivas",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_3/ing8_u3_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B2-5",
+          "title": "Past modal deduction"
+        },
+        {
+          "legacyId": "grammar-B2-6",
+          "title": "Past modal criticism"
+        },
+        {
+          "legacyId": "grammar-B2-7",
+          "title": "Past possibility"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Modalidad en pasado",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_3/ing8_u3_t5/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B2-5",
+          "title": "Past modal deduction"
+        },
+        {
+          "legacyId": "grammar-B2-6",
+          "title": "Past modal criticism"
+        },
+        {
+          "legacyId": "grammar-B2-7",
+          "title": "Past possibility"
+        },
+        {
+          "legacyId": "grammar-B2-8",
+          "title": "Past inability and impossibility"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Relato indirecto afirmativo",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_4/ing8_u4_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-13",
+          "title": "Reported speech"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Negación y selección de verbo para reportar",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_4/ing8_u4_t2/index.html",
+      "status": "partial",
+      "references": [
+        {
+          "legacyId": "grammar-B1-13",
+          "title": "Reported speech"
+        },
+        {
+          "legacyId": "grammar-B2-11",
+          "title": "Advanced reported speech"
+        },
+        {
+          "legacyId": "grammar-B2-12",
+          "title": "Reporting verbs"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Preguntas reportadas",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_4/ing8_u4_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-14",
+          "title": "Reported questions"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Causativas con have o get",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_4/ing8_u4_t4/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-23",
+          "title": "Causative have / get"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Relativos e información esencial",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_5/ing8_u5_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B1-18",
+          "title": "Defining relative clauses"
+        },
+        {
+          "legacyId": "grammar-B1-19",
+          "title": "Non-defining relative clauses"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Usos del artículo the",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_5/ing8_u5_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-B2-20",
+          "title": "Advanced articles"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Acuerdo con so, neither y nor",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_5/ing8_u5_t3/index.html",
+      "status": "gap",
+      "references": []
+    },
+    {
+      "level": "B2+",
+      "title": "Verbos que seleccionan infinitivo I",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_6/ing8_u6_t1/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-20",
+          "title": "Gerunds and infinitives"
+        },
+        {
+          "legacyId": "grammar-B2-31",
+          "title": "Advanced verb patterns"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Verbos que seleccionan gerundio",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_6/ing8_u6_t2/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-20",
+          "title": "Gerunds and infinitives"
+        },
+        {
+          "legacyId": "grammar-B1-22",
+          "title": "Gerund vs. infinitive patterns"
+        },
+        {
+          "legacyId": "grammar-B2-31",
+          "title": "Advanced verb patterns"
+        }
+      ]
+    },
+    {
+      "level": "B2+",
+      "title": "Verbos que seleccionan infinitivo II",
+      "url": "https://avi.cuaed.unam.mx/uapa/avi/ing_8/U_6/ing8_u6_t3/index.html",
+      "status": "topic",
+      "references": [
+        {
+          "legacyId": "grammar-A2-20",
+          "title": "Gerunds and infinitives"
+        },
+        {
+          "legacyId": "grammar-B2-31",
+          "title": "Advanced verb patterns"
+        }
+      ]
+    }
+  ]
+}

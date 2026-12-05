@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Dreex English Lab | Ruta A1 — B2+</title>
+    <link rel="stylesheet" href="./styles.css">
+
+    <!-- carga el temario antes de iniciar la aplicación -->
+    <script src="./course-data.js" defer></script>
+    <script src="./lessons.js" defer></script>
+    <script src="./local-accounts.js" defer></script>
+    <script src="./study-plan.js" defer></script>
+    <script src="./academy/catalog.js" defer></script>
+    <script src="./academy/assessment.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="layout">
+      <!-- el menú se llena a partir de las secciones del programa -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="mark">E</div>
+          <div><b>Dreex English Lab</b><small>MASTERY PROGRAM</small></div>
+        </div>
+        <nav id="nav" aria-label="Navegación"></nav>
+        <div class="sidebar-foot">
+          A1 → B2+ · 2026–2027<br>Tu avance se guarda en este navegador.
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- estas acciones siguen disponibles al cambiar de pantalla -->
+        <header class="topbar">
+          <div class="row">
+            <button class="btn secondary menu-toggle" id="menu" aria-label="Abrir menú">☰</button>
+            <div class="crumb" id="crumb">Programa / Inicio</div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" id="accountLink" data-go="access">Iniciar sesión</button>
+            <button class="btn secondary theme-toggle" id="theme" type="button" aria-label="Tema oscuro" aria-pressed="false">
+              <span class="theme-lamp" aria-hidden="true">
+                <span class="theme-lamp-shade"></span>
+              </span>
+              Tema
+            </button>
+          </div>
+        </header>
+
+        <!-- aquí aparece la pantalla activa -->
+        <div class="content" id="app"></div>
+        <footer class="footer">
+          Dreex English Lab · Programa autónomo basado en el temario de esta conversación. No es una certificación oficial.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
