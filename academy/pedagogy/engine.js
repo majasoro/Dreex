@@ -35,6 +35,7 @@ const pedagogyEngine = (() => {
     return Math.max(1, Math.round(interval * (1 - adjustment)));
   }
 
+  const reviewedSubmission = (profile, event) => profile.reviews?.find(entry => entry.id === event.reviewId)?.review;
   function evidence(profile, unit, settings = policy) {
     const events = profile.events.filter(event => event.unitId === unit.id && event.revision === unit.revision);
     const latest = phase => events.findLast(event => event.phase === phase);
@@ -81,7 +82,7 @@ const pedagogyEngine = (() => {
       }
     }
     return { state, historical, needsReinforcement, due, repetitions, reviewPhase: reviewed.length % 2 ? 'reviewAlternate' : 'review', errors, diagnostic, latest, pending: events.flatMap(event =>
-      (event.results ?? []).filter(result => result.status === 'pending')).length };
+      (event.results ?? []).filter(result => result.status === 'pending' && !reviewedSubmission(profile, event))).length };
   }
 
   function prerequisites(library, profile, unit, settings = policy) {
@@ -137,7 +138,7 @@ const pedagogyEngine = (() => {
       ((assessment && !pass(assessment, settings.mastery, settings.minimumEvidence) && progress.latest('assessmentAlternate')) ||
        (transfer && !pass(transfer, settings.mastery, settings.minimumEvidence) && progress.latest('transferAlternate'))));
     if (assessments.includes(phase)) {
-      if (!routed || rank(progress.state) >= rank('Independent')) return false;
+      if (!routed || rank(progress.state) >= rank('Independent') || itemsFor(profile, unit, phase, day, settings).length < settings.minimumEvidence) return false;
       if (phase === 'retryAssessment') return Boolean(progress.latest('assessmentAlternate') && repaired &&
         itemsFor(profile, unit, phase, day, settings).length >= settings.minimumEvidence);
       if (progress.latest(phase) ||
@@ -145,7 +146,7 @@ const pedagogyEngine = (() => {
       return Boolean(progress.latest('practice')) || pass(progress.diagnostic, settings.recognition);
     }
     if (transfers.includes(phase)) {
-      if (progress.state !== 'Independent') return false;
+      if (progress.state !== 'Independent' || itemsFor(profile, unit, phase, day, settings).length < settings.minimumEvidence) return false;
       if (phase === 'retryTransfer') return Boolean(progress.latest('transferAlternate') && repaired &&
         itemsFor(profile, unit, phase, day, settings).length >= settings.minimumEvidence);
       return !progress.latest(phase) && (phase === 'transfer' || Boolean(progress.latest('transfer')));
@@ -160,6 +161,7 @@ const pedagogyEngine = (() => {
     }
     if (item.type === 'reading') return 'Reading';
     if (item.type === 'word-formation') return 'Vocabulary';
+    if (item.type === 'speaking') return 'Speaking';
     if (item.type === 'writing') return 'Writing';
     if (item.type === 'conversation') return 'Interaction';
     if (item.type === 'communicative') return 'Writing';
@@ -186,7 +188,9 @@ const pedagogyEngine = (() => {
         if (!entry) continue;
         entry.attempts++;
         if (row.status === 'pending') {
-          entry.pending++;
+          const review = reviewedSubmission(profile, event);
+          if (!review) entry.pending++;
+          else raise(entry, review.criteria.every(criterion => criterion.rating === 'logrado') ? 'Independent' : 'Practised');
           continue;
         }
         if (row.status !== 'correct' || productive.has(dimension)) continue;
@@ -283,7 +287,9 @@ const pedagogyEngine = (() => {
         used.add(skill);
       }
     }
-    let remaining = minutes;
+    const spent = profile.events.filter(event => event.day === day).reduce((total, event) =>
+      total + (library.units.find(unit => unit.id === event.unitId)?.minutes[event.phase] ?? 0), 0);
+    let remaining = Math.max(0, minutes - spent);
     return [...selected, ...deferred].filter(item => {
       if (item.minutes > remaining) return false;
       remaining -= item.minutes;

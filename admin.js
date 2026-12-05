@@ -58,3 +58,97 @@ function render() {
 search.addEventListener('input', render);
 call().then(result => { users = result.users; render(); })
   .catch(error => { adminStatus.textContent = error.message; });
+
+// muestra el material entregado y recoge criterios explícitos del revisor.
+const reviewQueue = document.getElementById('reviewQueue');
+const reviewStatus = document.getElementById('reviewStatus');
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function reviewForm(entry) {
+  const article = element('article');
+  article.className = 'card section';
+  article.append(element('h3', entry.title), element('p', entry.owner + ' · ' + entry.dimension),
+    element('p', entry.prompt));
+  if (entry.hasAudio) {
+    const audio = element('audio');
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.src = '/api/learning/audio/' + encodeURIComponent(entry.id);
+    audio.setAttribute('aria-label', 'Grabación de ' + entry.owner);
+    article.append(audio);
+  } else article.append(element('blockquote', entry.answer));
+  const form = element('form');
+  const ratings = entry.rubric.map((criterion, index) => {
+    const label = element('label', criterion + ' ');
+    const select = element('select');
+    select.name = 'criterion-' + index;
+    select.required = true;
+    for (const [key, text] of [['', 'Selecciona una valoración'], ['logrado', 'Logrado'], ['parcial', 'Parcial'], ['por-revisar', 'Por revisar']]) {
+      const option = element('option', text);
+      option.value = key;
+      select.append(option);
+    }
+    label.className = 'label';
+    label.append(select);
+    form.append(label);
+    return select;
+  });
+  const label = element('label', 'Retroalimentación');
+  label.className = 'label';
+  const feedback = element('textarea');
+  feedback.name = 'feedback';
+  feedback.maxLength = 2000;
+  feedback.required = true;
+  label.append(feedback);
+  const button = element('button', 'Guardar revisión');
+  button.className = 'btn';
+  button.type = 'submit';
+  const message = element('p');
+  message.setAttribute('role', 'status');
+  form.append(label, button, message);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    try {
+      await reviewRequest({
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: entry.id, ratings: ratings.map(field => field.value), feedback: feedback.value })
+      });
+      article.remove();
+      reviewStatus.textContent = 'Revisión guardada.';
+      document.getElementById('refreshReviews').focus();
+    } catch (error) {
+      message.textContent = error.message;
+      button.disabled = false;
+    }
+  });
+  article.append(form);
+  return article;
+}
+
+async function reviewRequest(options) {
+  const response = await fetch('/api/admin/reviews', options);
+  if (response.status === 401) window.location.assign('/');
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+
+async function loadReviews() {
+  reviewStatus.textContent = 'Cargando entregas…';
+  try {
+    const { reviews } = await reviewRequest();
+    reviewQueue.replaceChildren(...reviews.map(reviewForm));
+    reviewStatus.textContent = reviews.length ? reviews.length + ' pendientes.' : 'No hay entregas pendientes.';
+  } catch (error) {
+    reviewStatus.textContent = error.message;
+  }
+}
+
+document.getElementById('refreshReviews').addEventListener('click', loadReviews);
+void loadReviews();

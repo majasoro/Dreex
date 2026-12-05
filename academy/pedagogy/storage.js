@@ -18,7 +18,7 @@ const pedagogyStorage = (() => {
   }
 
   function save(storage, email, profile) {
-    storage.setItem(key(email), JSON.stringify(profile));
+    storage.setItem(key(email), JSON.stringify({ version: profile.version, goal: profile.goal, events: profile.events }));
   }
 
   return { load, save };

@@ -13,8 +13,12 @@ export const acceptsEmail = email => email.length <= 254 && /^[^\s@]+@[^\s@]+\.[
 export const acceptsPassword = password => typeof password === 'string' && password.length >= 8 && password.length <= 1024;
 export const publicUser = ({ email, name, role, disabled }) => ({ email, name, role, disabled });
 export const recoveryHash = code => createHash('sha256').update(code).digest('hex');
-export const safeEqual = (a, b) => typeof a === 'string' && typeof b === 'string' &&
-  a.length === b.length && timingSafeEqual(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8'));
+export function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const left = Buffer.from(a);
+  const right = Buffer.from(b);
+  return left.length === right.length && timingSafeEqual(left, right);
+}
 export const token = count => randomBytes(count).toString('hex');
 const hash = (password, salt) => derive(password, Buffer.from(salt, 'hex'), 600000, 32, 'sha256')
   .then(value => value.toString('hex'));

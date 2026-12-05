@@ -218,3 +218,52 @@ test('la suficiencia falta cuando no existe una unidad y la producción abierta 
   assert.equal(engine.record(catalog,profile,unit,{phase:'practice',day:'2026-02-30'}),null);
   assert.equal(engine.record(catalog,profile,unit,{phase:'production',day,answers:{'present-guide':'There is a library.'}}),null);
 });
+
+test('una valoración humana de escritura cambia la evidencia y conserva los criterios', () => {
+  const { engine, catalog } = setup();
+  const [unit] = catalog.units;
+  const day = '2026-12-05';
+  let profile = engine.migrate(null);
+  const put = (phase, answers) => {
+    profile = engine.record(catalog, profile, unit, { phase, day, answers });
+  };
+  put('diagnostic', { 'present-count':'1' });
+  put('intro');
+  put('production', { 'present-guide':'There is a pharmacy. There are two benches.' });
+  profile.events.at(-1).reviewId = 'review-test';
+  assert.equal(engine.competencies(profile, unit, day).Writing.pending, 1);
+  profile.reviews = [{ id:'review-test', review:{ reviewer:'Docente', date:day, criteria:[
+    { criterion:'Usa la forma plural.', rating:'logrado' },
+    { criterion:'Indica una ubicación.', rating:'parcial' }
+  ] } }];
+  const rated = engine.competencies(profile, unit, day);
+  assert.equal(rated.Writing.pending, 0);
+  assert.equal(rated.Writing.state, 'Practised');
+  assert.equal(rated.Speaking.state, 'Not assessed');
+  assert.equal(engine.evidence(profile, unit).state, 'Recognised');
+});
+
+test('recomienda producción oral y escrita dentro del tiempo restante y rechaza historias duplicadas', () => {
+  const { engine, catalog, storage } = setup();
+  const oral = catalog.units.find(unit => unit.id === 'en-weekend-plans');
+  const [writing] = catalog.units;
+  const day = '2026-12-05';
+  const applied = (unit, profile) => {
+    for (const phase of ['diagnostic', 'intro', 'assessment', 'transfer']) {
+      const answers = Object.fromEntries((unit.banks[phase] ?? []).map(item => [item.id, item.variants?.[0] ?? item.key]));
+      profile = engine.record(catalog, profile, unit, { phase, day, answers });
+      assert.ok(profile);
+    }
+    return profile;
+  };
+  const profile = applied(oral, applied(writing, engine.migrate(null)));
+  const tomorrow = '2026-12-06';
+  const focused = { ...catalog, units:[writing, oral] };
+  assert.deepEqual(Array.from(engine.recommend(focused, profile, tomorrow, 24), item => item.phase), ['production', 'production']);
+  assert.equal(engine.recommend(focused, profile, tomorrow, 12).length, 1);
+  assert.equal(engine.recommend(focused, profile, day, 12).length, 0);
+
+  const duplicate = { ...profile, events:[...profile.events, profile.events.at(-1)] };
+  const backend = { getItem: () => JSON.stringify(duplicate) };
+  assert.throws(() => storage.load(backend, 'student@example.test'), /inválido/);
+});

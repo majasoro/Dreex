@@ -49,6 +49,57 @@ test('administra usuarios por correo y aplica autorización, suspensión, reacti
   const users = await (await call('/api/admin/users', { session: admin })).json();
   assert.equal(users.users.length, 2);
   assert.deepEqual(Object.keys(users.users[0]).sort(), ['disabled', 'email', 'name', 'role']);
+  assert.equal((await call('/api/admin/reviews', { session: student })).status, 403);
+  assert.equal((await call('/api/learning/reviews')).status, 401);
+  const submission = { unit:'en-a11-town-services', revision:1, item:'present-guide',
+    answer:'There is a library next to the station.', owner:'admin@example.test' };
+  const send = (body, origin) => call('/api/learning/reviews', { method:'POST', body, session:student, origin });
+  assert.equal((await send(submission, 'http://example.test')).status, 403);
+  assert.equal((await send({ ...submission, revision:99 })).status, 400);
+  const delivered = await send(submission);
+  assert.equal(delivered.status, 200);
+  const { id } = await delivered.json();
+  assert.equal((await send(submission)).status, 409);
+  const taken = await (await call('/api/admin/reviews', { session:admin })).json();
+  assert.equal(taken.reviews.length, 1);
+  assert.equal(taken.reviews[0].owner, 'student@example.test');
+  const review = (session, ratings) => call('/api/admin/reviews', {
+    method:'PATCH', session, body:{ id, ratings, feedback:'Agrega una ubicación concreta.', reviewer:'Suplantación' }
+  });
+  assert.equal((await review(student, ['logrado','logrado','parcial'])).status, 403);
+  assert.equal((await review(admin, ['logrado'])).status, 400);
+  assert.equal((await review(admin, ['logrado','logrado','parcial'])).status, 200);
+  assert.equal((await review(admin, ['logrado','logrado','parcial'])).status, 409);
+  const own = (await (await call('/api/learning/reviews', { session:student })).json()).reviews;
+  assert.equal(own[0].review.reviewer, 'Admin');
+  assert.equal(own[0].review.criteria[2].rating, 'parcial');
+  assert.ok(Date.parse(own[0].review.date));
+  assert.equal((await (await call('/api/learning/reviews', { session:admin })).json()).reviews.length, 0);
+
+  const speaking = { unit:'en-weekend-plans', revision:1, item:'weekend-plans-task' };
+  assert.equal((await send({ ...speaking, answer:'Guion sin grabación' })).status, 400);
+  const wav = Buffer.alloc(46);
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(38, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(8000, 24);
+  wav.writeUInt32LE(16000, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write('data', 36);
+  wav.writeUInt32LE(2, 40);
+  assert.equal((await send({ ...speaking, audio:{type:'audio/ogg',data:wav.toString('base64')} })).status, 400);
+  const oral = await send({ ...speaking, audio:{type:'audio/wav',data:wav.toString('base64')} });
+  assert.equal(oral.status, 200);
+  const oralId = (await oral.json()).id;
+  assert.equal((await call('/api/learning/audio/' + oralId)).status, 401);
+  const downloaded = await call('/api/learning/audio/' + oralId, { session:admin });
+  assert.equal(downloaded.headers.get('content-type'), 'audio/wav');
+  assert.deepEqual(Buffer.from(await downloaded.arrayBuffer()), wav);
+
   const set = (email, disabled, origin) => call('/api/admin/users', {
     method: 'PATCH', session: admin, origin, body: { email, disabled }
   });

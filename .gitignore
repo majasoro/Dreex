@@ -1,1 +1,7 @@
 .DS_Store
+
+# datos locales de cuentas y revisiones
+/.dreex-private/
+/accounts.json
+/reviews.json
+/admin-inicial.txt

@@ -2,7 +2,7 @@
 const pedagogyExercises = (() => {
   const textTypes = new Set(['gap', 'word-formation', 'transformation', 'correction', 'translation', 'dictation']);
   const choiceTypes = new Set(['choice', 'listening', 'reading']);
-  const openTypes = new Set(['writing', 'conversation', 'communicative']);
+  const openTypes = new Set(['writing', 'speaking', 'conversation', 'communicative']);
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'")
     .trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim();
   const same = (a, b) => a.length === b.length && a.every((entry, index) => entry === b[index]);

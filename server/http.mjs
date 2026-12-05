@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { accountStore, acceptsEmail, acceptsPassword, normalizeEmail, passwordFields, publicUser, recoveryHash, safeEqual, token, validatePassword } from './accounts.mjs';
+import { reviewStore } from './reviews.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const allowedFiles = /^(?:index\.html|admin\.html|admin\.js|styles\.css|app\.js|local-accounts\.js|course-data\.js|lessons\.js|study-plan\.js|assets\/library\.jpg|legacy\/index\.html|academy\/(?:pedagogy\/)?[a-z-]+\.js)$/;
@@ -12,13 +13,13 @@ const lifetime = 8 * 60 * 60;
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const incorrectLogin = 'El correo o la contraseña no coinciden.';
 
-async function readJson(request) {
+async function readJson(request, limit = 8192) {
   if (!/^application\/json(?:;|$)/i.test(request.headers['content-type'] ?? '')) throw fail(415, 'Envía datos JSON.');
   const chunks = [];
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > 8192) throw fail(413, 'Los datos superan el límite permitido.');
+    if (size > limit) throw fail(413, 'Los datos superan el límite permitido.');
     chunks.push(chunk);
   }
   try {
@@ -32,8 +33,18 @@ async function readJson(request) {
 
 export function createDreexServer({ directory } = {}) {
   const store = accountStore(directory);
+  const reviews = reviewStore(directory);
   const sessions = new Map();
   const attempts = new Map();
+  const mutations = new Map();
+  function limit(key, count, windowMs) {
+    const now = Date.now();
+    for (const [entry, state] of mutations) if (state.until <= now) mutations.delete(entry);
+    const state = mutations.get(key) ?? { count: 0, until: now + windowMs };
+    if (state.count >= count) throw fail(429, 'Demasiados intentos. Espera antes de repetir la operación.');
+    state.count++;
+    mutations.set(key, state);
+  }
   const sessionId = request => /(?:^|;\s*)dreex_session=([0-9a-f]{64})(?:;|$)/.exec(request.headers.cookie ?? '')?.[1];
   const current = request => {
     const id = sessionId(request);
@@ -69,6 +80,7 @@ export function createDreexServer({ directory } = {}) {
       return {};
     }
     if (path === '/api/register' && method === 'POST') {
+      limit('register:' + request.socket.remoteAddress, 15, 60_000);
       const payload = await readJson(request);
       const email = normalizeEmail(payload.email);
       const name = typeof payload.name === 'string' ? payload.name.trim() : '';
@@ -109,6 +121,7 @@ export function createDreexServer({ directory } = {}) {
       return { code: code.match(/.{4}/g).join('-') };
     }
     if (path === '/api/reset' && method === 'POST') {
+      limit('reset:' + request.socket.remoteAddress, 15, 60_000);
       const payload = await readJson(request);
       const email = normalizeEmail(payload.email);
       const code = typeof payload.code === 'string' ? payload.code.toLowerCase().replace(/[\s-]/g, '') : '';
@@ -125,6 +138,25 @@ export function createDreexServer({ directory } = {}) {
       });
       if (!updated) throw fail(400, invalid);
       return {};
+    }
+    if (path === '/api/learning/reviews') {
+      if (!user) throw fail(401, 'Inicia sesión para consultar entregas.');
+      if (method === 'GET') return { reviews: reviews.own(user.email) };
+      if (method === 'POST') {
+        limit('submit:' + user.email, 12, 60_000);
+        const payload = await readJson(request, 1_410_000);
+        if (current(request)?.email !== user.email) throw fail(401, 'La sesión terminó.');
+        return reviews.submit(user, payload);
+      }
+    }
+    if (path === '/api/admin/reviews') {
+      if (user?.role !== 'admin') throw fail(user ? 403 : 401, 'Se requiere una sesión administradora.');
+      if (method === 'GET') return { reviews: reviews.queue(user.email) };
+      if (method === 'PATCH') {
+        const payload = await readJson(request);
+        if (current(request)?.role !== 'admin') throw fail(401, 'La sesión administradora terminó.');
+        return { review: reviews.review(user, payload) };
+      }
     }
     if (path === '/api/admin/users') {
       if (user?.role !== 'admin') throw fail(user ? 403 : 401, 'Se requiere una sesión administradora.');
@@ -148,12 +180,22 @@ export function createDreexServer({ directory } = {}) {
     response.end(JSON.stringify(data));
   }
 
-  return createServer(async (request, response) => {
+  return createServer({ requestTimeout: 30_000, headersTimeout: 15_000 }, async (request, response) => {
     try {
       if (!/^(?:localhost|127\.0\.0\.1)(?::\d{1,5})?$/.test(request.headers.host ?? '')) throw fail(403, 'Usa localhost.');
       response.setHeader('X-Content-Type-Options', 'nosniff');
       response.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
       const pathname = new URL(request.url, 'http://localhost').pathname;
+      const audioMatch = /^\/api\/learning\/audio\/([0-9a-f]{32})$/.exec(pathname);
+      if (audioMatch && request.method === 'GET') {
+        const user = current(request);
+        if (!user) throw fail(401, 'Inicia sesión para escuchar la entrega.');
+        const audio = reviews.audio(audioMatch[1], user);
+        if (!audio) throw fail(404, 'Audio no disponible.');
+        response.writeHead(200, { 'Content-Type': audio.type, 'Cache-Control': 'no-store' });
+        response.end(Buffer.from(audio.data, 'base64'));
+        return;
+      }
       if (pathname.startsWith('/api/')) {
         json(response, 200, await route(request, response, pathname));
       } else {

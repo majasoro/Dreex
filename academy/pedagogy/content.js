@@ -298,10 +298,29 @@ const pedagogyLibrary = (() => {
       return [phase, [gap(unit.id + '-' + phase.toLowerCase(), prompt, variants,
         'Tu respuesta encaja con la estructura y la situación.', 'Una respuesta válida es: ' + variants[0] + '.')]];
     }));
-    banks.production = [production(unit.id + '-task', 'writing', task, criteria)];
+    banks.production = [unit.id === 'weekend-plans'
+      ? production(unit.id + '-task', 'speaking',
+        'Graba una intervención de 30–60 segundos: explica tu plan de salida, propón un cambio por lluvia y ofrece ayuda.',
+        [...criteria, 'La pronunciación y el ritmo permiten seguir la propuesta.'])
+      : production(unit.id + '-task', 'writing', task, criteria)];
+    if (unit.id === 'weekend-plans') banks.production[0].dimension = 'Speaking';
     const mediation = source.id === 'survey-evidence' ? 'Explica a un vecino a quién se consultó y a quién falta consultar.' : undefined;
     units.push({ ...metadata, ...unit, knowledgeId: skill, id: 'en-' + unit.id, banks, mediation,
       references: ['cefr', 'avi', 'british'] });
+  }
+
+  const contextualReading = [
+    ['en-cafe-orders', 'drink-menu-reading', 'Según el menú, ¿qué cuesta exactamente £3?', ['El té grande', 'El té pequeño', 'El pastel'], 0,
+      'El té grande aparece con el precio £3.', 'Compara Small tea con Large tea y su precio.'],
+    ['en-incident-update', 'notice-reading', '¿Qué trabajo sigue en curso según el aviso?', ['Reabrir el portal', 'Procesar correos de confirmación', 'Cambiar el horario de recepción'], 1,
+      'Still being processed indica que los correos siguen en proceso.', 'El portal ya fue restablecido; observa el marcador still.'],
+    ['en-survey-evidence', 'survey-reading', '¿Qué grupo puede haber quedado subrepresentado?', ['Personas que no participan en los talleres', 'Todas las personas que rellenaron el formulario', 'Quienes prefieren talleres nocturnos'], 0,
+      'El formulario no preguntó por horarios a quienes no participaban.', 'Distingue las personas que respondieron de las que podrían tener otra disponibilidad.'],
+    ['en-resolve-a-misunderstanding', 'draft-reading', '¿Qué discrepancia debe aclararse primero?', ['Qué versión se debe enviar', 'El tamaño del archivo', 'La dirección del correo'], 0,
+      'Una persona pidió borrador y la otra propuso la versión final.', 'Compara draft del primer mensaje con final version del segundo.']
+  ];
+  for (const [id, ...item] of contextualReading) {
+    units.find(unit => unit.id === id).banks.practice.push(choice(...item, 'reading'));
   }
 
   // variantes inéditas de recuperación, distintas de las que ya aparecen en el historial.

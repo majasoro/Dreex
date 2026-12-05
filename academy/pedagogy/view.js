@@ -67,8 +67,10 @@ const pedagogyView = (() => {
       control = item.options.map(option => `<label><input type="${multiple ? 'checkbox' : 'radio'}"
         name="${item.id}" value="${option.id}" ${multiple ? '' : 'required'}> <span>${escape(option.label)}</span></label>`).join('');
     } else if (pedagogyExercises.openTypes.has(item.type)) {
-      control = `<label>Tu entrega<textarea name="${item.id}" rows="4" maxlength="5000" required></textarea></label>
-        <p><b>Criterios de revisión</b></p><ul>${item.rubric.map(criterion => `<li>${escape(criterion)}</li>`).join('')}</ul>`;
+      control = item.type === 'speaking' ? `<label>Grabación en WAV, WebM, M4A u Ogg, hasta 1 MB
+        <input type="file" name="${item.id}" accept="audio/wav,audio/webm,audio/mp4,audio/ogg,.m4a" required></label>` :
+        `<label>Tu entrega<textarea name="${item.id}" rows="4" maxlength="5000" required></textarea></label>`;
+      control += `<p><b>Criterios de revisión</b></p><ul>${item.rubric.map(criterion => `<li>${escape(criterion)}</li>`).join('')}</ul>`;
     } else {
       control = `<label>Tu respuesta<input type="text" name="${item.id}" autocomplete="off" maxlength="500" required></label>`;
     }
@@ -77,7 +79,10 @@ const pedagogyView = (() => {
         <p class="learning-hint" hidden>${escape(item.hint)}</p>` : ''}</fieldset>`;
   }
 
-  function form(unit, phase, items, escape) {
+  function form(unit, phase, items, escape, reviewAvailable) {
+    if (phase === 'production' && !reviewAvailable && items.some(item => item.type === 'speaking')) {
+      return '<p class="notice">Abre Dreex desde el servidor local e inicia sesión para enviar una grabación a revisión.</p>';
+    }
     const reading = items.some(item => item.type === 'reading');
     const listening = items.some(item => ['listening', 'dictation'].includes(item.type));
     return `<section class="card section" aria-labelledby="learning-phase">
@@ -87,7 +92,7 @@ const pedagogyView = (() => {
         <p id="pilotAudioStatus" role="status"></p><details id="pilotTranscript"><summary>Consultar transcripción</summary><p lang="en">${escape(unit.listening)}</p></details></div>` : ''}
       <form class="academy-form" data-pedagogy-phase="${phase}" data-pedagogy-unit="${unit.id}" data-pedagogy-form="${items.map(item => item.id).join(',')}">
         ${items.map(item => exercise(item, escape)).join('')}
-        <button class="btn" type="submit">${phase === 'production' ? 'Guardar entrega' : 'Comprobar respuestas'}</button>
+        <button class="btn" type="submit">${phase === 'production' ? (reviewAvailable ? 'Enviar para revisión' : 'Guardar entrega local') : 'Comprobar respuestas'}</button>
         <p class="form-status" role="status"></p>
       </form>
     </section>`;
@@ -98,8 +103,9 @@ const pedagogyView = (() => {
     if (!events.length) return '';
     return `<section class="section card"><h3 id="learningEvidence" tabindex="-1">Historial de evidencias</h3>${events.toReversed().map((event, index) => {
       const items = unit.banks[event.phase] ?? [];
+      const review = profile.reviews?.find(entry => entry.id === event.reviewId)?.review;
       return `<details ${index === 0 ? 'open' : ''}><summary>${labels[event.phase]} · ${event.day}
-        · ${event.fraction === null ? 'Pendiente de revisión' : Math.round(event.fraction * 100) + '% interno'}
+        · ${event.fraction === null ? (review ? 'Revisada' : 'Pendiente de revisión') : Math.round(event.fraction * 100) + '% interno'}
         ${event.assisted ? ' · Con ayuda' : ''}</summary><ol>${event.results.map(result => {
         const item = items.find(candidate => candidate.id === result.itemId);
         if (!item) return '';
@@ -107,8 +113,14 @@ const pedagogyView = (() => {
           .map(value => item.options?.find(option => option.id === value)?.label ?? value).join(' · ');
         const grade = pedagogyExercises.grade(item, result.answer);
         return `<li><b>${escape(item.prompt)}</b><p>${escape(response)}</p><p>${
-          grade?.status === 'pending' ? 'Entrega guardada para revisión.' : escape(grade?.feedback ?? '')}</p></li>`;
-      }).join('')}</ol></details>`;
+          grade?.status === 'pending' ? (event.reviewId ? 'Entrega enviada al servidor.' : 'Entrega guardada en este navegador.') : escape(grade?.feedback ?? '')}</p></li>`;
+      }).join('')}</ol>
+      ${review ? `<p><b>Revisión de ${escape(review.reviewer)}</b> · <time datetime="${escape(review.date)}">${escape(review.date.slice(0, 10))}</time></p>
+        <ul>${review.criteria.map(item => `<li>${escape(item.criterion)} · ${escape(item.rating)}</li>`).join('')}</ul>
+        <p>${escape(review.feedback)}</p>` : ''}
+      ${profile.reviewAvailable && !event.reviewId && event.phase === 'production' ? `<button class="btn secondary" type="button"
+        data-send-review="${profile.events.indexOf(event)}">Enviar entrega local a revisión</button>` : ''}
+      </details>`;
     }).join('')}</section>`;
   }
 
@@ -156,7 +168,7 @@ const pedagogyView = (() => {
       ${current.mediation ? `<p><b>Mediación</b> ${escape(current.mediation)}</p>` : ''}
       ${allowed ? `<form data-pedagogy-phase="intro" data-pedagogy-unit="${current.id}">
         <button class="btn" type="submit">Ya revisé la teoría</button><p class="form-status" role="status"></p></form>` : ''}
-      </section>` : allowed ? form(current, phase, pedagogyEngine.itemsFor(profile, current, phase, day), escape) : ''}
+      </section>` : allowed ? form(current, phase, pedagogyEngine.itemsFor(profile, current, phase, day), escape, profile.reviewAvailable) : ''}
     ${history(current, profile, escape)}`;
   }
 

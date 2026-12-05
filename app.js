@@ -299,6 +299,8 @@
     quizIndex = 0;
     currentLearningUnit = '';
     currentLearningPhase = '';
+    learnerReviews = [];
+    reviewsOwner = '';
   }
 
   async function submitAccount(form) {
@@ -439,7 +441,7 @@
       <p class="lesson-example"><b>Ejemplo</b> <span lang="en">${escapeHtml(lesson.example)}</span></p>
       ${lesson.passage ? `<blockquote lang="en">${escapeHtml(lesson.passage)}</blockquote>` : ''}
       ${lesson.transcript ? `<div class="lesson-audio">
-        <button class="btn secondary" type="button" id="playLesson">Escuchar el anuncio</button>
+        <button class="btn secondary" type="button" id="playLesson">Escuchar el anuncio con voz sintética</button>
         <p id="lessonAudioStatus" role="status"></p>
         <details><summary>Leer transcripción</summary><p lang="en">${escapeHtml(lesson.transcript)}</p></details>
       </div>` : ''}
@@ -693,10 +695,14 @@
   let currentLearningUnit = '';
   let currentLearningPhase = '';
   let learningAudio = null;
+  let learnerReviews = [];
+  let reviewsOwner = '';
 
   function learningProfile() {
     try {
-      return pedagogyStorage.load(localStorage, account.email);
+      const email = account.email;
+      return { ...pedagogyStorage.load(localStorage, email), reviewAvailable: localAccounts.serverMode,
+        reviews: reviewsOwner === email ? learnerReviews : [] };
     } catch {
       return null;
     }
@@ -725,10 +731,120 @@
     currentLearningPhase = phase;
     learningAudio = null;
     navigateTo('learning');
+    if (localAccounts.serverMode) void refreshLearnerReviews();
+  }
+
+  async function refreshLearnerReviews() {
+    const email = account?.email;
+    if (!email) return;
+    try {
+      const response = await fetch('/api/learning/reviews');
+      if (!response.ok || account?.email !== email) return;
+      const { reviews } = await response.json();
+      if (account?.email !== email) return;
+      const changed = JSON.stringify(reviews) !== JSON.stringify(learnerReviews);
+      learnerReviews = reviews;
+      reviewsOwner = email;
+      if (changed && activePage === 'learning' && !currentLearningPhase) preserveScroll(renderPage);
+    } catch {
+      // mantiene la última vista si el servidor no está disponible.
+    }
+  }
+
+  async function requestReview(unit, item, answer, audio) {
+    const response = await fetch('/api/learning/reviews', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ unit: unit.id, revision: unit.revision, item: item.id, answer, audio })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    return result.id;
+  }
+
+  function readSpeakingAudio(file) {
+    const formats = { wav: 'audio/wav', webm: 'audio/webm', m4a: 'audio/mp4', mp4: 'audio/mp4', ogg: 'audio/ogg' };
+    const type = formats[file?.name?.split('.').at(-1)?.toLowerCase()];
+    if (!type || !file?.size || file.size > 1024 * 1024) throw new Error('Adjunta un audio WAV, WebM, M4A u Ogg de máximo 1 MB.');
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ type, data: reader.result.split(',')[1] });
+      reader.onerror = () => reject(new Error('No se pudo leer la grabación.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function submitProduction(form) {
+    const email = account.email;
+    const unit = pedagogyLibrary.units.find(item => item.id === currentLearningUnit);
+    const profile = learningProfile();
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('[type="submit"]');
+    if (!unit || !profile || button.disabled || unit.id !== form.dataset.pedagogyUnit ||
+        !pedagogyEngine.eligibility(pedagogyLibrary, profile, unit, 'production', getLocalDate())) return;
+    const item = unit.banks.production[0];
+    const fields = new FormData(form);
+    button.disabled = true;
+    status.textContent = 'Enviando entrega…';
+    try {
+      const audio = item.type === 'speaking' ? await readSpeakingAudio(fields.get(item.id)) : undefined;
+      const answer = audio ? 'Grabación enviada a revisión.' : fields.get(item.id);
+      const eventInput = { phase: 'production', day: getLocalDate(), answers: { [item.id]: answer } };
+      if (!pedagogyEngine.record(pedagogyLibrary, profile, unit, eventInput)) throw new Error('Completa la entrega antes de enviarla.');
+      if (account?.email !== email) return;
+      const id = await requestReview(unit, item, answer, audio);
+      const latest = pedagogyStorage.load(localStorage, email);
+      const updated = pedagogyEngine.record(pedagogyLibrary, latest, unit, { ...eventInput, day: getLocalDate() });
+      if (!updated) throw new Error('El servidor recibió tu entrega. Vuelve a abrir la unidad para consultar su estado.');
+      updated.events.at(-1).reviewId = id;
+      pedagogyStorage.save(localStorage, email, updated);
+      if (account?.email === email && activePage === 'learning' && currentLearningUnit === unit.id) {
+        currentLearningPhase = '';
+        preserveScroll(renderPage);
+        getElement('learningEvidence')?.focus?.();
+      }
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function sendLocalReview(button) {
+    const email = account?.email;
+    if (!email || !localAccounts.serverMode || button.disabled) return;
+    const profile = learningProfile();
+    const index = Number(button.dataset.sendReview);
+    const event = profile?.events[index];
+    const unit = pedagogyLibrary.units.find(item => item.id === event?.unitId && item.revision === event.revision);
+    const row = event?.results?.[0];
+    const item = unit?.banks.production.find(candidate => candidate.id === row?.itemId);
+    if (!item || event.reviewId || item.type === 'speaking') return;
+    button.disabled = true;
+    try {
+      const id = await requestReview(unit, item, row.answer);
+      const latest = pedagogyStorage.load(localStorage, email);
+      const saved = latest.events[index];
+      if (saved?.unitId === event.unitId && saved.phase === 'production' && !saved.reviewId) {
+        saved.reviewId = id;
+        pedagogyStorage.save(localStorage, email, latest);
+      }
+      if (account?.email === email && activePage === 'learning') preserveScroll(renderPage);
+    } catch (error) {
+      const status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      status.textContent = error.message;
+      button.after(status);
+    } finally {
+      button.disabled = false;
+    }
   }
 
   function submitLearning(form) {
     if (!account || activePage !== 'learning' || learningErrors.length) return;
+    if (localAccounts.serverMode && form.dataset.pedagogyPhase === 'production') {
+      void submitProduction(form);
+      return;
+    }
     const profile = learningProfile();
     const status = form.querySelector('.form-status');
     if (!profile) {
@@ -812,6 +928,7 @@
     searchTerm = '';
     statusFilter = 'all';
     getElement('sidebar').classList.remove('open');
+    getElement('menu').setAttribute('aria-expanded', 'false');
     renderPage();
     if (scroll) window.scrollTo(0, 0);
   }
@@ -854,6 +971,8 @@
       void showRecoveryCode(b);
     } else if (b.id === 'signOut') {
       signOut();
+    } else if (d.sendReview !== undefined) {
+      void sendLocalReview(b);
     } else if (d.learningUnit !== undefined) {
       openLearningUnit(d.learningUnit, d.learningPhase);
     } else if (d.learningHint && account) {
@@ -912,7 +1031,8 @@
       saveProgress();
       applyTheme();
     } else if (b.id === 'menu') {
-      getElement('sidebar').classList.toggle('open');
+      const expanded = getElement('sidebar').classList.toggle('open');
+      getElement('menu').setAttribute('aria-expanded', String(Boolean(expanded)));
     } else if (b.id === 'playLesson' && account) {
       playListeningLesson();
     } else if (b.id === 'copyPrompt' && account) {
@@ -1007,6 +1127,14 @@
   }
 
   // conecta los controles y abre la sesión al cargar la página.
+  document.addEventListener('keydown', event => {
+    const sidebar = getElement('sidebar');
+    if (event.key !== 'Escape' || !sidebar.classList.contains('open')) return;
+    sidebar.classList.remove('open');
+    const menu = getElement('menu');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.focus();
+  });
   document.addEventListener('click', handleClick);
   document.addEventListener('input', handleInput);
   document.addEventListener('change', handleChange);
