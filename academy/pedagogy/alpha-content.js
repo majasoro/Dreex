@@ -147,5 +147,61 @@ const alphaContent = (() => {
     writing:task('writing','Writing','Escribe un informe de 160 a 190 palabras que recomiende una decisión. Incorpora el costo, la limitación de la muestra y una propuesta verificable.',
       ['Distingue datos, inferencias y recomendación.', 'Integra una concesión con un contraargumento pertinente.', 'Adapta el registro al consejo y propone una evaluación medible.'])
   });
+  const reading = (...args) => choice('reading', ...args);
+  const listening = (...args) => choice('listening', ...args);
+  // la evaluación usa estímulos nuevos, no las muestras utilizadas en práctica o transferencia.
+  const independentContexts = [
+    {
+      unit:present,
+      reading:'Notice: The pool opens at seven on weekdays. Meera teaches on Wednesdays. The café doesn’t open on Tuesdays.',
+      listening:'I’m Luis. I start work at eight on Fridays. Kim opens the office at seven. We don’t answer calls on Saturday.',
+      rows:[
+        reading('¿Quién da clase los miércoles?',['Meera','Luis','Kim'],0,'Meera teaches on Wednesdays.'),
+        reading('¿Qué servicio está cerrado el martes?',['Pool','Café','Office'],1,'The café doesn’t open on Tuesdays.'),
+        listening('¿Quién abre la oficina a las siete?',['Luis','Kim','Meera'],1,'Kim opens the office at seven.'),
+        listening('¿Cuándo dejan de atender llamadas?',['Friday','Wednesday','Saturday'],2,'We don’t answer calls on Saturday.')
+      ]
+    },
+    {
+      unit:perfect,
+      reading:'Nadia has submitted three applications this month. She sent the first on the third. Her final interview hasn’t taken place yet.',
+      listening:'We’ve collected four signatures so far. Sara signed yesterday. The landlord hasn’t replied yet.',
+      rows:[
+        reading('¿Cuántas solicitudes ha enviado este mes?',['One','Three','Four'],1,'El recuento de este mes es tres.'),
+        reading('¿Qué hecho sigue pendiente?',['La primera solicitud','La última entrevista','Abrir el plazo'],1,'La entrevista final aún no ha ocurrido.'),
+        listening('¿Quién firmó ayer?',['Sara','The landlord','Nadia'],0,'Sara signed yesterday.'),
+        listening('¿Qué acción todavía no sucede?',['Recibir la primera firma','Obtener la respuesta del arrendador','Contactar con Sara'],1,'The landlord hasn’t replied yet.')
+      ]
+    },
+    {
+      unit:argument,
+      reading:'The clinic offered one late session per week. Bookings rose 8% among existing patients. The pilot did not track people who stopped attending before it began.',
+      listening:'Our evening clinic may have reduced missed appointments, but we compared different months. Before adding sessions, we could repeat the comparison in the same season next year.',
+      rows:[
+        reading('¿A qué grupo corresponde el 8%?',['A todo el barrio','A pacientes que ya usaban la clínica','A quienes habían dejado de acudir'],1,'El 8% se observó entre pacientes existentes.'),
+        reading('¿Cuál es la limitación del registro?',['No incluye a quienes dejaron de acudir antes','No registra ninguna reserva','Solo consultó a personal nocturno'],0,'El informe no siguió a exusuarios.'),
+        listening('¿Por qué la interpretación es cautelosa?',['Se compararon los mismos meses','No hubo citas','La comparación usa meses diferentes'],2,'El mensaje dice que se compararon meses diferentes.'),
+        listening('¿Qué paso se propone?',['Añadir sesiones inmediatamente','Repetir la comparación en la misma temporada','Cerrar el servicio nocturno'],1,'Se propone contrastar la misma temporada antes de ampliar.')
+      ]
+    }
+  ];
+  for (const { unit, reading: text, listening: audio, rows } of independentContexts) {
+    unit.stimuli = { assessment: { reading: text, listening: audio, audioKind: 'synthetic' } };
+    unit.banks.assessment.push(...rows.map((row, index) => ({ id: unit.id + '-assessment-context-' + (index + 1), ...row })));
+    unit.audioKind = 'synthetic';
+  }
+  const options = values => values.map((label, index) => ({ id:String(index), label }));
+  function varied(unit, type, prompt, values, key, reason, pairs) {
+    unit.banks.practice.push({ id:unit.id + '-practice-' + type, type, prompt,
+      options:options(values), key, pairs, feedback:{correct:reason, incorrect:reason} });
+  }
+  varied(present, 'order', 'Ordena la pregunta para confirmar el horario del centro.',
+    ['the centre', 'open?', 'When', 'does'], ['2','3','0','1'], 'Pon When primero y sigue con does, el sujeto y el verbo base.');
+  varied(perfect, 'multiple', 'Selecciona dos expresiones que sitúan un hecho en un periodo pasado ya cerrado.',
+    ['yesterday', 'so far this year', 'in 2021', 'yet'], ['0','2'], 'Yesterday e in 2021 sitúan episodios terminados.');
+  varied(argument, 'match', 'Relaciona cada estructura con su función en un argumento.',
+    ['Concesión con oración completa', 'Concesión con grupo nominal', 'Posibilidad sobre un hecho pasado'],
+    ['0','1','2'], 'Although introduce la oración, despite puede introducir el nombre y may have señala posibilidad pasada.',
+    ['Although attendance fell', 'Despite the low turnout', 'The rain may have affected attendance']);
   return [present, perfect, argument];
 })();

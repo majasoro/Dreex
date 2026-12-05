@@ -289,6 +289,10 @@
   }
 
   function switchAccount(nextAccount) {
+    catalogRequest++;
+    pedagogyLibrary.units = baselineAcademy.units;
+    pedagogyLibrary.graph = baselineAcademy.graph;
+    pedagogyLibrary.archive = [];
     account = nextAccount;
     passwordResetDone = false;
     authMode = 'login';
@@ -691,7 +695,37 @@
   }
 
   // conecta la academia con la sesión y conserva las evidencias fuera del progreso histórico.
+  const baselineAcademy = { units:pedagogyLibrary.units, graph:pedagogyLibrary.graph };
   const learningErrors = pedagogyValidation.validate(pedagogyLibrary);
+  let catalogRequest = 0;
+  let curriculumRequest;
+  const curriculumUrl = './docs/knowledge-graph-alpha.json';
+
+  async function refreshLearningCatalog() {
+    if (!account || !localAccounts.serverMode) return;
+    const email = account.email;
+    const request = ++catalogRequest;
+    try {
+      curriculumRequest ??= fetch(curriculumUrl).then(response => response.ok ? response.json() : null)
+        .catch(() => null);
+      const [response, curriculum] = await Promise.all([fetch('/api/learning/catalog'), curriculumRequest]);
+      if (!response.ok || request !== catalogRequest || account?.email !== email) return;
+      const { active, archive, graph } = await response.json();
+      if (request !== catalogRequest || account?.email !== email || ![active, archive, graph].every(Array.isArray)) return;
+      const units = [...new Map([...baselineAcademy.units, ...active].map(unit => [unit.id, unit])).values()];
+      const nodes = [...new Map([...baselineAcademy.graph, ...graph].map(node => [node.id, node])).values()];
+      const candidate = { ...pedagogyLibrary, units, graph:nodes };
+      if (pedagogyValidation.validate(candidate).length) return;
+      pedagogyLibrary.units = units;
+      pedagogyLibrary.graph = nodes;
+      pedagogyLibrary.archive = [...baselineAcademy.units, ...archive];
+      if (curriculum?.schemaVersion === 1 && Array.isArray(curriculum.nodes) &&
+          !pedagogyEngine.curriculumIssues(curriculum).length) pedagogyLibrary.curriculum = curriculum;
+      if (activePage === 'learning' && !currentLearningPhase) preserveScroll(renderPage);
+    } catch {
+      // conserva el catálogo previo si la red o la validación fallan.
+    }
+  }
   let currentLearningUnit = '';
   let currentLearningPhase = '';
   let learningAudio = null;
@@ -731,7 +765,10 @@
     currentLearningPhase = phase;
     learningAudio = null;
     navigateTo('learning');
-    if (localAccounts.serverMode) void refreshLearnerReviews();
+    if (localAccounts.serverMode) {
+      void refreshLearnerReviews();
+      if (!phase) void refreshLearningCatalog();
+    }
   }
 
   async function refreshLearnerReviews() {
@@ -779,20 +816,22 @@
     const profile = learningProfile();
     const status = form.querySelector('.form-status');
     const button = form.querySelector('[type="submit"]');
+    const phase = form.dataset.pedagogyPhase;
     if (!unit || !profile || button.disabled || unit.id !== form.dataset.pedagogyUnit ||
-        !pedagogyEngine.eligibility(pedagogyLibrary, profile, unit, 'production', getLocalDate())) return;
-    const item = unit.banks.production[0];
+        !pedagogyEngine.productionPhases.includes(phase) ||
+        !pedagogyEngine.eligibility(pedagogyLibrary, profile, unit, phase, getLocalDate())) return;
+    const item = unit.banks[phase][0];
     const fields = new FormData(form);
     button.disabled = true;
     status.textContent = 'Enviando entrega…';
     try {
       const audio = item.type === 'speaking' ? await readSpeakingAudio(fields.get(item.id)) : undefined;
       const answer = audio ? 'Grabación enviada a revisión.' : fields.get(item.id);
-      const eventInput = { phase: 'production', day: getLocalDate(), answers: { [item.id]: answer } };
+      const eventInput = { phase, day: getLocalDate(), answers: { [item.id]: answer } };
       if (!pedagogyEngine.record(pedagogyLibrary, profile, unit, eventInput)) throw new Error('Completa la entrega antes de enviarla.');
       if (account?.email !== email) return;
       const id = await requestReview(unit, item, answer, audio);
-      const latest = pedagogyStorage.load(localStorage, email);
+      const latest = { ...pedagogyStorage.load(localStorage, email), reviews: profile.reviews };
       const updated = pedagogyEngine.record(pedagogyLibrary, latest, unit, { ...eventInput, day: getLocalDate() });
       if (!updated) throw new Error('El servidor recibió tu entrega. Vuelve a abrir la unidad para consultar su estado.');
       updated.events.at(-1).reviewId = id;
@@ -817,14 +856,14 @@
     const event = profile?.events[index];
     const unit = pedagogyLibrary.units.find(item => item.id === event?.unitId && item.revision === event.revision);
     const row = event?.results?.[0];
-    const item = unit?.banks.production.find(candidate => candidate.id === row?.itemId);
+    const item = unit?.banks[event?.phase]?.find(candidate => candidate.id === row?.itemId);
     if (!item || event.reviewId || item.type === 'speaking') return;
     button.disabled = true;
     try {
       const id = await requestReview(unit, item, row.answer);
       const latest = pedagogyStorage.load(localStorage, email);
       const saved = latest.events[index];
-      if (saved?.unitId === event.unitId && saved.phase === 'production' && !saved.reviewId) {
+      if (saved?.unitId === event.unitId && pedagogyEngine.productionPhases.includes(saved.phase) && !saved.reviewId) {
         saved.reviewId = id;
         pedagogyStorage.save(localStorage, email, latest);
       }
@@ -841,7 +880,7 @@
 
   function submitLearning(form) {
     if (!account || activePage !== 'learning' || learningErrors.length) return;
-    if (localAccounts.serverMode && form.dataset.pedagogyPhase === 'production') {
+    if (localAccounts.serverMode && pedagogyEngine.productionPhases.includes(form.dataset.pedagogyPhase)) {
       void submitProduction(form);
       return;
     }
@@ -908,6 +947,8 @@
     accountLink.textContent = account ? 'Mi cuenta y plan' : 'Iniciar sesión';
     accountLink.dataset.go = account ? 'account' : 'access';
     getElement('adminLink').hidden = account?.role !== 'admin';
+    const reviewerLink = getElement('reviewerStudioLink');
+    if (reviewerLink) reviewerLink.hidden = account?.role !== 'reviewer';
     const renderView = Object.hasOwn(views, activePage) ? views[activePage] : renderStudy;
     getElement('app').innerHTML = renderView();
     applyTheme();
@@ -982,7 +1023,7 @@
       b.disabled = true;
     } else if (d.learningAudio && account && activePage === 'learning') {
       const unit = pedagogyLibrary.units.find(item => item.id === d.learningAudio && item.id === currentLearningUnit);
-      if (unit) playListeningLesson(unit.listening, 'pilotAudioStatus', () => {
+      if (unit) playListeningLesson(unit.stimuli?.[currentLearningPhase]?.listening ?? unit.listening, 'pilotAudioStatus', () => {
         if (learningAudio !== 'transcript') learningAudio = 'heard';
       });
     } else if (d.go) {
@@ -1139,6 +1180,9 @@
   document.addEventListener('input', handleInput);
   document.addEventListener('change', handleChange);
   document.addEventListener('submit', handleSubmit);
+  document.addEventListener('ended', event => {
+    if (activePage === 'learning' && event.target.id === 'pilotRecording' && learningAudio !== 'transcript') learningAudio = 'heard';
+  }, true);
   document.addEventListener('toggle', event => {
     if (activePage === 'learning' && event.target.id === 'pilotTranscript' && event.target.open) learningAudio = 'transcript';
   }, true);

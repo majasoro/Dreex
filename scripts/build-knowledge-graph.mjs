@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { runInNewContext } from 'node:vm';
 
 const file = name => new URL('../docs/' + name, import.meta.url);
 const read = name => JSON.parse(readFileSync(file(name), 'utf8'));
@@ -50,9 +51,11 @@ for (const row of avi.units) {
     createHash('sha256').update(row.url).digest('hex').slice(0, 12)).avi.push(entry);
 }
 
-function link(id, prerequisites) {
+function link(id, prerequisites, rationale = 'Esta estructura usa las formas del prerrequisito.') {
   if (!nodes.has(id) || prerequisites.some(key => !nodes.has(key))) throw Error('Prerrequisito no trazable: ' + id);
-  nodes.get(id).prerequisites.push(...prerequisites);
+  const node = nodes.get(id);
+  node.prerequisites.push(...prerequisites);
+  node.relations = [...(node.relations ?? []), ...prerequisites.map(target => ({kind:'requires',target,rationale}))];
 }
 link('grammar.present-simple', ['grammar.subject-pronouns']);
 link('grammar.present-perfect-vs-past-simple', ['grammar.past-simple', 'grammar.present-perfect-simple']);
@@ -60,11 +63,50 @@ link('grammar.present-perfect-simple', ['grammar.regular-and-irregular-verbs']);
 link('grammar.third-conditional', ['grammar.past-perfect-simple', 'grammar.second-conditional']);
 link('grammar.mixed-conditionals', ['grammar.third-conditional']);
 const bridge = add('Argumentación, concesión y cautela epistémica', 'Mediation', 'B2+', null, 'qualified-argument');
-bridge.prerequisites.push('grammar.although-despite-in-spite-of', 'grammar.modal-verbs-of-possibility');
+link(bridge.id, ['grammar.although-despite-in-spite-of', 'grammar.modal-verbs-of-possibility'],
+  'La tarea combina una concesión con una estimación explícita de certeza.');
+link('grammar.defining-relative-clauses', ['grammar.basic-relative-clauses'], 'La forma básica precede al contraste entre información necesaria y adicional.');
+link('grammar.non-defining-relative-clauses', ['grammar.basic-relative-clauses'], 'El relativo básico permite distinguir la cláusula adicional y su puntuación.');
+link('grammar.reduced-relative-clauses', ['grammar.defining-relative-clauses'], 'Se reduce una relativa reconocible sin cambiar su función básica.');
+link('grammar.reporting-passive', ['grammar.passive-voice'], 'La construcción de atribución usa morfología pasiva.');
+link('grammar.advanced-passive-structures', ['grammar.passive-voice'], 'Las estructuras avanzadas mantienen auxiliar y participio de la pasiva.');
+link('grammar.advanced-quantifiers', ['grammar.quantifiers'], 'La cuantificación base establece el contraste contable/no contable.');
+link('grammar.avi-739f0400c3f2', ['grammar.there-is-there-are'],
+  'La construcción de existencia se conserva y cambia la flexión al pasado.');
+link('grammar.past-perfect-continuous', ['grammar.past-perfect-simple'], 'El punto de referencia pasado precede al contraste simple/continuo.');
+
 bridge.descriptor = 'Expone una recomendación, reconoce una objeción y explicita las limitaciones de la evidencia para otro lector.';
 
+const topicGroups = new Map();
+for (const node of nodes.values()) {
+  const key = slug(node.topic);
+  if (!topicGroups.has(key)) topicGroups.set(key, []);
+  topicGroups.get(key).push(node.id);
+}
+const content = ['alpha-content','content'].map(name =>
+  readFileSync(new URL('../academy/pedagogy/' + name + '.js', import.meta.url), 'utf8')).join('\n');
+const library = runInNewContext(content + '\npedagogyLibrary');
+for (const unit of library.units) {
+  if (!unit.curriculumId) continue;
+  const node = nodes.get(unit.curriculumId);
+  if (!node) throw Error('Unidad sin nodo válido: ' + unit.id);
+  node.units = [...(node.units ?? []), unit.id];
+}
+const relatedCandidates = [
+  ['grammar.concession-clauses', 'writing.concesion', 'mediation.qualified-argument'],
+  ['grammar.basic-relative-clauses', 'grammar.defining-relative-clauses', 'grammar.non-defining-relative-clauses'],
+  ['grammar.passive-voice', 'grammar.advanced-passive-structures', 'grammar.reporting-passive']
+];
+if (relatedCandidates.flat().some(id => !nodes.has(id))) throw Error('Candidato de auditoría no trazable.');
+const audit = {
+  relatedCandidates,
+  withoutUnits:[...nodes.values()].filter(node => !node.units?.length).map(node => node.id),
+  crossSkillCandidates:[...topicGroups.values()].filter(group => group.length > 1),
+  compoundOrBroad:[...nodes.values()].filter(node => /advanced|contrasts|conjunciones|register|presentations|pronunciation|argumentación/i.test(node.topic)).map(node => node.id),
+  unlevelled:[...nodes.values()].filter(node => !node.level).map(node => node.id)
+};
 const output = {
-  schemaVersion: 1, program: 'english-lab', profiles, nodes: [...nodes.values()],
+  schemaVersion: 1, program: 'english-lab', profiles, audit, nodes: [...nodes.values()],
   sources: {
     inventory: 'curriculum-v1.json', avi: 'avi-crosswalk.json',
     cefr: 'https://www.coe.int/en/web/common-european-framework-reference-languages'

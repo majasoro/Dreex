@@ -76,3 +76,28 @@ test('el catálogo tiene claves válidas y el corrector rechaza intentos incompl
   assert.equal(evaluate(['1', '2', '0', '2', '0', '1']).score, 6);
   assert.equal(evaluate(['0', '0', '1', '1', '1', '0']).score, 0);
 });
+
+test('el grafo Alpha traza las 334 entradas V1 y las 194 fichas AVI y no tiene ciclos', () => {
+  const graph = json('docs/knowledge-graph-alpha.json');
+  const matrix = json('docs/avi-crosswalk.json');
+  assert.equal(new Set(graph.nodes.map(node => node.id)).size, graph.nodes.length);
+  const ids = new Set(graph.nodes.flatMap(node => node.inventory));
+  assert.equal(ids.size, 334);
+  const urls = new Set(graph.nodes.flatMap(node => node.avi.map(ref => ref.url)));
+  assert.deepEqual(urls, new Set(matrix.units.map(unit => unit.url)));
+  const map = new Map(graph.nodes.map(node => [node.id, node]));
+  const active = new Set();
+  const visited = new Set();
+  function check(id) {
+    assert.ok(map.has(id), id);
+    assert.ok(!active.has(id), 'ciclo en ' + id);
+    if (visited.has(id)) return;
+    active.add(id);
+    for (const next of map.get(id).prerequisites) check(next);
+    active.delete(id);
+    visited.add(id);
+  }
+  for (const node of graph.nodes) check(node.id);
+  assert.ok(map.has('mediation.qualified-argument'));
+  assert.ok(graph.profiles['B2+']);
+});

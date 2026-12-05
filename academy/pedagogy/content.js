@@ -355,6 +355,9 @@ const pedagogyLibrary = (() => {
         index === 0 ? 'Para preguntar por varias impresoras usa Are there.' : 'Usa if o whether para introducir la pregunta.')];
       if (index > 0) delete unit.banks.sufficiency;
     }
+    if (index === 0) unit.banks.sufficiency.push(gap('present-placement-fountain',
+      'Completa con dos palabras: ___ a water fountain near reception.', ['There is'],
+      'A water fountain es singular.', 'Usa there is con un sustantivo singular.'));
     unit.minutes = { ...unit.minutes, production: 12, repair: 5, retryAssessment: 5, retryTransfer: 5, sufficiency: 4 };
   }
   const skills = ['linguistic', 'linguistic', 'reception', 'interaction', 'mediation', 'interaction', 'interaction', 'writing', 'mediation', 'interaction'];
@@ -378,6 +381,16 @@ const pedagogyLibrary = (() => {
       });
     });
   }
+  const legacyCurriculum = {
+    'en-a11-town-services':'grammar.there-is-there-are',
+    'en-a12-market-report':'grammar.avi-739f0400c3f2',
+    'en-a21-travel-interruption':'grammar.narrative-tenses',
+    'en-b11-verify-a-booking':'grammar.indirect-questions',
+    'en-b22-community-proposal':'grammar.concession-clauses',
+    'en-incident-update':'grammar.passive-voice',
+    'en-survey-evidence':'grammar.modal-verbs-of-possibility'
+  };
+  for (const unit of units) if (!unit.curriculumId && legacyCurriculum[unit.id]) unit.curriculumId = legacyCurriculum[unit.id];
   for (const unit of units) {
     for (const [bank, items] of Object.entries(unit.banks)) {
       for (const item of items) {

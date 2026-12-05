@@ -127,7 +127,7 @@ test('los prerrequisitos admiten una prueba específica de suficiencia y la reev
   assert.equal(engine.eligibility(catalog, strong, unit, 'assessment', day), false);
   const [previous] = catalog.units;
   strong = engine.record(catalog, strong, previous, { phase:'diagnostic', day, answers:{'present-count':'1'} });
-  strong = engine.record(catalog, strong, previous, { phase:'sufficiency', day, answers:{'en-a11-town-services-placement':'Are there any printers available'} });
+  strong = engine.record(catalog, strong, previous, { phase:'sufficiency', day, answers:{'en-a11-town-services-placement':'Are there any printers available','present-placement-fountain':'There is'} });
   assert.equal(engine.eligibility(catalog, strong, unit, 'assessment', day), true);
   strong = record(strong, 'assessment', {'past-question':'were there a market yesterday', 'past-tables':'1'});
   assert.equal(engine.eligibility(catalog, strong, unit, 'assessment', day), false);
@@ -266,4 +266,53 @@ test('recomienda producción oral y escrita dentro del tiempo restante y rechaza
   const duplicate = { ...profile, events:[...profile.events, profile.events.at(-1)] };
   const backend = { getItem: () => JSON.stringify(duplicate) };
   assert.throws(() => storage.load(backend, 'student@example.test'), /inválido/);
+});
+
+test('el grafo curricular orienta sin bloquear si falta una unidad y detecta ciclos', () => {
+  const { engine, catalog } = setup();
+  const curricular = JSON.parse(fs.readFileSync('docs/knowledge-graph-alpha.json','utf8'));
+  assert.equal(engine.curriculumIssues(curricular).length,0);
+  const copy = structuredClone(curricular);
+  copy.nodes.find(node => node.id === 'grammar.subject-pronouns').prerequisites.push('grammar.present-simple');
+  assert.match(engine.curriculumIssues(copy).join(' '),/Ciclo/);
+  const library = { ...catalog, curriculum:curricular };
+  const unit = library.units.find(item => item.id === 'en-alpha-present-simple');
+  const today = '2026-12-05';
+  let profile = engine.migrate(null);
+  assert.equal(engine.prerequisites(library,profile,unit)[0].status,'unavailable');
+  for (const phase of ['diagnostic','intro','practice']) {
+    const answers = Object.fromEntries((unit.banks[phase] ?? []).map(item => [item.id,item.variants?.[0] ?? item.key]));
+    profile = engine.record(library,profile,unit,{phase,day:today,answers});
+  }
+  assert.equal(engine.eligibility(library,profile,unit,'assessment',today),true);
+});
+
+test('la política configurable distingue habilidades y prioriza corregir productionWriting', () => {
+  const { engine, catalog } = setup();
+  const unit = catalog.units.find(item => item.id === 'en-alpha-present-simple');
+  const today = '2026-12-05';
+  let profile = engine.migrate(null);
+  for (const phase of ['diagnostic','intro','assessment']) {
+    const answers = Object.fromEntries((unit.banks[phase] ?? []).map(item => [item.id,item.variants?.[0] ?? item.key]));
+    profile = engine.record(catalog,profile,unit,{phase,day:today,answers,audio:'heard'});
+    assert.ok(profile);
+  }
+  assert.equal(engine.competencies(profile,unit,today).Reading.state,'Independent');
+  assert.equal(engine.competencies(profile,unit,today).Listening.state,'Independent');
+  assert.equal(engine.competencies(profile,unit,today).Speaking.state,'Not assessed');
+  const strict = {...engine.policy,skills:{...engine.policy.skills,Listening:{...engine.policy.skills.Listening,independent:3}}};
+  assert.equal(engine.competencies(profile,unit,today,strict).Listening.state,'Practised');
+  const later = '2027-01-05';
+  const expired = engine.competencies(profile,unit,later).Grammar;
+  assert.equal(expired.risk,'overdue');
+  assert.equal(expired.historical,'Independent');
+  assert.equal(engine.eligibility(catalog,profile,unit,'reassessment',later),true);
+  const item = unit.banks.productionWriting[0];
+  profile.reviews = [{id:'fixture-review',unit:unit.id,revision:unit.revision,item:item.id,dimension:'Writing',
+    review:{criteria:[{rating:'parcial'}],date:'2026-12-06'}}];
+  const focus = {...catalog,units:[unit]};
+  const nextDay = '2026-12-06';
+  const correction = engine.recommend(focus,profile,nextDay,50)[0];
+  assert.equal(correction.phase,'productionWriting');
+  assert.match(correction.reason,/Corrige/);
 });

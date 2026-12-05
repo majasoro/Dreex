@@ -88,6 +88,9 @@ const pedagogyValidation = (() => {
     for (const unit of library.units) {
       const node = library.graph.find(entry => entry.id === unit.knowledgeId);
       errors.push(...chapterErrors(unit));
+      if (unit.stimuli && (typeof unit.stimuli !== 'object' || !Object.entries(unit.stimuli).every(([phase, sample]) =>
+        pedagogyEngine.banks.includes(phase) && text(sample?.reading) && text(sample?.listening) &&
+        ['synthetic', 'recorded'].includes(sample?.audioKind)))) errors.push(unit.id + ': estímulo o tipo de audio inválido');
       if (unit.chapters && (!Number.isInteger(unit.evidenceMinimum) || unit.evidenceMinimum < 2 ||
           !['assessment', 'assessmentAlternate', 'transfer', 'transferAlternate', 'retryAssessment', 'retryTransfer', 'review', 'reviewAlternate']
             .every(phase => unit.banks?.[phase]?.length >= unit.evidenceMinimum) ||

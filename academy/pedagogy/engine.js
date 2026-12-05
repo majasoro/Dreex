@@ -1,19 +1,39 @@
 // deriva el estado a partir de evidencias y usa fechas civiles para programar el repaso.
 const pedagogyEngine = (() => {
-  const policy = Object.freeze({ recognition: 0.75, mastery: 0.8, intervals: Object.freeze([2, 7, 21, 45]), retryDays: 1, reuseDays: 2, minimumEvidence: 1, difficultyCompression: 0.15 });
-  const banks = ['diagnostic', 'practice', 'assessment', 'assessmentAlternate', 'transfer', 'transferAlternate', 'review', 'reviewAlternate', 'production', 'repair', 'retryAssessment', 'retryTransfer', 'sufficiency'];
+  const skillPolicy = Object.freeze(Object.fromEntries([
+    ['Grammar', 2, 2, 21], ['Vocabulary', 2, 2, 14], ['Reading', 2, 2, 21], ['Listening', 2, 2, 14],
+    ['Speaking', 2, 2, 14], ['Writing', 2, 2, 21], ['Pronunciation', 2, 2, 14],
+    ['Interaction', 2, 2, 14], ['Mediation', 2, 2, 21]
+  ].map(([skill, independent, applied, riskDays]) => [skill, Object.freeze({ independent, applied, reviewed:2, retention:2, riskDays })])));
+  const policy = Object.freeze({ recognition:0.75, mastery:0.8, intervals:Object.freeze([2, 7, 21, 45]),
+    retryDays:1, reuseDays:2, legacyPathMinimum:1, difficultyCompression:0.15, skills:skillPolicy,
+    minima:Object.freeze({ assessment:2, transfer:2, review:2, sufficiency:2, reassessment:2 }) });
+  const productionPhases = ['production', 'productionWriting'];
+  const banks = ['diagnostic', 'practice', 'assessment', 'assessmentAlternate', 'transfer', 'transferAlternate', 'review', 'reviewAlternate', 'production', 'productionWriting', 'repair', 'retryAssessment', 'retryTransfer', 'sufficiency'];
   const states = ['Not assessed', 'Introduced', 'Recognised', 'Practised', 'Independent', 'Applied', 'Retained'];
-  const assessments = ['assessment', 'assessmentAlternate', 'retryAssessment'];
+  const assessments = ['assessment', 'assessmentAlternate', 'retryAssessment', 'reassessment'];
   const transfers = ['transfer', 'transferAlternate', 'retryTransfer'];
-  const dimensions = ['Grammar', 'Vocabulary', 'Reading', 'Listening', 'Speaking', 'Writing', 'Pronunciation', 'Interaction', 'Mediation', 'Retention'];
+  const dimensions = [...Object.keys(skillPolicy), 'Retention'];
   const productive = new Set(['Speaking', 'Writing', 'Pronunciation', 'Interaction', 'Mediation']);
+  const bankFor = phase => phase === 'reassessment' ? 'retryAssessment' : phase;
+  const phaseFamily = phase => phase === 'reassessment' || phase === 'sufficiency' ? phase
+    : assessments.includes(phase) ? 'assessment' : transfers.includes(phase) ? 'transfer' : 'review';
+  const minimum = (unit, settings, phase) => {
+    const required = settings.minima?.[phaseFamily(phase)] ?? policy.minima[phaseFamily(phase)];
+    // una ruta histórica puede seguir avanzando; el dominio por competencia nunca reutiliza ese umbral.
+    if (!unit.evidenceMinimum && !['reassessment', 'sufficiency'].includes(phase)) return settings.legacyPathMinimum ?? 1;
+    return Math.max(2, unit.evidenceMinimum ?? 2, required);
+  };
+  function skillMinimum(skill, settings, field) {
+    return Math.max(2, settings.skills?.[skill]?.[field] ?? skillPolicy[skill]?.[field] ?? 2);
+  }
   const rank = state => states.indexOf(state);
   const pass = (event, threshold, minimum = 1) => event?.fraction >= threshold && event.fraction !== null &&
     !event.assisted && event.results?.filter(result => result.status !== 'pending').length >= minimum;
   const isDay = day => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
     Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day;
   const eventIsValid = event => event && typeof event.unitId === 'string' && Number.isInteger(event.revision) &&
-    isDay(event.day) && (event.phase === 'intro' || (banks.includes(event.phase) &&
+    isDay(event.day) && (event.phase === 'intro' || (banks.includes(bankFor(event.phase)) &&
       Array.isArray(event.results) && (event.fraction === null || (event.fraction >= 0 && event.fraction <= 1)) &&
       event.results.every(result => result && typeof result.itemId === 'string' && ['pending', 'correct', 'incorrect'].includes(result.status))));
 
@@ -53,14 +73,14 @@ const pedagogyEngine = (() => {
     let historical = state;
     let repetitions = 0;
     const retentionForms = new Set();
-    if (pass(assessment, settings.mastery, settings.minimumEvidence)) {
+    if (pass(assessment, settings.mastery, minimum(unit, settings, assessment?.phase))) {
       state = 'Independent';
-      if (pass(transfer, settings.mastery, settings.minimumEvidence) && events.indexOf(transfer) > events.indexOf(assessment)) state = 'Applied';
+      if (pass(transfer, settings.mastery, minimum(unit, settings, transfer?.phase)) && events.indexOf(transfer) > events.indexOf(assessment)) state = 'Applied';
       historical = state;
       due = addDays(assessment.day, reviewDelay(unit, 0, settings));
       for (const review of reviewed) {
         if (review.day < due) continue;
-        if (pass(review, settings.mastery, settings.minimumEvidence)) {
+        if (pass(review, settings.mastery, minimum(unit, settings, review.phase))) {
           repetitions += 1;
           needsReinforcement = false;
           retentionForms.add(review.phase);
@@ -85,31 +105,65 @@ const pedagogyEngine = (() => {
       (event.results ?? []).filter(result => result.status === 'pending' && !reviewedSubmission(profile, event))).length };
   }
 
+  // el índice curricular enlaza unidades disponibles y marca brechas como rutas orientativas.
+  function curriculumIssues(curriculum) {
+    if (!Array.isArray(curriculum?.nodes)) return ['Índice curricular inválido'];
+    const nodes = new Map(curriculum.nodes.map(node => [node?.id, node]));
+    const issues = [];
+    if (nodes.size !== curriculum.nodes.length) issues.push('Etiquetas curriculares duplicadas');
+    const active = new Set();
+    const visited = new Set();
+    function visit(id) {
+      if (visited.has(id)) return;
+      if (active.has(id)) {
+        issues.push('Ciclo: ' + id);
+        return;
+      }
+      const node = nodes.get(id);
+      if (!node || typeof node.topic !== 'string' || !Array.isArray(node.prerequisites) ||
+          (node.level !== null && (!Object.hasOwn(curriculum.profiles ?? {}, node.level) || !node.descriptor))) {
+        issues.push('Nodo curricular inválido: ' + id);
+        return;
+      }
+      active.add(id);
+      for (const dep of node.prerequisites) visit(dep);
+      active.delete(id);
+      visited.add(id);
+    }
+    for (const id of nodes.keys()) visit(id);
+    return issues;
+  }
+
   function prerequisites(library, profile, unit, settings = policy) {
     const node = library.graph.find(item => item.id === unit.knowledgeId);
-    return (node?.prerequisites ?? []).map(id => {
-      const candidates = library.units.filter(candidate => candidate.knowledgeId === id && candidate.editorial !== 'Draft');
+    const curricular = library.curriculum?.nodes.find(item => item.id === unit.curriculumId);
+    const ids = new Set([...(node?.prerequisites ?? []), ...(curricular?.prerequisites ?? [])]);
+    return [...ids].map(id => {
+      const topic = library.curriculum?.nodes.find(item => item.id === id);
+      const candidates = library.units.filter(candidate => candidate.id !== unit.id &&
+        (candidate.knowledgeId === id || candidate.curriculumId === id) && candidate.editorial !== 'Draft');
       const ready = candidates.some(candidate => {
         const info = evidence(profile, candidate, settings);
-        return rank(info.state) >= rank('Independent') ||
-          pass(info.latest('sufficiency'), settings.mastery, settings.minimumEvidence);
+        const skill = topic?.competence ?? 'Grammar';
+        return rank(competencies(profile, candidate, info.due ?? '2000-01-01', settings)[skill]?.state) >= rank('Independent') ||
+          pass(info.latest('sufficiency'), settings.mastery, minimum(candidate, settings, 'sufficiency'));
       });
-      return { id, status: ready ? 'ready' : candidates.length ? 'unmet' : 'unavailable', candidates };
+      return { id, topic:topic?.topic, status: ready ? 'ready' : candidates.length ? 'unmet' : 'unavailable', candidates };
     });
   }
 
   // usa primero material inédito y reserva la reutilización para días posteriores.
   function itemsFor(profile, unit, phase, day, settings = policy) {
-    const items = unit.banks[phase] ?? [];
-    if (!['retryAssessment', 'retryTransfer'].includes(phase)) return items;
+    const items = unit.banks[bankFor(phase)] ?? [];
+    if (!['retryAssessment', 'retryTransfer', 'reassessment'].includes(phase)) return items;
     const seen = new Map();
     for (const event of profile.events) {
-      if (event.unitId !== unit.id || event.revision !== unit.revision || event.phase !== phase) continue;
+      if (event.unitId !== unit.id || event.revision !== unit.revision || bankFor(event.phase) !== bankFor(phase)) continue;
       for (const result of event.results) seen.set(result.itemId, event.day);
     }
     return items.filter(item => !seen.has(item.id) || addDays(seen.get(item.id), settings.reuseDays) <= day)
       .sort((a, b) => (seen.get(a.id) ?? '').localeCompare(seen.get(b.id) ?? ''))
-      .slice(0, settings.minimumEvidence);
+      .slice(0, minimum(unit, settings, phase));
   }
 
   function eligibility(library, profile, unit, phase, day, settings = policy) {
@@ -118,37 +172,49 @@ const pedagogyEngine = (() => {
     const history = profile.events.filter(event => event.unitId === unit.id && event.revision === unit.revision);
     const last = group => history.findLast(event => group.includes(event.phase));
     const after = (a, b) => Boolean(a && history.indexOf(a) > history.indexOf(b));
-    const routed = prerequisites(library, profile, unit, settings).every(item => item.status === 'ready');
+    const routed = prerequisites(library, profile, unit, settings).every(item => item.status !== 'unmet');
     const assessment = last(assessments);
     const transfer = last(transfers);
-    const failure = last(assessments.concat(transfers).filter(key => progress.latest(key) && !pass(progress.latest(key), settings.mastery, settings.minimumEvidence)));
+    const failure = last(assessments.concat(transfers).filter(key => progress.latest(key) && !pass(progress.latest(key), settings.mastery, minimum(unit, settings, key))));
     const correction = progress.latest('repair');
     const repaired = after(correction, failure) && pass(correction, settings.mastery);
     if (phase === 'diagnostic') return !progress.diagnostic;
     if (!progress.diagnostic) return false;
     if (phase === 'intro') return !progress.latest('intro');
     if (phase === 'practice') return Boolean(progress.latest('intro'));
-    if (phase === 'production') return Boolean(progress.latest('intro')) && !progress.pending;
+    if (productionPhases.includes(phase)) {
+      const item = unit.banks[phase]?.[0];
+      if (!item || !progress.latest('intro')) return false;
+      const localPending = history.some(event => event.phase === phase &&
+        event.results?.some(result => result.status === 'pending') && !reviewedSubmission(profile, event));
+      const remotePending = (profile.reviews ?? []).some(entry =>
+        entry.item === item.id && entry.revision === unit.revision && !entry.review);
+      return !localPending && !remotePending;
+    }
     if (phase === 'sufficiency') return Boolean(unit.banks.sufficiency?.length) &&
-      (library.graph.some(node => node.prerequisites.includes(unit.knowledgeId))) &&
+      (library.graph.some(node => node.prerequisites.includes(unit.knowledgeId)) ||
+       library.curriculum?.nodes.some(node => node.prerequisites.includes(unit.curriculumId))) &&
       rank(progress.state) < rank('Independent') &&
-      (!progress.latest(phase) || (!pass(progress.latest(phase), settings.mastery, settings.minimumEvidence) &&
+      (!progress.latest(phase) || (!pass(progress.latest(phase), settings.mastery, minimum(unit, settings, phase)) &&
        after(progress.latest('practice'), progress.latest(phase)) && progress.latest(phase).day < day));
     if (phase === 'repair') return Boolean(progress.latest('intro') && failure && !repaired &&
-      ((assessment && !pass(assessment, settings.mastery, settings.minimumEvidence) && progress.latest('assessmentAlternate')) ||
-       (transfer && !pass(transfer, settings.mastery, settings.minimumEvidence) && progress.latest('transferAlternate'))));
+      ((assessment && !pass(assessment, settings.mastery, minimum(unit, settings, assessment?.phase)) && progress.latest('assessmentAlternate')) ||
+       (transfer && !pass(transfer, settings.mastery, minimum(unit, settings, transfer?.phase)) && progress.latest('transferAlternate'))));
+    if (phase === 'reassessment') return Boolean(routed && assessment && progress.due && day >= progress.due &&
+      addDays(assessment.day, settings.reuseDays) <= day &&
+      itemsFor(profile, unit, phase, day, settings).length >= minimum(unit, settings, phase));
     if (assessments.includes(phase)) {
-      if (!routed || rank(progress.state) >= rank('Independent') || itemsFor(profile, unit, phase, day, settings).length < settings.minimumEvidence) return false;
+      if (!routed || rank(progress.state) >= rank('Independent') || itemsFor(profile, unit, phase, day, settings).length < minimum(unit, settings, phase)) return false;
       if (phase === 'retryAssessment') return Boolean(progress.latest('assessmentAlternate') && repaired &&
-        itemsFor(profile, unit, phase, day, settings).length >= settings.minimumEvidence);
+        itemsFor(profile, unit, phase, day, settings).length >= minimum(unit, settings, phase));
       if (progress.latest(phase) ||
           (phase === 'assessmentAlternate' && (!progress.latest('assessment') || !progress.latest('practice')))) return false;
       return Boolean(progress.latest('practice')) || pass(progress.diagnostic, settings.recognition);
     }
     if (transfers.includes(phase)) {
-      if (progress.state !== 'Independent' || itemsFor(profile, unit, phase, day, settings).length < settings.minimumEvidence) return false;
+      if (progress.state !== 'Independent' || itemsFor(profile, unit, phase, day, settings).length < minimum(unit, settings, phase)) return false;
       if (phase === 'retryTransfer') return Boolean(progress.latest('transferAlternate') && repaired &&
-        itemsFor(profile, unit, phase, day, settings).length >= settings.minimumEvidence);
+        itemsFor(profile, unit, phase, day, settings).length >= minimum(unit, settings, phase));
       return !progress.latest(phase) && (phase === 'transfer' || Boolean(progress.latest('transfer')));
     }
     return ['review', 'reviewAlternate'].includes(phase) && Boolean(progress.due && progress.due <= day && phase === progress.reviewPhase);
@@ -168,59 +234,99 @@ const pedagogyEngine = (() => {
     return 'Grammar';
   }
 
+  // vuelve a reunir evidencia reciente por habilidad después de un error evaluado.
   function competencies(profile, unit, day, settings = policy) {
-    const result = Object.fromEntries(dimensions.map(key => [key, { state: 'Not assessed', attempts: 0, pending: 0, retained: false }]));
+    const result = Object.fromEntries(dimensions.map(key => [key, {
+      state: 'Not assessed', historical: 'Not assessed', attempts: 0, pending: 0, retained: false, lastProof:null, risk:null
+    }]));
+    const samples = Object.fromEntries(dimensions.map(key => [key, {
+      independent: new Set(), applied: new Set(), reviews: new Map(), production: new Set()
+    }]));
     const events = profile.events.filter(event => event.unitId === unit.id && event.revision === unit.revision);
-    const retention = new Map();
+    const due = evidence(profile, unit, settings).due;
     function raise(entry, state) {
       if (rank(state) > rank(entry.state)) entry.state = state;
+      if (rank(state) > rank(entry.historical)) entry.historical = state;
+    }
+    function oralOrWritten(entry, proof, itemId, review, dimension) {
+      if (!review) entry.pending++;
+      else if (review.criteria.length && review.criteria.every(item => item.rating === 'logrado')) {
+        proof.production.add(itemId);
+        if (typeof review.date === 'string' && isDay(review.date.slice(0, 10))) entry.lastProof = review.date.slice(0, 10);
+        raise(entry, proof.production.size >= skillMinimum(dimension, settings, 'reviewed') ? 'Independent' : 'Practised');
+      } else {
+        proof.production.delete(itemId);
+        entry.state = 'Practised';
+      }
     }
     for (const event of events) {
       if (event.phase === 'intro') {
         raise(result.Grammar, 'Introduced');
         continue;
       }
-      for (const row of event.results ?? []) {
-        const item = unit.banks[event.phase]?.find(candidate => candidate.id === row.itemId);
-        if (!item) continue;
-        const dimension = row.dimension ?? dimensionFor(item);
+      const dimensionsInError = new Set();
+      const assessed = assessments.includes(event.phase) || transfers.includes(event.phase);
+      const spaced = ['review', 'reviewAlternate'].includes(event.phase);
+      const rows = event.results.flatMap(row => {
+        const item = unit.banks[bankFor(event.phase)]?.find(candidate => candidate.id === row.itemId);
+        const dimension = item && (row.dimension ?? dimensionFor(item));
+        return result[dimension] ? [{ row, dimension }] : [];
+      });
+      for (const { row, dimension } of rows) {
         const entry = result[dimension];
-        if (!entry) continue;
+        const proof = samples[dimension];
         entry.attempts++;
         if (row.status === 'pending') {
-          const review = reviewedSubmission(profile, event);
-          if (!review) entry.pending++;
-          else raise(entry, review.criteria.every(criterion => criterion.rating === 'logrado') ? 'Independent' : 'Practised');
-          continue;
+          oralOrWritten(entry, proof, row.itemId, reviewedSubmission(profile, event), dimension);
+        } else if (row.status === 'incorrect' && (assessed || spaced)) {
+          dimensionsInError.add(dimension);
+          if (assessed) proof.independent.clear();
+          proof.applied.clear();
+          proof.reviews.clear();
+          entry.state = spaced && proof.independent.size >= skillMinimum(dimension, settings, 'independent') ? 'Independent' : 'Practised';
         }
-        if (row.status !== 'correct' || productive.has(dimension)) continue;
+      }
+      for (const { row, dimension } of rows) {
+        if (row.status !== 'correct' || productive.has(dimension) || dimensionsInError.has(dimension)) continue;
+        const entry = result[dimension];
+        const proof = samples[dimension];
         if (event.phase === 'diagnostic') raise(entry, 'Recognised');
         if (['practice', 'repair'].includes(event.phase)) raise(entry, 'Practised');
-        if (assessments.includes(event.phase) && pass(event, settings.mastery, settings.minimumEvidence)) raise(entry, 'Independent');
-        if (transfers.includes(event.phase) && pass(event, settings.mastery, settings.minimumEvidence) &&
-            rank(entry.state) >= rank('Independent')) raise(entry, 'Applied');
-      }
-      if (['review', 'reviewAlternate'].includes(event.phase)) {
-        for (const dimension of new Set(event.results.map(row => row.dimension ??
-          dimensionFor(unit.banks[event.phase]?.find(item => item.id === row.itemId) ?? {})))) {
-          if (!result[dimension] || productive.has(dimension)) continue;
-          if (!pass(event, settings.mastery, settings.minimumEvidence)) retention.delete(dimension);
-          else if (event.results.some(row => row.status === 'correct' && (row.dimension ??
-            dimensionFor(unit.banks[event.phase].find(item => item.id === row.itemId) ?? {})) === dimension)) {
-            if (!retention.has(dimension)) retention.set(dimension, new Set());
-            retention.get(dimension).add(event.phase);
-          }
+        if (!pass(event, settings.mastery)) continue;
+        if (assessments.includes(event.phase)) {
+          if (!pass(event, settings.mastery, minimum(unit, settings, event.phase))) continue;
+          entry.lastProof = event.day;
+          proof.independent.add(row.itemId);
+          raise(entry, proof.independent.size >= skillMinimum(dimension, settings, 'independent') ? 'Independent' : 'Practised');
+        } else if (transfers.includes(event.phase) && proof.independent.size >= skillMinimum(dimension, settings, 'independent')) {
+          entry.lastProof = event.day;
+          proof.applied.add(row.itemId);
+          if (proof.applied.size >= skillMinimum(dimension, settings, 'applied')) raise(entry, 'Applied');
+        } else if (spaced && proof.independent.size >= skillMinimum(dimension, settings, 'independent')) {
+          entry.lastProof = event.day;
+          proof.reviews.set(event.phase, event.day);
         }
       }
     }
-    const unitEvidence = evidence(profile, unit, settings);
-    for (const [dimension, forms] of retention) {
-      if (forms.size >= 2 && rank(result[dimension].state) >= rank('Independent')) {
-        result[dimension].retained = !unitEvidence.due || unitEvidence.due >= day;
-        result.Retention.attempts += forms.size;
-        raise(result.Retention, 'Retained');
-        if (result[dimension].retained) raise(result[dimension], 'Retained');
+    for (const submission of profile.reviews ?? []) {
+      if (submission.unit !== unit.id || submission.revision !== unit.revision ||
+          events.some(event => event.reviewId === submission.id) || !result[submission.dimension]) continue;
+      const entry = result[submission.dimension];
+      entry.attempts++;
+      oralOrWritten(entry, samples[submission.dimension], submission.item, submission.review, submission.dimension);
+    }
+    for (const [dimension, proof] of Object.entries(samples)) {
+      const entry = result[dimension];
+      const limit = settings.skills?.[dimension]?.riskDays ?? skillPolicy[dimension]?.riskDays ?? 21;
+      if (entry.lastProof && day > addDays(entry.lastProof, limit) && rank(entry.historical) >= rank('Independent')) {
+        entry.risk = 'overdue';
+        if (rank(entry.state) >= rank('Independent')) entry.state = 'Practised';
       }
+      if (new Set(proof.reviews.values()).size < skillMinimum(dimension, settings, 'retention')) continue;
+      result[dimension].retained = Boolean(due && due >= day && entry.risk !== 'overdue');
+      result.Retention.attempts += proof.reviews.size;
+      raise(result.Retention, result[dimension].retained ? 'Retained' : 'Practised');
+      if (result[dimension].retained && proof.applied.size >= skillMinimum(dimension, settings, 'applied')) raise(result[dimension], 'Retained');
     }
     return result;
   }
@@ -254,24 +360,36 @@ const pedagogyEngine = (() => {
         if (row.status === 'incorrect' && row.dimension) crossErrors.set(row.dimension, (crossErrors.get(row.dimension) ?? 0) + 1);
       }
     }
+    const uncovered = new Set(library.units.filter(unit => !profile.goal || unit.level.startsWith(profile.goal))
+      .flatMap(unit => prerequisites(library, profile, unit, settings)
+      .filter(item => item.status === 'unmet').flatMap(item => item.candidates.map(candidate => candidate.id))));
     const queue = library.units.flatMap(unit => {
       const progress = evidence(profile, unit, settings);
-      const order = ['review', 'reviewAlternate', 'repair', 'transfer', 'transferAlternate', 'retryTransfer', 'diagnostic', 'intro', 'practice', 'assessment', 'assessmentAlternate', 'retryAssessment', 'sufficiency', 'production'];
+      const order = ['review', 'reviewAlternate', 'reassessment', 'repair', 'transfer', 'transferAlternate', 'retryTransfer', 'diagnostic', 'intro', 'practice', 'assessment', 'assessmentAlternate', 'retryAssessment', 'sufficiency', ...productionPhases];
       const phases = order.filter(phase => eligibility(library, profile, unit, phase, day, settings));
-      const production = phases.includes('production') && !progress.latest('production') &&
+      const correction = productionPhases.find(key => {
+        if (!phases.includes(key)) return false;
+        const item = unit.banks[key]?.[0];
+        const latest = profile.reviews?.findLast(entry => entry.unit === unit.id && entry.revision === unit.revision &&
+          entry.item === item?.id);
+        return latest?.review?.criteria.some(criterion => criterion.rating !== 'logrado');
+      });
+      const dueReview = phases.find(key => key.startsWith('review'));
+      const nextProduction = productionPhases.find(key => phases.includes(key) && !progress.latest(key));
+      const production = nextProduction &&
         rank(progress.state) >= rank('Applied');
-      const phase = (production && !phases.some(key => key.startsWith('review')) ? 'production' : undefined) ?? phases.find(key => key !== 'practice' || !progress.latest(key)) ??
+      const phase = dueReview ?? correction ?? (production && !phases.some(key => key.startsWith('review')) ? nextProduction : undefined) ?? phases.find(key => key !== 'practice' || !progress.latest(key)) ??
         (progress.state === 'Practised' || progress.latest('intro') ? phases.find(key => key === 'practice') : undefined);
-      if (!phase || (rank(progress.state) >= rank('Applied') && !phase.startsWith('review') && phase !== 'production')) return [];
+      if (!phase || (rank(progress.state) >= rank('Applied') && !phase.startsWith('review') && phase !== 'reassessment' && !productionPhases.includes(phase))) return [];
       const recurring = Object.values(progress.errors).some(count => count >= 2) ||
         Object.values(unit.banks).flat().some(item => (crossErrors.get(dimensionFor(item)) ?? 0) >= 2);
       const matchesGoal = !profile.goal || unit.level.startsWith(profile.goal);
       const weak = progress.diagnostic && !pass(progress.diagnostic, settings.recognition);
-      const priority = (phase.startsWith('review') ? 100 : 0) + (matchesGoal ? 12 : 0) +
+      const priority = (phase.startsWith('review') ? 100 : 0) + (correction === phase ? 45 : 0) + (uncovered.has(unit.id) ? 16 : 0) + (matchesGoal ? 12 : 0) +
         (recurring ? 8 : 0) + (weak ? 6 : 0) + (progress.diagnostic ? 4 : 0);
       return [{
-        unit, phase, recurring, priority, minutes: unit.minutes[phase],
-        reason: phase.startsWith('review') ? 'Repaso pendiente' : phase === 'production' ? 'Falta evidencia de producción' : phase === 'repair' ? 'Práctica correctiva tras los intentos anteriores' : recurring ? 'Errores recurrentes' :
+        unit, phase, recurring, priority, minutes: unit.minutes[bankFor(phase)],
+        reason: phase.startsWith('review') ? 'Repaso pendiente' : correction === phase ? 'Corrige y vuelve a enviar tu producción' : phase === 'reassessment' ? 'Renueva la evidencia independiente' : uncovered.has(unit.id) ? 'Prerrequisito de una unidad disponible' : productionPhases.includes(phase) ? 'Falta evidencia de producción' : phase === 'repair' ? 'Práctica correctiva tras los intentos anteriores' : recurring ? 'Errores recurrentes' :
           matchesGoal && profile.goal ? 'Prioridad de tu objetivo' : 'Siguiente paso disponible'
       }];
     }).sort((a, b) => b.priority - a.priority);
@@ -288,7 +406,7 @@ const pedagogyEngine = (() => {
       }
     }
     const spent = profile.events.filter(event => event.day === day).reduce((total, event) =>
-      total + (library.units.find(unit => unit.id === event.unitId)?.minutes[event.phase] ?? 0), 0);
+      total + (library.units.find(unit => unit.id === event.unitId)?.minutes[bankFor(event.phase)] ?? 0), 0);
     let remaining = Math.max(0, minutes - spent);
     return [...selected, ...deferred].filter(item => {
       if (item.minutes > remaining) return false;
@@ -297,5 +415,5 @@ const pedagogyEngine = (() => {
     });
   }
 
-  return { policy, banks, states, dimensions, migrate, evidence, competencies, prerequisites, itemsFor, eligibility, record, recommend, addDays };
+  return { policy, banks, productionPhases, states, dimensions, bankFor, curriculumIssues, migrate, evidence, competencies, prerequisites, itemsFor, eligibility, record, recommend, addDays };
 })();
