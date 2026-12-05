@@ -453,7 +453,7 @@
   }
 
   // usa una voz inglesa instalada en el dispositivo para el ejercicio de escucha.
-  function playListeningLesson(transcript = studyLessons.listening.transcript, statusId = 'lessonAudioStatus') {
+  function playListeningLesson(transcript = studyLessons.listening.transcript, statusId = 'lessonAudioStatus', onComplete) {
     const status = getElement(statusId);
     const speech = window.speechSynthesis;
     const voice = speech?.getVoices().find(item => item.localService && /^en\b/i.test(item.lang));
@@ -467,7 +467,7 @@
     announcement.lang = voice.lang;
     announcement.rate = 0.9;
     announcement.onstart = () => { status.textContent = 'Reproduciendo el anuncio…'; };
-    announcement.onend = () => { status.textContent = 'Terminó el anuncio.'; };
+    announcement.onend = () => { status.textContent = 'Terminó el anuncio.'; onComplete?.(); };
     announcement.onerror = event => {
       if (!['canceled', 'interrupted'].includes(event.error)) {
         status.textContent = 'No se pudo reproducir el anuncio. Puedes leer la transcripción.';
@@ -692,6 +692,7 @@
   const learningErrors = pedagogyValidation.validate(pedagogyLibrary);
   let currentLearningUnit = '';
   let currentLearningPhase = '';
+  let learningAudio = null;
 
   function learningProfile() {
     try {
@@ -722,6 +723,7 @@
     window.speechSynthesis?.cancel();
     currentLearningUnit = id;
     currentLearningPhase = phase;
+    learningAudio = null;
     navigateTo('learning');
   }
 
@@ -742,7 +744,7 @@
       const phase = form.dataset.pedagogyPhase;
       const unit = pedagogyLibrary.units.find(item => item.id === form.dataset.pedagogyUnit);
       if (!unit || currentLearningUnit !== unit.id || currentLearningPhase !== phase) return;
-      const items = Object.hasOwn(unit.banks, phase) ? unit.banks[phase] : [];
+      const items = pedagogyEngine.itemsFor(profile, unit, phase, getLocalDate());
       const answers = Object.fromEntries(items.map(item => {
         let answer;
         if (item.type === 'multiple') answer = fields.getAll(item.id);
@@ -753,7 +755,8 @@
         return [item.id, answer];
       }));
       updated = pedagogyEngine.record(pedagogyLibrary, profile, unit, {
-        phase, day: getLocalDate(), answers, hints: items.filter(item => fields.get('hint-' + item.id) === 'yes').map(item => item.id)
+        phase, day: getLocalDate(), answers, form: form.dataset.pedagogyForm,
+        audio: getElement('pilotTranscript')?.open || learningAudio === 'transcript' ? 'transcript' : learningAudio, hints: items.filter(item => fields.get('hint-' + item.id) === 'yes').map(item => item.id)
       });
     }
     if (!updated) {
@@ -860,7 +863,9 @@
       b.disabled = true;
     } else if (d.learningAudio && account && activePage === 'learning') {
       const unit = pedagogyLibrary.units.find(item => item.id === d.learningAudio && item.id === currentLearningUnit);
-      if (unit) playListeningLesson(unit.listening, 'pilotAudioStatus');
+      if (unit) playListeningLesson(unit.listening, 'pilotAudioStatus', () => {
+        if (learningAudio !== 'transcript') learningAudio = 'heard';
+      });
     } else if (d.go) {
       if (d.go === 'learning') {
         openLearningUnit('');
@@ -1006,6 +1011,9 @@
   document.addEventListener('input', handleInput);
   document.addEventListener('change', handleChange);
   document.addEventListener('submit', handleSubmit);
+  document.addEventListener('toggle', event => {
+    if (activePage === 'learning' && event.target.id === 'pilotTranscript' && event.target.open) learningAudio = 'transcript';
+  }, true);
   selectedDay = getRelevantSession().id;
   renderPage();
   if (localAccounts.serverMode) {

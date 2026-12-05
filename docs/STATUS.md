@@ -33,3 +33,9 @@ La teoría, los ejemplos y las actividades de estudio requieren una sesión acti
 ## Administración local
 
 El servidor Node habilita sesiones por correo y contraseña y reserva el panel de gestión al rol administrador. Permite consultar, suspender y reactivar cuentas de estudiantes. La compatibilidad de origen conserva el avance y el plan locales. Las cuentas de navegador anteriores se incorporan al servidor al iniciar sesión. La contraseña inicial de la primera cuenta administradora se materializa fuera del repositorio.
+
+## Motor 2.0 · recuperación, evidencias y planificación
+
+La rama de trabajo es `feat/pedagogical-engine`. Los reintentos de evaluación y transferencia abren variantes adicionales tras una práctica correctiva. Se conservan los intentos previos y se aplica un intervalo antes de reutilizar un reactivo. El perfil distingue evidencia por competencia, y una entrega pendiente no acredita producción. El progreso muestra el dominio histórico, el refuerzo reciente y las fechas de repaso. El prerrequisito del pasado existencial se puede comprobar mediante una prueba del conocimiento previo. El catálogo de diez unidades continúa en Review.
+
+Se ejecutaron siete pruebas del motor para ciclos de recuperación, fechas, suficiencia, referencias, formatos, persistencia y producción pendiente. La verificación de los siguientes EPICS se registra por separado cuando concluya.

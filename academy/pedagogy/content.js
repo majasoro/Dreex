@@ -167,7 +167,178 @@ const pedagogyLibrary = (() => {
     choice('proposal-transfer-pool', 'Una piscina obtuvo 18 respuestas favorables de 22. Solo consultaron a quienes ya asistían. ¿Qué resumen enviarías al comité?', ['The survey proves demand across town.', 'Although current users were positive, the survey tells us little about non-users.', 'Despite most users were positive, nobody wants later hours.'], 1, 'Distingue la valoración de los usuarios actuales de lo que se ignora sobre los demás.', 'La muestra solo incluye usuarios actuales; no generalices al conjunto de la ciudad.')
   ];
   units.forEach((unit, index) => { unit.banks.transferAlternate = [newContexts[index]]; });
-  const skills = ['linguistic', 'linguistic', 'reception', 'interaction', 'mediation'];
+  // unidades de referencia nuevas. cada evidencia cambia de encargo o contexto.
+  const references = [
+    {
+      id: 'cafe-orders', skill: 'en.requests.cafe', level: 'A1.1', difficulty: 1, title: 'Pide algo en una cafetería',
+      objective: 'Pide una bebida o un alimento y confirma el tamaño o el precio.',
+      theory: 'I’d like + sustantivo expresa una petición cortés. Para pedir una bebida contable, incluye a o an si no se indica otra cantidad. Can I have…? ofrece una alternativa. How much is…? pregunta por el precio de un producto. Para responder a una oferta usa Yes, please o No, thank you según lo que quieras.',
+      structure: 'I’d like + sustantivo. Can I have + sustantivo? How much is + producto?',
+      example: 'I’d like an orange juice, please. How much is the small one?',
+      commonError: '“I like a tea” suele expresar gusto o resultar extraño en un pedido; usa I’d like a tea para el encargo.',
+      vocabulary: 'still water, small, large, slice, receipt', pronunciation: 'Al pedir, destaca el producto y luego el tamaño: a TEA, a SMALL one.',
+      reading: 'Counter menu: Small tea £2. Large tea £3. A slice of lemon cake £4.',
+      listening: 'The small coffee is two pounds fifty. We have oat milk, but we are out of orange juice.',
+      prompts: [
+        ['Completa la petición: I’d ___ a cup of tea.', 'like'],
+        ['Según el menú, ¿cuánto cuesta el té pequeño? Escribe “two pounds”.', 'two pounds'],
+        ['Completa la pregunta de precio: How ___ is the soup?', 'much'],
+        ['Completa: Can I ___ a small coffee, please?', 'have'],
+        ['En otra cafetería quieres preguntar por el precio de un sándwich. Completa: How much ___ the sandwich?', 'is'],
+        ['Queda un solo pedido para llevar. Completa: I’d like ___ orange juice, please.', 'an'],
+        ['Reformula “I like a coffee” como petición. Escribe la frase completa.', "I’d like a coffee"],
+        ['Completa una petición de dos galletas: I’d like ___ biscuits, please.', 'two'],
+        ['Para rechazar una oferta con cortesía, completa: No, ___ you.', 'thank']
+      ],
+      task: 'Escribe un diálogo de cuatro turnos. Pide una bebida, pregunta el precio y confirma el tamaño.',
+      criteria: ['El pedido distingue producto y tamaño.', 'La pregunta de precio es comprensible.', 'La petición y la despedida son corteses.']
+    },
+    {
+      id: 'weekend-plans', skill: 'en.future.intention', level: 'A2.2', difficulty: 2, title: 'Negocia un plan para el fin de semana',
+      objective: 'Distingue un plan ya previsto de una decisión tomada en el momento.',
+      theory: 'Usa be going to con un plan o intención previa. Will puede anunciar una decisión espontánea, aunque también expresa predicción o compromiso. Un presente continuo con referencia temporal puede indicar un arreglo concreto. Al negociar, expresa primero la restricción y luego la alternativa.',
+      structure: 'am/is/are going to + verbo base; will + verbo base.',
+      example: 'We’re going to cycle on Sunday. Oh, you don’t have a helmet? I’ll bring an extra one.',
+      commonError: '“I going to visit.” La estructura necesita am antes de going.',
+      vocabulary: 'helmet, forecast, cancel, meet up, spare', pronunciation: 'En habla informal going to puede reducirse, pero mantén going to completo al escribir.',
+      reading: 'Mina: We booked the bikes for ten. If the forecast gets worse, I can cancel before nine.',
+      listening: 'I already bought the tickets. Do you need a lift? I’ll pick you up if you tell me where you live.',
+      prompts: [
+        ['Escribe el auxiliar: We ___ going to visit Maya tomorrow.', 'are'],
+        ['Acaban de decirte que el ascensor está descompuesto. Ofrécete a ayudar: I ___ carry your bag.', 'will'],
+        ['Completa la intención previa: She is ___ to call her cousin tonight.', 'going'],
+        ['Corrige “He going to cook”. Escribe la frase completa.', 'He is going to cook', "He’s going to cook"],
+        ['Decides en el instante elegir el tren. Completa: I ___ take the train, then.', 'will'],
+        ['Pregunta por una intención: ___ they going to invite Pablo?', 'are'],
+        ['Corrige “We will to book a table”.', 'We will book a table', "We’ll book a table"],
+        ['Completa la negativa: They are ___ going to drive tonight.', 'not'],
+        ['Ella ya tiene un plan. Completa con be en presente: I think she ___ going to rent a bike.', 'is']
+      ],
+      task: 'Escribe un intercambio para replanificar una salida por lluvia. Explica la intención previa, propone un cambio y ofrece ayuda.',
+      criteria: ['Se distingue la intención previa de una decisión nueva.', 'Se propone una alternativa viable.', 'Se responde explícitamente a la restricción del interlocutor.']
+    },
+    {
+      id: 'incident-update', skill: 'en.reports.passive', level: 'B1.2', difficulty: 3, title: 'Redacta una actualización de servicio',
+      objective: 'Informa qué acciones se realizaron y centra el mensaje en el servicio afectado.',
+      theory: 'La pasiva usa una forma de be y el participio. En un aviso, el servicio o elemento afectado ocupa el primer lugar. Indica el agente con by si es relevante para la responsabilidad. La pasiva no elimina la necesidad de decir cuándo ocurrió la acción ni de distinguir hechos confirmados de hipótesis.',
+      structure: 'Servicio + was/were + participio. Servicio + has/have been + participio.',
+      example: 'The lift was repaired at noon. Two warning signs have been removed from the lobby.',
+      commonError: '“The lift was repair.” Después de was usa el participio repaired.',
+      vocabulary: 'outage, lift, restore, disruption, warning', pronunciation: 'En un aviso, destaca la palabra que cambia la decisión del usuario: RESTORED o STILL CLOSED.',
+      reading: 'The booking portal was restored at 14:10. Confirmation emails are still being processed.',
+      listening: 'One entrance was reopened this morning. The other will stay closed while the floor is repaired.',
+      prompts: [
+        ['Completa el participio de repair: The door was ___ at noon.', 'repaired'],
+        ['Completa el auxiliar: Two tickets ___ issued yesterday.', 'were'],
+        ['Transforma “They cancelled the class”. Empieza con The class.', 'The class was cancelled', 'The class was canceled'],
+        ['Completa con el participio de send: Three notices have been ___.', 'sent'],
+        ['Transforma “A technician reset the router”. Empieza con The router e incluye el agente.', 'The router was reset by a technician'],
+        ['Completa: The lost keys have ___ returned to reception.', 'been'],
+        ['Corrige “The signs was removed”.', 'The signs were removed'],
+        ['Completa con el participio de write: The notice was ___ by the coordinator.', 'written'],
+        ['Transforma “They have locked the gates”. Empieza con The gates.', 'The gates have been locked']
+      ],
+      task: 'Redacta un aviso de 70–100 palabras sobre dos servicios recuperados y uno aún afectado. Indica cuándo se espera otra actualización.',
+      criteria: ['El aviso distingue servicios recuperados y pendientes.', 'Emplea pasivas comprensibles con auxiliares correctos.', 'El lector sabe cuándo consultar el próximo aviso.']
+    },
+    {
+      id: 'survey-evidence', skill: 'en.argumentation.hedging', level: 'B2.1', difficulty: 4, title: 'Interpreta un resultado sin exagerarlo',
+      objective: 'Distingue lo que muestran los datos de una explicación que requiere más evidencia.',
+      theory: 'May, might y could permiten indicar una explicación posible. Sugiere la hipótesis después de describir el dato e identifica cuál evidencia faltaría para confirmarla. Apparently puede señalar una impresión basada en indicios, pero no reemplaza atribuir la fuente cuando corresponde.',
+      structure: 'The results suggest that… / A factor might be… / We cannot conclude that…',
+      example: 'Attendance rose after the schedule change. The change may have helped, but school holidays could also explain the rise.',
+      commonError: '“The survey proves maybe that…” Mezcla certeza con posibilidad. Usa suggests o specifies exactamente qué muestra el dato.',
+      vocabulary: 'response rate, sample, assumption, plausible, follow-up', pronunciation: 'Enfatiza may o might cuando sea importante distinguir hipótesis de conclusión.',
+      reading: 'The council received 52 responses through a voluntary form. Most respondents requested evening workshops. The form did not ask non-participants about their schedules.',
+      listening: 'The online survey reached current members. We will interview former members before drawing broader conclusions.',
+      prompts: [
+        ['Completa: The data ___ that weekly attendance rose. Usa suggest en presente.', 'suggest'],
+        ['Completa la hipótesis pasada: The change might ___ affected the figures.', 'have'],
+        ['Corrige la forma verbal: The campaign may explains the rise.', 'The campaign may explain the rise'],
+        ['Completa: This sample is too small to draw firm ___. Usa el plural de conclusion.', 'conclusions'],
+        ['Completa con un modal de posibilidad: The lower response rate ___ reflect the timing of the survey.', 'may', 'might', 'could'],
+        ['Completa con un solo auxiliar: The change could ___ reduced travel time last year.', 'have'],
+        ['Corrige: These results suggests a possible link.', 'These results suggest a possible link'],
+        ['Completa con una palabra: The authors could ___ verify whether the increase lasted.', 'not'],
+        ['Reformula con may: It is possible that the turnout reflects a seasonal change.', 'The turnout may reflect a seasonal change']
+      ],
+      task: 'Resume el informe para una junta vecinal. Distingue el resultado de la hipótesis y propone una comprobación adicional.',
+      criteria: ['Atribuye la evidencia a la muestra que se consultó.', 'Usa lenguaje proporcional a la fuerza del dato.', 'Propone una comprobación que respondería una duda identificada.']
+    },
+    {
+      id: 'resolve-a-misunderstanding', skill: 'en.interaction.repair', level: 'B2.2', difficulty: 4, title: 'Resuelve un malentendido por escrito',
+      objective: 'Identifica una interpretación conflictiva y propone un acuerdo verificable.',
+      theory: 'Para resolver un malentendido, describe las interpretaciones con lenguaje neutral, confirma la intención y termina con un acuerdo verificable. I understood X to mean Y permite explicar tu interpretación. Did you mean…? o Just to check… ayudan a verificar. Resume quién hará qué y cuándo.',
+      structure: 'I understood X to mean Y. Did you mean…? So we agreed that…',
+      example: 'I understood “by Friday” to mean Friday morning. Did you mean by the end of the day? Let’s agree on 4 p.m.',
+      commonError: '“Did you meant…?” Did lleva el verbo base mean.',
+      vocabulary: 'deadline, clarify, draft, final copy, close of business', pronunciation: 'Puedes destacar Friday o final copy para señalar el punto concreto de la discrepancia.',
+      reading: 'Message A: Please share the draft by Friday. Message B: I can send the final version on Friday evening.',
+      listening: 'When I said Friday, I meant the draft by noon. We can publish the final copy on Monday.',
+      prompts: [
+        ['Completa la aclaración: Did you ___ Monday or Tuesday?', 'mean'],
+        ['Completa: I understood “today” to ___ before noon.', 'mean'],
+        ['Corrige la pregunta: Did they meant the final version?', 'Did they mean the final version'],
+        ['Completa la verificación: Could you ___ who will send the draft?', 'confirm', 'clarify'],
+        ['Completa el acuerdo con una preposición: We agreed ___ sending the draft only.', 'on'],
+        ['Completa: ___ to check, are we still meeting at noon?', 'Just'],
+        ['Corrige: Could you confirm when is the deadline?', 'Could you confirm when the deadline is'],
+        ['Completa con mean en pasado: When you said a copy, I thought you ___ the printed one.', 'meant'],
+        ['Completa con una preposición: Please send the file ___ Friday at noon at the latest.', 'by']
+      ],
+      task: 'Escribe un correo para resolver el malentendido del borrador. Resume ambas interpretaciones y confirma acciones y plazos.',
+      criteria: ['Identifica las dos interpretaciones sin atribuir mala intención.', 'Confirma borrador y versión final con sus plazos.', 'Propone una acción clara y un tono apropiado.']
+    }
+  ];
+  const referencePhases = ['diagnostic', 'practice', 'assessment', 'assessmentAlternate', 'transfer', 'transferAlternate', 'review', 'reviewAlternate', 'sufficiency'];
+  for (const source of references) {
+    const { skill, prompts, task, criteria, ...unit } = source;
+    const banks = Object.fromEntries(referencePhases.map((phase, index) => {
+      const [prompt, ...variants] = prompts[index];
+      return [phase, [gap(unit.id + '-' + phase.toLowerCase(), prompt, variants,
+        'Tu respuesta encaja con la estructura y la situación.', 'Una respuesta válida es: ' + variants[0] + '.')]];
+    }));
+    banks.production = [production(unit.id + '-task', 'writing', task, criteria)];
+    const mediation = source.id === 'survey-evidence' ? 'Explica a un vecino a quién se consultó y a quién falta consultar.' : undefined;
+    units.push({ ...metadata, ...unit, knowledgeId: skill, id: 'en-' + unit.id, banks, mediation,
+      references: ['cefr', 'avi', 'british'] });
+  }
+
+  // variantes inéditas de recuperación, distintas de las que ya aparecen en el historial.
+  const restorative = [
+    [['Completa: ___ a ticket machine at the south entrance.', 'There is'], ['Completa: ___ two lockers next to the lift.', 'There are'], ['Pregunta si hay aseos libres. Usa any free toilets.', 'Are there any free toilets'], ['En un mapa con una sola oficina de correos describe su existencia con a post office.', 'There is a post office']],
+    [['Completa: ___ a kiosk here before the renovation.', 'There was'], ['Completa: ___ four buses here an hour ago.', 'There were'], ['Pregunta si ayer hubo retrasos (any delays yesterday).', 'Were there any delays yesterday'], ['Completa un informe: ___ a power cut last night.', 'There was']],
+    [['Completa con lose: We were boarding when Jo ___ her purse.', 'lost'], ['Completa con carry en pasado continuo: The driver ___ the bags when the radio rang.', 'was carrying'], ['Completa con run en pasado continuo: The children ___ for the bus when it pulled away.', 'were running'], ['Completa con see: I was driving to Bath when I ___ the sign.', 'saw']],
+    [['Completa tras where: Could you tell me ___? Usa the station y is.', 'the station is'], ['Completa tras when: Could you tell me ___? Usa the museum y opens.', 'the museum opens'], ['Completa con el sujeto antes del modal: Could you tell me where ___ get a ticket? Usa I y can.', 'I can'], ['Completa tras if: Could you check if ___? Usa the café y is open.', 'the café is open']],
+    [['Completa: ___ the buses ran late, everyone arrived before the meeting began.', 'Although', 'Though', 'Even though'], ['Completa: ___ the limited sample, researchers continued.', 'Despite', 'In spite of'], ['Completa: The turnout could ___ reflected a holiday schedule.', 'have'], ['Completa: ___ having only two weeks, the team gathered three recordings.', 'Despite', 'In spite of']],
+    [['Completa: ___ I have the bill, please?', 'Can', 'Could', 'May'], ['Completa: I would ___ a sandwich, please.', 'like'], ['Completa: How much ___ a slice of cake?', 'is'], ['Completa: No sugar, ___ you.', 'thank']],
+    [['Completa con be: My friends ___ going to hike on Sunday.', 'are'], ['Completa la decisión inmediata: The shop is shut? Okay, I ___ go tomorrow.', 'will'], ['Completa: ___ Anna going to join us later?', 'Is'], ['Completa: They ___ going to book the room. Usa be en presente.', 'are']],
+    [['Completa: The parcel was ___ (deliver) at nine.', 'delivered'], ['Completa: Two windows ___ replaced yesterday.', 'were'], ['Completa: The key has been ___ (leave) at the desk.', 'left'], ['Completa: The last bus was ___ (cancel).', 'cancelled', 'canceled']],
+    [['Completa con un modal de posibilidad: The delay ___ have affected the results.', 'may', 'might', 'could'], ['Completa con suggest en presente: The chart ___ a rise.', 'suggests'], ['Completa: A missing response could ___ changed the average.', 'have'], ['Completa: The report does ___ establish a causal link.', 'not']],
+    [['Completa: Could you ___ what you meant by “final”?', 'clarify', 'confirm', 'explain'], ['Completa: We agreed ___ meeting again at two.', 'on'], ['Completa: I understood the date to ___ next Friday.', 'mean'], ['Completa: Did you ___ the digital draft or the print version?', 'mean']]
+  ];
+  for (const [index, unit] of units.entries()) {
+    const restorativeItem = (phase, position, spec) => {
+      const [prompt, ...variants] = spec;
+      return gap(unit.id + '-' + phase + '-' + position, prompt, variants, 'La respuesta respeta la estructura en este contexto.',
+        'Para este caso, compara tu respuesta con «' + variants[0] + '».');
+    };
+    const [repair, first, second, transfer] = restorative[index];
+    unit.banks.repair = [{ ...restorativeItem('repair', 0, repair), hint: unit.structure }];
+    unit.banks.retryAssessment = [restorativeItem('retry-assessment', 0, first), restorativeItem('retry-assessment', 1, second)];
+    // el contexto de transferencia usa otra consigna; cuando se agota, se reabre tras el intervalo.
+    unit.banks.retryTransfer = [restorativeItem('retry-transfer', 0, transfer)];
+    if (!unit.banks.sufficiency) {
+      unit.banks.sufficiency = [gap(unit.id + '-placement', index === 0
+        ? 'En recepción, pregunta si hay impresoras disponibles. Usa any printers available.'
+        : 'Completa la palabra que introduce una pregunta indirecta de sí o no: Could you tell me ___ the office is open?',
+        index === 0 ? ['Are there any printers available'] : ['if', 'whether'], 'La estructura expresa una pregunta completa.',
+        index === 0 ? 'Para preguntar por varias impresoras usa Are there.' : 'Usa if o whether para introducir la pregunta.')];
+      if (index > 0) delete unit.banks.sufficiency;
+    }
+    unit.minutes = { ...unit.minutes, production: 12, repair: 5, retryAssessment: 5, retryTransfer: 5, sufficiency: 4 };
+  }
+  const skills = ['linguistic', 'linguistic', 'reception', 'interaction', 'mediation', 'interaction', 'interaction', 'writing', 'mediation', 'interaction'];
   const graph = units.map((unit, index) => ({
     id: unit.knowledgeId, language: 'en', level: unit.level,
     competence: skills[index], descriptor: unit.objective, difficulty: unit.difficulty,
@@ -179,6 +350,7 @@ const pedagogyLibrary = (() => {
     for (const [bank, items] of Object.entries(unit.banks)) {
       for (const item of items) {
         if (bank !== 'production') item.error = unit.knowledgeId + '.usage';
+        if (bank === 'production' && item.type === 'conversation') item.dimension = 'Interaction';
       }
     }
   }

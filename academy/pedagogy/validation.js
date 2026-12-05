@@ -85,6 +85,7 @@ const pedagogyValidation = (() => {
       }
       for (const bank of pedagogyEngine.banks) {
         const items = unit.banks?.[bank];
+        if (bank === 'sufficiency' && !items && !library.graph.some(entry => entry.prerequisites.includes(unit.knowledgeId))) continue;
         if (!Array.isArray(items) || !items.length || (bank !== 'production' && !(unit.minutes?.[bank] > 0))) {
           errors.push(unit.id + ': banco incompleto ' + bank);
           continue;
@@ -92,7 +93,7 @@ const pedagogyValidation = (() => {
         for (const item of items) {
           if (!exerciseValid(item) || (bank === 'production') !== pedagogyExercises.openTypes.has(item.type) ||
               (bank !== 'production' && !node?.misconceptions?.some(error => error.id === item.error)) ||
-              (item.hint && bank !== 'practice')) errors.push(unit.id + ': ejercicio inválido ' + item.id);
+              (item.hint && !['practice', 'repair'].includes(bank))) errors.push(unit.id + ': ejercicio inválido ' + item.id);
           const prompt = text(item.prompt) ? pedagogyExercises.normalize(item.prompt) : '';
           if (allItemIds.has(item.id) || allPrompts.has(prompt)) errors.push(unit.id + ': ejercicio repetido ' + item.id);
           allItemIds.add(item.id);

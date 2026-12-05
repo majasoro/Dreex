@@ -4,7 +4,8 @@ const pedagogyView = (() => {
     diagnostic: 'Diagnóstico', intro: 'Teoría', practice: 'Práctica guiada',
     assessment: 'Evaluación independiente', assessmentAlternate: 'Evaluación alternativa',
     transfer: 'Aplicación en contexto', transferAlternate: 'Aplicación en otro contexto', review: 'Repaso de retención', reviewAlternate: 'Repaso de retención · variante',
-    production: 'Tarea comunicativa'
+    production: 'Tarea comunicativa', repair: 'Práctica correctiva', retryAssessment: 'Nueva evaluación',
+    retryTransfer: 'Nueva aplicación', sufficiency: 'Prueba de suficiencia'
   };
   const states = ['Sin evaluar', 'Introducido', 'Reconocido', 'Practicado', 'Independiente', 'Aplicado', 'Retenido'];
   const stateLabel = state => states[pedagogyEngine.states.indexOf(state)];
@@ -13,6 +14,8 @@ const pedagogyView = (() => {
 
   function overview(library, profile, day, minutes, escape) {
     const suggestions = pedagogyEngine.recommend(library, profile, day, minutes);
+    const blocked = library.units.filter(unit => pedagogyEngine.prerequisites(library, profile, unit)
+      .some(item => item.status === 'unavailable'));
     return `<section class="card section">
       <h2>Recomendaciones de hoy</h2>
       <p>Hasta ${minutes} minutos del plan. Cada sugerencia indica por qué aparece.</p>
@@ -25,6 +28,7 @@ const pedagogyView = (() => {
       ${suggestions.length ? `<ul class="learning-list">${suggestions.map(item => `<li><b>${escape(item.unit.title)}</b>
         <p>${item.reason} · ${item.minutes} min</p>${button(item.unit, item.phase, labels[item.phase])}</li>`).join('')}</ul>` :
         '<p class="muted">No hay pasos recomendados para hoy. Puedes consultar tus unidades y próximas fechas de repaso.</p>'}
+      ${blocked.length ? `<p class="notice">Ruta sin prerrequisitos disponibles: ${blocked.map(unit => escape(unit.title)).join(', ')}.</p>` : ''}
       </section>
       <section class="section">
         <h2>Unidades del piloto</h2>
@@ -44,6 +48,7 @@ const pedagogyView = (() => {
     }).sort((a, b) => a.due.localeCompare(b.due));
     return `<section class="section card"><h2>Repasos de la academia</h2>
       ${schedule.length ? `<ul class="learning-list">${schedule.map(item => `<li><strong>${escape(item.unit.title)}</strong>
+        · ${item.needsReinforcement ? 'Requiere refuerzo · ' : ''}${item.due < day ? 'Vencido' : item.due === day ? 'Hoy' : 'Programado'}
         · <time datetime="${item.due}">${item.due}</time>
         ${item.due <= day ? button(item.unit, item.reviewPhase, 'Hacer repaso') : ''}</li>`).join('')}</ul>` :
         '<p>Las evaluaciones superadas programan el primer repaso.</p>'}</section>`;
@@ -72,16 +77,15 @@ const pedagogyView = (() => {
         <p class="learning-hint" hidden>${escape(item.hint)}</p>` : ''}</fieldset>`;
   }
 
-  function form(unit, phase, escape) {
-    const items = unit.banks[phase];
+  function form(unit, phase, items, escape) {
     const reading = items.some(item => item.type === 'reading');
     const listening = items.some(item => ['listening', 'dictation'].includes(item.type));
     return `<section class="card section" aria-labelledby="learning-phase">
       <h3 id="learning-phase">${labels[phase]}</h3>
       ${reading ? `<blockquote lang="en">${escape(unit.reading)}</blockquote>` : ''}
-      ${listening ? `<div class="lesson"><button class="btn secondary" type="button" data-learning-audio="${unit.id}">Escuchar el mensaje</button>
-        <p id="pilotAudioStatus" role="status"></p><details><summary>Consultar transcripción</summary><p lang="en">${escape(unit.listening)}</p></details></div>` : ''}
-      <form class="academy-form" data-pedagogy-phase="${phase}" data-pedagogy-unit="${unit.id}">
+      ${listening ? `<div class="lesson"><button class="btn secondary" type="button" data-learning-audio="${unit.id}">Escuchar audio sintético</button>
+        <p id="pilotAudioStatus" role="status"></p><details id="pilotTranscript"><summary>Consultar transcripción</summary><p lang="en">${escape(unit.listening)}</p></details></div>` : ''}
+      <form class="academy-form" data-pedagogy-phase="${phase}" data-pedagogy-unit="${unit.id}" data-pedagogy-form="${items.map(item => item.id).join(',')}">
         ${items.map(item => exercise(item, escape)).join('')}
         <button class="btn" type="submit">${phase === 'production' ? 'Guardar entrega' : 'Comprobar respuestas'}</button>
         <p class="form-status" role="status"></p>
@@ -93,7 +97,7 @@ const pedagogyView = (() => {
     const events = profile.events.filter(event => event.unitId === unit.id && event.revision === unit.revision && event.results);
     if (!events.length) return '';
     return `<section class="section card"><h3 id="learningEvidence" tabindex="-1">Historial de evidencias</h3>${events.toReversed().map((event, index) => {
-      const items = unit.banks[event.phase];
+      const items = unit.banks[event.phase] ?? [];
       return `<details ${index === 0 ? 'open' : ''}><summary>${labels[event.phase]} · ${event.day}
         · ${event.fraction === null ? 'Pendiente de revisión' : Math.round(event.fraction * 100) + '% interno'}
         ${event.assisted ? ' · Con ayuda' : ''}</summary><ol>${event.results.map(result => {
@@ -114,19 +118,33 @@ const pedagogyView = (() => {
     const allowed = phase && pedagogyEngine.eligibility(library, profile, current, phase, day);
     const available = (key, label = labels[key]) => pedagogyEngine.eligibility(library, profile, current, key, day) ?
       button(current, key, label, key === phase ? 'btn' : 'btn secondary') : '';
-    const prerequisites = node.prerequisites.map(id => library.units.find(item => item.knowledgeId === id)).filter(Boolean);
+    const prerequisites = pedagogyEngine.prerequisites(library, profile, current);
+    const skills = pedagogyEngine.competencies(profile, current, day);
+    const offers = ['diagnostic', 'intro', 'practice', 'assessment', 'assessmentAlternate', 'transfer', 'transferAlternate',
+      'review', 'reviewAlternate', 'repair', 'retryAssessment', 'retryTransfer', 'sufficiency', 'production'];
+    const ready = offers.some(key => pedagogyEngine.eligibility(library, profile, current, key, day));
     return `<section class="card">
       <button class="btn secondary" type="button" data-learning-unit="">Volver a unidades</button>
       <h2>${escape(current.title)}</h2><p>${escape(current.objective)}</p>
       <p>${current.level} · <b>${stateLabel(info.state)}</b>${info.due ? ` · Repaso: ${info.due}` : ''}</p>
-      ${prerequisites.length ? `<p>Conocimiento previo</p><div class="actions">${prerequisites.map(item =>
-        button(item, '', escape(item.title))).join('')}</div>` : ''}
-      ${info.diagnostic && !info.latest('intro') ? '<p>Abre la teoría para empezar la práctica. Un diagnóstico sólido permite intentar la evaluación provisionalmente.</p>' : ''}
+      ${info.historical !== info.state ? `<p>Mayor evidencia histórica: ${stateLabel(info.historical)}.</p>` : ''}
+      ${info.needsReinforcement ? '<p class="notice">El repaso más reciente indica que necesitas refuerzo.</p>' : ''}
+      ${info.due && info.due < day ? '<p>Hay un repaso vencido.</p>' : ''}
+      ${prerequisites.length ? `<h3>Prerrequisitos</h3><ul>${prerequisites.map(item =>
+        `<li>${escape(item.id)} · ${{ready:'Suficiente', unmet:'Por comprobar', unavailable:'Sin unidad disponible'}[item.status]}
+        ${item.candidates.map(candidate => button(candidate, '', escape(candidate.title))).join('')}</li>`).join('')}</ul>` : ''}
+      ${!ready ? '<p class="notice">No hay un paso disponible; revisa los prerrequisitos o la fecha del próximo repaso.</p>' : ''}
+      ${info.latest('repair') && !['retryAssessment', 'retryTransfer'].some(key =>
+        pedagogyEngine.eligibility(library, profile, current, key, day)) && info.state !== 'Applied' && info.state !== 'Retained'
+        ? '<p>Si agotaste las variantes nuevas, podrás volver a intentarlo después del intervalo de recuperación.</p>' : ''}
+      <details><summary>Evidencias por competencia</summary><ul>${Object.entries(skills).map(([skill, entry]) =>
+        `<li>${skill} · ${stateLabel(entry.state)}${entry.pending ? ` · ${entry.pending} pendiente(s)` : ''}</li>`).join('')}</ul></details>
       <div class="actions">
         ${available('diagnostic', 'Empezar diagnóstico')}
         ${info.latest('intro') ? button(current, 'intro', 'Volver a la teoría') : available('intro', 'Abrir teoría')}
         ${available('practice')}${available('assessment')}${available('assessmentAlternate')}
         ${available('transfer')}${available('transferAlternate')}${available('review')}${available('reviewAlternate')}${available('production')}
+        ${available('repair')}${available('retryAssessment')}${available('retryTransfer')}${available('sufficiency')}
       </div>
     </section>
     ${phase === 'intro' && (allowed || info.latest('intro')) ? `<section class="card lesson section">
@@ -138,7 +156,7 @@ const pedagogyView = (() => {
       ${current.mediation ? `<p><b>Mediación</b> ${escape(current.mediation)}</p>` : ''}
       ${allowed ? `<form data-pedagogy-phase="intro" data-pedagogy-unit="${current.id}">
         <button class="btn" type="submit">Ya revisé la teoría</button><p class="form-status" role="status"></p></form>` : ''}
-      </section>` : allowed ? form(current, phase, escape) : ''}
+      </section>` : allowed ? form(current, phase, pedagogyEngine.itemsFor(profile, current, phase, day), escape) : ''}
     ${history(current, profile, escape)}`;
   }
 

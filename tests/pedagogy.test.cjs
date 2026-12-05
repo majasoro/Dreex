@@ -14,8 +14,8 @@ function setup() {
 
 test('el catálogo exige bancos distintos, un grafo válido y controles de publicación', () => {
   const { catalog, validation } = setup();
-  assert.equal(catalog.units.length, 5);
-  assert.equal(new Set(catalog.units.map(unit => unit.level)).size, 5);
+  assert.equal(catalog.units.length, 10);
+  assert.equal(new Set(catalog.units.map(unit => unit.level)).size, 8);
   assert.equal(validation.validate(catalog).length, 0);
   const edited = structuredClone(catalog);
   edited.graph[0].prerequisites = ['en.existence.past', 'en.missing'];
@@ -112,7 +112,7 @@ test('un ciclo completo conserva ayudas, independencia, aplicación y dos repaso
   assert.equal(engine.recommend(catalog, profile, '2027-01-05', 2).length, 0);
 });
 
-test('los prerrequisitos admiten una entrada provisional con diagnóstico y la reevaluación usa otro banco', () => {
+test('los prerrequisitos admiten una prueba específica de suficiencia y la reevaluación usa otro banco', () => {
   const { engine, catalog } = setup();
   const [, unit] = catalog.units;
   const day = '2026-12-05';
@@ -124,6 +124,10 @@ test('los prerrequisitos admiten una entrada provisional con diagnóstico y la r
   assert.equal(engine.eligibility(catalog, weak, unit, 'assessment', day), false);
   let strong = record(empty, 'diagnostic', {'past-count':'2'});
   assert.equal(engine.evidence(strong, unit).state, 'Recognised');
+  assert.equal(engine.eligibility(catalog, strong, unit, 'assessment', day), false);
+  const [previous] = catalog.units;
+  strong = engine.record(catalog, strong, previous, { phase:'diagnostic', day, answers:{'present-count':'1'} });
+  strong = engine.record(catalog, strong, previous, { phase:'sufficiency', day, answers:{'en-a11-town-services-placement':'Are there any printers available'} });
   assert.equal(engine.eligibility(catalog, strong, unit, 'assessment', day), true);
   strong = record(strong, 'assessment', {'past-question':'were there a market yesterday', 'past-tables':'1'});
   assert.equal(engine.eligibility(catalog, strong, unit, 'assessment', day), false);
@@ -145,4 +149,72 @@ test('el repositorio no transforma ni sobrescribe datos históricos de otros per
   assert.equal(persisted.get('english-lab-b2-2026-v1:account:ana'), '{"days":{"2026-12-05":true}}');
   persisted.set('dreex:learning:v1:ana', '{"version":2,"events":[]}');
   assert.throws(() => storage.load(backend, 'ana'), /incompatible/);
+});
+
+test('varios fallos de evaluación y transferencia abren nuevas formas tras práctica correctiva', () => {
+  const { engine, catalog } = setup();
+  const [unit] = catalog.units;
+  let profile = engine.migrate(null);
+  let day = '2026-12-05';
+  const put = (phase, answers = {}) => {
+    const next = engine.record(catalog, profile, unit, { phase, day, answers });
+    assert.ok(next, phase);
+    profile = next;
+  };
+  put('diagnostic', { 'present-count': '0' });
+  put('intro');
+  put('practice', { 'present-location':'there is', 'present-map':'1' });
+  put('assessment', { 'present-question':'Is it far?', 'present-two':'There is' });
+  put('assessmentAlternate', { 'present-new-shop':'There is' });
+  assert.equal(engine.eligibility(catalog, profile, unit, 'retryAssessment', day), false);
+  const repair = unit.banks.repair[0];
+  put('repair', { [repair.id]:repair.variants[0] });
+  const first = engine.itemsFor(profile, unit, 'retryAssessment', day)[0];
+  put('retryAssessment', { [first.id]:'There is' });
+  put('repair', { [repair.id]:repair.variants[0] });
+  const second = engine.itemsFor(profile, unit, 'retryAssessment', day)[0];
+  assert.notEqual(first.id, second.id);
+  put('retryAssessment', { [second.id]:'incorrect' });
+  put('repair', { [repair.id]:repair.variants[0] });
+  assert.equal(engine.eligibility(catalog, profile, unit, 'retryAssessment', day), false);
+  day = '2026-12-07';
+  const renewed = engine.itemsFor(profile, unit, 'retryAssessment', day)[0];
+  put('retryAssessment', { [renewed.id]: renewed.variants[0] });
+  assert.equal(engine.evidence(profile, unit).state, 'Independent');
+  put('transfer', { 'present-message':'1' });
+  put('transferAlternate', { 'present-transfer-desk':'1' });
+  put('repair', { [repair.id]:repair.variants[0] });
+  const transfer = engine.itemsFor(profile, unit, 'retryTransfer', day)[0];
+  put('retryTransfer', { [transfer.id]:'incorrect' });
+  put('repair', { [repair.id]:repair.variants[0] });
+  assert.equal(engine.eligibility(catalog, profile, unit, 'retryTransfer', day), false);
+  day = '2026-12-09';
+  put('retryTransfer', { [transfer.id]:transfer.variants[0] });
+  assert.equal(engine.evidence(profile, unit).state, 'Applied');
+  assert.equal(profile.events.filter(event => event.phase === 'retryAssessment').length, 3);
+  assert.equal(profile.events.filter(event => event.phase === 'retryTransfer').length, 2);
+  assert.equal(engine.recommend(catalog, profile, '2026-12-10', 20).find(item => item.unit.id === unit.id)?.phase, 'review');
+});
+
+test('la suficiencia falta cuando no existe una unidad y la producción abierta no califica habilidades', () => {
+  const { engine, catalog } = setup();
+  const [unit, dependant] = catalog.units;
+  const missing = { ...catalog, units: catalog.units.slice(1) };
+  const day = '2026-12-05';
+  const start = engine.migrate(null);
+  assert.equal(engine.prerequisites(missing, start, dependant)[0].status, 'unavailable');
+  let profile = engine.record(catalog, start, unit, {phase:'diagnostic',day,answers:{'present-count':'1'}});
+  profile = engine.record(catalog, profile, unit, {phase:'intro',day});
+  profile = engine.record(catalog, profile, unit, {phase:'assessment',day,
+    answers:{'present-question':'Is there a station nearby','present-two':'There are'}});
+  profile = engine.record(catalog, profile, unit, {phase:'transfer',day,audio:'transcript',answers:{'present-message':'0'}});
+  assert.equal(engine.competencies(profile,unit,day).Listening.attempts,0);
+  assert.equal(engine.competencies(profile,unit,day).Reading.attempts,1);
+  assert.equal(engine.recommend(catalog, profile, '2026-12-06', 30).find(row => row.unit.id === unit.id)?.phase, 'production');
+  profile = engine.record(catalog, profile, unit, {phase:'production',day,answers:{'present-guide':'There is a library.'}});
+  assert.equal(engine.competencies(profile,unit,day).Writing.state,'Not assessed');
+  assert.equal(engine.competencies(profile,unit,day).Writing.pending,1);
+  assert.equal(engine.record(catalog,profile,unit,{phase:'review',day:'2026-12-04'}),null);
+  assert.equal(engine.record(catalog,profile,unit,{phase:'practice',day:'2026-02-30'}),null);
+  assert.equal(engine.record(catalog,profile,unit,{phase:'production',day,answers:{'present-guide':'There is a library.'}}),null);
 });
