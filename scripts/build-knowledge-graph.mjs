@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
+import { bands } from './knowledge-levels.mjs';
 
 const file = name => new URL('../docs/' + name, import.meta.url);
 const read = name => JSON.parse(readFileSync(file(name), 'utf8'));
@@ -39,7 +40,14 @@ for (const [level, rows] of Object.entries(inventory.grammar)) {
   rows.forEach(([topic], index) => add(topic, 'Grammar', level, 'grammar-' + level + '-' + index));
 }
 for (const [key, competence] of Object.entries(areas)) {
-  inventory[key].forEach((entry, index) => add(Array.isArray(entry) ? entry[0] : entry, competence, null, key + '-' + index));
+  const levels = bands[key].split(' ');
+  if (levels.length !== inventory[key].length) throw Error('Nivelación desactualizada: ' + key);
+  inventory[key].forEach((entry, index) => {
+    const level = levels[index];
+    if (!profiles[level]) throw Error('Nivel interno desconocido: ' + level);
+    const node = add(Array.isArray(entry) ? entry[0] : entry, competence, level, key + '-' + index);
+    node.levelBasis = 'Dreex: punto de entrada editorial por tarea, sentido frecuente o contexto; pendiente de contraste docente.';
+  });
 }
 
 for (const row of avi.units) {
