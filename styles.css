@@ -1105,6 +1105,6 @@ body.dark .hero .btn.secondary {
   margin-block: 12px;
 }
 
-#adminLink[hidden] {
+#adminLink[hidden], #reviewerStudioLink[hidden] {
   display: none;
 }

@@ -21,7 +21,7 @@ function render() {
   const results = users.filter(user => (user.name + ' ' + user.email).toLowerCase().includes(query));
   rows.replaceChildren(...results.map(user => {
     const row = document.createElement('tr');
-    for (const value of [user.name, user.email, user.role === 'admin' ? 'Administrador' : 'Estudiante', user.disabled ? 'Suspendida' : 'Activa']) {
+    for (const value of [user.name, user.email, ({admin:'Administrador',reviewer:'Revisor editorial',student:'Estudiante'})[user.role], user.disabled ? 'Suspendida' : 'Activa']) {
       row.insertCell().textContent = value;
     }
     const action = row.insertCell();
@@ -74,6 +74,7 @@ function reviewForm(entry) {
   article.className = 'card section';
   article.append(element('h3', entry.title), element('p', entry.owner + ' · ' + entry.dimension),
     element('p', entry.prompt));
+  if (entry.previousReview) article.append(element('h4', 'Revisión anterior'), element('p', entry.previousReview.feedback));
   if (entry.hasAudio) {
     const audio = element('audio');
     audio.controls = true;

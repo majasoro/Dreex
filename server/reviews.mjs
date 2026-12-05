@@ -11,7 +11,7 @@ const error = (status, message) => Object.assign(new Error(message), { status })
 export const maxAudioBytes = 1024 * 1024;
 const isText = (text, limit) => typeof text === 'string' && text.trim().length > 0 && text.length <= limit;
 
-function audioValue(audio) {
+export function audioValue(audio) {
   if (typeof audio?.data !== 'string' || audio.data.length > Math.ceil(maxAudioBytes / 3) * 4 ||
       !/^[A-Za-z0-9+/]+={0,2}$/.test(audio.data)) return null;
   const buffer = Buffer.from(audio.data, 'base64');
@@ -27,7 +27,7 @@ function audioValue(audio) {
 }
 
 // mantiene las entregas en el directorio privado y serializa cada cambio dentro del proceso.
-export function reviewStore(directory = dataDirectory) {
+export function reviewStore(directory = dataDirectory, published = () => []) {
   const path = join(directory, 'reviews.json');
 
   function list() {
@@ -48,7 +48,7 @@ export function reviewStore(directory = dataDirectory) {
   }
 
   function submit(user, payload) {
-    const unit = catalog.units.find(entry => entry.id === payload.unit && entry.revision === payload.revision &&
+    const unit = [...catalog.units, ...published()].find(entry => entry.id === payload.unit && entry.revision === payload.revision &&
       ['Review', 'Validated', 'Published'].includes(entry.editorial));
     const item = unit && [...unit.banks.production, ...(unit.banks.productionWriting ?? [])].find(entry => entry.id === payload.item);
     if (!item) throw error(400, 'La tarea o revisión no está disponible.');
@@ -59,11 +59,15 @@ export function reviewStore(directory = dataDirectory) {
     const records = list();
     if (records.some(record => record.owner === user.email && record.item === item.id &&
         record.revision === unit.revision && !record.review)) throw error(409, 'Esta tarea ya está pendiente de revisión.');
+    const previous = records.findLast(record => record.owner === user.email && record.item === item.id &&
+      record.revision === unit.revision && record.review);
+    const unchanged = previous && (audio ? previous.audio?.data === audio.data : previous.answer === payload.answer.trim());
+    if (unchanged) throw error(422, 'Corrige la entrega con la retroalimentación antes de enviarla de nuevo.');
     const id = token(16);
     records.push({ id, owner: user.email, unit: unit.id, title: unit.title, revision: unit.revision,
       item: item.id, prompt: item.prompt, dimension: item.dimension ?? (item.type === 'conversation' ? 'Interaction' : 'Writing'),
       rubric: item.rubric, submittedAt: new Date().toISOString(), answer: audio ? null : payload.answer.trim(),
-      audio, review: null });
+      audio, review: null, supersedes: previous?.id ?? null });
     persist(records);
     return { id };
   }
@@ -90,12 +94,17 @@ export function reviewStore(directory = dataDirectory) {
     const review = record.review && { reviewer: record.review.reviewer, date: record.review.date,
       criteria: record.review.criteria, feedback: record.review.feedback };
     return { id: record.id, unit: record.unit, revision: record.revision, item: record.item, dimension: record.dimension,
-      submittedAt: record.submittedAt, review };
+      submittedAt: record.submittedAt, supersedes: record.supersedes ?? null, review };
   }
 
   const own = email => list().filter(record => record.owner === email).map(publicReview);
-  const queue = reviewer => list().filter(record => !record.review && record.owner !== reviewer)
-    .map(({ audio, ...record }) => ({ ...record, hasAudio: Boolean(audio) }));
+  function queue(reviewer) {
+    const records = list();
+    const byId = new Map(records.map(record => [record.id, record]));
+    return records.filter(record => !record.review && record.owner !== reviewer)
+      .map(({ audio, ...record }) => ({ ...record, hasAudio: Boolean(audio),
+        previousReview: byId.get(record.supersedes)?.review ?? null }));
+  }
   const audio = (id, user) => list().find(record => record.id === id && (record.owner === user.email || user.role === 'admin'))?.audio;
   return { submit, review, own, queue, audio };
 }

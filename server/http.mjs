@@ -3,12 +3,14 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { accountStore, acceptsEmail, acceptsPassword, normalizeEmail, passwordFields, publicUser, recoveryHash, safeEqual, token, validatePassword } from './accounts.mjs';
+import { codespaceOrigin, requestOrigin } from './origin.mjs';
+import { studioStore } from './studio.mjs';
 import { reviewStore } from './reviews.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const allowedFiles = /^(?:index\.html|admin\.html|admin\.js|styles\.css|app\.js|local-accounts\.js|course-data\.js|lessons\.js|study-plan\.js|assets\/library\.jpg|legacy\/index\.html|academy\/(?:pedagogy\/)?[a-z-]+\.js)$/;
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg' };
-const cookie = (value, age) => `dreex_session=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}`;
+const allowedFiles = /^(?:index\.html|admin\.html|admin\.js|studio\.html|studio\.js|docs\/knowledge-graph-alpha\.json|styles\.css|app\.js|local-accounts\.js|course-data\.js|lessons\.js|study-plan\.js|assets\/library\.jpg|legacy\/index\.html|academy\/(?:pedagogy\/)?[a-z-]+\.js)$/;
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.json': 'application/json; charset=utf-8' };
+const cookie = (value, age, secure) => `dreex_session=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}${secure ? '; Secure' : ''}`;
 const lifetime = 8 * 60 * 60;
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const incorrectLogin = 'El correo o la contraseña no coinciden.';
@@ -31,9 +33,10 @@ async function readJson(request, limit = 8192) {
   }
 }
 
-export function createDreexServer({ directory } = {}) {
+export function createDreexServer({ directory, publicOrigin = codespaceOrigin() } = {}) {
   const store = accountStore(directory);
-  const reviews = reviewStore(directory);
+  const studio = studioStore(directory);
+  const reviews = reviewStore(directory, () => studio.catalog().archive);
   const sessions = new Map();
   const attempts = new Map();
   const mutations = new Map();
@@ -62,21 +65,23 @@ export function createDreexServer({ directory } = {}) {
     for (const [id, session] of sessions) if (session.until <= Date.now() || id === sessionId(request)) sessions.delete(id);
     const id = token(32);
     sessions.set(id, { email: user.email, version: user.version, until: Date.now() + lifetime * 1000 });
-    response.setHeader('Set-Cookie', cookie(id, lifetime));
+    response.setHeader('Set-Cookie', cookie(id, lifetime, requestOrigin(request.headers, publicOrigin)?.startsWith('https:')));
     return publicUser(user);
   }
+
+  const studioRole = user => ['admin', 'reviewer'].includes(user?.role);
 
   async function route(request, response, path) {
     const method = request.method;
     const user = current(request);
     if (path === '/api/session' && method === 'GET') return { user: user ? publicUser(user) : null };
-    if (method !== 'GET' && request.headers.origin !== 'http://' + request.headers.host) {
+    if (method !== 'GET' && request.headers.origin !== requestOrigin(request.headers, publicOrigin)) {
       throw fail(403, 'Origen no autorizado.');
     }
 
     if (path === '/api/logout' && method === 'POST') {
       sessions.delete(sessionId(request));
-      response.setHeader('Set-Cookie', cookie('', 0));
+      response.setHeader('Set-Cookie', cookie('', 0, requestOrigin(request.headers, publicOrigin)?.startsWith('https:')));
       return {};
     }
     if (path === '/api/register' && method === 'POST') {
@@ -149,6 +154,25 @@ export function createDreexServer({ directory } = {}) {
         return reviews.submit(user, payload);
       }
     }
+    if (path === '/api/learning/catalog' && method === 'GET') {
+      if (!user) throw fail(401, 'Inicia sesión para consultar el catálogo.');
+      return studio.catalog();
+    }
+    if (path.startsWith('/api/admin/studio')) {
+      if (!studioRole(user)) throw fail(user ? 403 : 401, 'Se requiere una sesión administradora.');
+      if (path === '/api/admin/studio' && method === 'GET') {
+        const unit = new URL(request.url, 'http://localhost').searchParams.get('unit');
+        return { ...(unit ? studio.read(unit) : studio.list()), role:user.role };
+      }
+      if (method === 'POST') {
+        const payload = await readJson(request, path.endsWith('/audio') ? 1_410_000 : 240_000);
+        const editor = current(request);
+        if (!studioRole(editor)) throw fail(401, 'La sesión editorial terminó.');
+        if (path === '/api/admin/studio') return { version: studio.save(editor, payload) };
+        if (path === '/api/admin/studio/audio' && editor.role === 'admin') return studio.upload(payload);
+        throw fail(403, 'No tienes permiso para cargar audio.');
+      }
+    }
     if (path === '/api/admin/reviews') {
       if (user?.role !== 'admin') throw fail(user ? 403 : 401, 'Se requiere una sesión administradora.');
       if (method === 'GET') return { reviews: reviews.queue(user.email) };
@@ -182,10 +206,28 @@ export function createDreexServer({ directory } = {}) {
 
   return createServer({ requestTimeout: 30_000, headersTimeout: 15_000 }, async (request, response) => {
     try {
-      if (!/^(?:localhost|127\.0\.0\.1)(?::\d{1,5})?$/.test(request.headers.host ?? '')) throw fail(403, 'Usa localhost.');
+      if (!requestOrigin(request.headers, publicOrigin)) throw fail(403, 'Host no autorizado.');
       response.setHeader('X-Content-Type-Options', 'nosniff');
       response.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
       const pathname = new URL(request.url, 'http://localhost').pathname;
+      const studioAudio = /^\/api\/admin\/studio\/audio\/([0-9a-f]{32})$/.exec(pathname);
+      if (studioAudio && request.method === 'GET') {
+        if (!studioRole(current(request))) throw fail(403, 'Se requiere una sesión editorial.');
+        const audio = studio.audio(studioAudio[1]);
+        if (!audio) throw fail(404, 'Audio no disponible.');
+        response.writeHead(200, { 'Content-Type': audio.type, 'Cache-Control': 'no-store' });
+        response.end(Buffer.from(audio.data, 'base64'));
+        return;
+      }
+      const catalogAudio = /^\/api\/learning\/catalog\/audio\/([0-9a-f]{32})$/.exec(pathname);
+      if (catalogAudio && request.method === 'GET') {
+        if (!current(request)) throw fail(401, 'Inicia sesión para escuchar el catálogo.');
+        const audio = studio.publishedAudio(catalogAudio[1]);
+        if (!audio) throw fail(404, 'Audio no disponible.');
+        response.writeHead(200, { 'Content-Type': audio.type, 'Cache-Control': 'private, no-store' });
+        response.end(Buffer.from(audio.data, 'base64'));
+        return;
+      }
       const audioMatch = /^\/api\/learning\/audio\/([0-9a-f]{32})$/.exec(pathname);
       if (audioMatch && request.method === 'GET') {
         const user = current(request);
@@ -200,9 +242,9 @@ export function createDreexServer({ directory } = {}) {
         json(response, 200, await route(request, response, pathname));
       } else {
         const path = pathname === '/' ? 'index.html' : pathname.slice(1);
-        if (path === 'admin.html') {
+        if (path === 'admin.html' || path === 'studio.html') {
           const user = current(request);
-          if (user?.role !== 'admin') {
+          if (path === 'studio.html' ? !studioRole(user) : user?.role !== 'admin') {
             response.writeHead(303, { Location: '/', 'Cache-Control': 'no-store' });
             response.end();
             return;
@@ -225,5 +267,8 @@ export function createDreexServer({ directory } = {}) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 8000);
-  createDreexServer().listen(port, '127.0.0.1', () => console.log(`Dreex disponible en http://localhost:${port}`));
+  const publicOrigin = codespaceOrigin();
+  // en Codespaces el reenvío privado termina TLS; la app sigue validando host y origen.
+  createDreexServer({ publicOrigin }).listen(port, publicOrigin ? '0.0.0.0' : '127.0.0.1',
+    () => console.log('Dreex disponible en ' + (publicOrigin ?? `http://localhost:${port}`)));
 }

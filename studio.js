@@ -1,12 +1,13 @@
 'use strict';
 // edita documentos versionados; la validación y los permisos se aplican en el servidor.
 const studioElements = Object.fromEntries(['Unit', 'Version', 'New', 'Form', 'Source', 'Preview', 'Render', 'Audio',
-  'Upload', 'Playback', 'Status'].map(name => [name.toLowerCase(), document.getElementById('studio' + name)]));
+  'Upload', 'Playback', 'Status', 'State', 'Notes', 'Approval', 'AudioPurpose'].map(name => [name.toLowerCase(), document.getElementById('studio' + name)]));
 let studioHistory = [];
 let baseUnit;
 let editorId;
 let expectedVersion = 0;
 let catalogue = [];
+let role;
 
 function studioNode(tag, text) {
   const node = document.createElement(tag);
@@ -54,22 +55,29 @@ function preview(unit) {
   const items = Object.entries(unit.banks ?? {}).map(([key, rows]) => key + ': ' + (Array.isArray(rows) ? rows.length : 0));
   area.append(studioNode('p', 'Bancos de actividades: ' + items.join(' · ')));
   studioElements.playback.replaceChildren();
-  if (/^[a-f0-9]{32}$/.test(unit.audioAsset ?? '')) {
+  for (const [label, asset] of [['Lección', unit.audioAsset], ['Evaluación', unit.stimuli?.assessment?.audioAsset]]) {
+    if (!/^[a-f0-9]{32}$/.test(asset ?? '')) continue;
     const audio = studioNode('audio');
-    audio.src = '/api/admin/studio/audio/' + unit.audioAsset;
+    audio.src = '/api/admin/studio/audio/' + asset;
     audio.controls = true;
     audio.preload = 'none';
-    studioElements.playback.append(audio);
+    studioElements.playback.append(studioNode('p', label), audio);
   }
 }
 
 function output(unit) {
   studioElements.source.value = JSON.stringify(unit, null, 2);
+  studioElements.state.value = unit.editorial;
+  studioElements.notes.hidden = studioElements.state.value !== 'Validated';
   preview(unit);
 }
 
 async function selectUnit(id) {
   const data = await studioCall('?unit=' + encodeURIComponent(id));
+  role = data.role;
+  studioElements.new.hidden = role !== 'admin';
+  studioElements.upload.hidden = role !== 'admin';
+  studioElements.source.readOnly = role === 'reviewer';
   baseUnit = data.original;
   studioHistory = data.history;
   editorId = id;
@@ -79,8 +87,25 @@ async function selectUnit(id) {
     ...studioHistory.map(item => [item.version, item.version + ' · ' + item.unit.editorial + ' · ' + item.date.slice(0, 10)])
   ]);
   studioElements.version.value = String(expectedVersion);
-  output(studioHistory.at(-1)?.unit ?? baseUnit);
+  showVersion(studioHistory.at(-1), baseUnit);
+  if (role === 'reviewer' && studioHistory.at(-1)?.unit.editorial === 'Review') {
+    studioElements.state.value = 'Validated';
+    studioElements.notes.hidden = false;
+  }
 }
+
+function showVersion(entry, baseline) {
+  const unit = entry?.unit ?? baseline;
+  if (unit) output(unit);
+  studioElements.approval.textContent = entry?.approval
+    ? 'Revisión independiente de ' + entry.approval.reviewer + ' · ' + entry.approval.date.slice(0, 10) : '';
+  const controls = studioElements.notes.querySelectorAll('input');
+  for (const control of controls) control.value = entry?.approval?.notes[control.name] ?? '';
+}
+
+studioElements.state.addEventListener('change', () => {
+  studioElements.notes.hidden = studioElements.state.value !== 'Validated';
+});
 
 async function library(id) {
   const result = await studioCall();
@@ -100,8 +125,7 @@ function report(error) {
 studioElements.unit.addEventListener('change', () => void selectUnit(studioElements.unit.value).catch(report));
 studioElements.version.addEventListener('change', () => {
   const selected = Number(studioElements.version.value);
-  const unit = selected === 0 ? baseUnit : studioHistory.find(item => item.version === selected)?.unit;
-  if (unit) output(unit);
+  showVersion(studioHistory.find(item => item.version === selected), selected === 0 ? baseUnit : undefined);
   studioElements.status.textContent = selected === expectedVersion ? '' : 'Estás viendo una versión anterior. Guardar creará otra versión.';
 });
 studioElements.new.addEventListener('click', () => {
@@ -120,9 +144,10 @@ studioElements.form.addEventListener('submit', async event => {
   const button = event.submitter;
   button.disabled = true;
   try {
-    const unit = JSON.parse(studioElements.source.value);
+    const unit = { ...JSON.parse(studioElements.source.value), editorial:studioElements.state.value };
+    const notes = Object.fromEntries([...studioElements.notes.querySelectorAll('input')].map(input => [input.name, input.value]));
     if (editorId && unit.id !== editorId) throw new Error('Usa Nueva unidad para crear otro identificador.');
-    const data = await studioCall('', { unit, expectedVersion });
+    const data = await studioCall('', { unit, expectedVersion, notes });
     await library(unit.id);
     studioElements.status.textContent = 'Versión ' + data.version.version + ' guardada.';
   } catch (error) {
@@ -147,7 +172,13 @@ studioElements.upload.addEventListener('click', async () => {
       reader.readAsDataURL(file);
     });
     const audio = await studioCall('/audio', { type, data: encoded });
-    unit.audioAsset = audio.id;
+    if (studioElements.audiopurpose.value === 'assessment') {
+      unit.stimuli ??= {};
+      unit.stimuli.assessment = { ...unit.stimuli.assessment, audioAsset:audio.id, audioKind:'recorded' };
+    } else {
+      unit.audioAsset = audio.id;
+      unit.audioKind = 'recorded';
+    }
     output(unit);
     studioElements.status.textContent = 'Audio cargado. Guarda una versión para vincularlo con la unidad.';
   } catch (error) {
