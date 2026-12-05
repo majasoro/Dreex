@@ -4,16 +4,16 @@ El inventario histórico y su matriz son insumos temáticos. Las unidades del nu
 
 | Subnivel | Unidad piloto y evidencia observada |
 | --- | --- |
-| A1.1 | Encuentra servicios cerca de ti. Existencia en presente, ubicación, lectura de un aviso y transferencia a otro mensaje. |
+| A1.1 | Encuentra servicios cerca de ti; Pide algo en una cafetería. Existencia, avisos y peticiones corteses. |
 | A1.2 | Cuenta qué había en un mercado. Existencia en pasado y selección por número, lectura y corrección de un parte breve. |
 | A2.1 | Explica un contratiempo de viaje. Fondo y evento de interrupción con pasado continuo y simple. |
-| A2.2 | Pendiente de producción. |
+| A2.2 | Negocia un plan para el fin de semana. Intención, decisiones y grabación para revisión. |
 | B1.1 | Aclara los detalles de una reserva. Preguntas indirectas, reformulación y selección de una petición adecuada. |
-| B1.2 | Pendiente de producción. |
-| B2.1 | Pendiente de producción. |
-| B2.2 | Defiende una propuesta con matices. Concesión, límites de evidencia y transferencia a un mensaje de mediación. |
+| B1.2 | Redacta una actualización de servicio. Pasiva y comunicación de incidentes. |
+| B2.1 | Interpreta un resultado sin exagerarlo. Hipótesis y mediación. |
+| B2.2 | Defiende una propuesta con matices. Concesión, límites de evidencia y transferencia a un mensaje de mediación; Resuelve un malentendido por escrito, clarificación y acuerdos. |
 
-Cada unidad tiene un banco de producción con rúbrica. Las cinco son pilotos en revisión editorial. La cobertura de B2+ es una meta interna de consolidación. C1, C2 y otros idiomas se incorporarán mediante catálogos propios y revisión académica.
+Cada unidad tiene un banco de producción con rúbrica. Las diez son pilotos en revisión editorial. La cobertura de B2+ es una meta interna de consolidación. C1, C2 y otros idiomas se incorporarán mediante catálogos propios y revisión académica.
 
 ## Objetivo de producción
 

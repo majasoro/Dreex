@@ -11,3 +11,9 @@
 Los umbrales son reglas de producto, todavía sin calibración empírica. Con bancos pequeños, el porcentaje funciona como criterio binario sobre la forma. Se guarda la respuesta, la ayuda usada, fecha, unidad y revisión. Los fallos se asocian con errores del grafo. Una actividad de audio con transcripción disponible aporta evidencia de comprensión del mensaje, sin inferir habilidad auditiva aislada.
 
 La escritura, conversación y mediación requieren juicios sobre cumplimiento, adecuación, organización, recursos lingüísticos o respuesta al interlocutor, según la tarea. El piloto guarda sus rúbricas y entregas pendientes. La revisión humana, las evaluaciones agregadas de módulo y nivel, y los simulacros se incorporarán después de validar los bancos y ampliar la cobertura. El diagnóstico anterior de la aplicación sigue disponible como herramienta independiente.
+
+## Reintentos, mínimos y rúbricas
+
+La política expone `recognition`, `mastery`, `minimumEvidence`, `intervals`, `retryDays` y `reuseDays`. El mínimo inicial es un reactivo cerrado por forma. Sigue siendo una decisión del piloto por su tamaño, y una forma que no alcanza el mínimo configurado no acredita dominio. Tras dos fallos se exige práctica correctiva sin ayudas y se elige una variante inédita antes de volver a utilizar formas. La reutilización espera el intervalo configurado.
+
+La escritura se valora en relación con el encargo, la organización y el uso del idioma según su rúbrica. La producción oral exige una grabación y añade un criterio de inteligibilidad en su tarea piloto. El revisor selecciona **logrado**, **parcial** o **por revisar** por criterio y escribe retroalimentación. El servidor vincula la valoración con el revisor autenticado, fecha y revisión académica de la unidad. Una entrega pendiente no acredita la habilidad. Una valoración humana puede sumar evidencia independiente en esa tarea; los resultados no se convierten en nivel global MCER.

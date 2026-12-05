@@ -13,3 +13,9 @@ El catálogo de esquema `1` declara programa, idioma, fuentes, grafo y unidades.
 | Procedencia | Referencias verificables, licencia de los materiales originales, revisión y justificación de cambios. Los materiales externos se enlazan. |
 
 Los bancos de esta fase usan preguntas cerradas, texto, corrección, transformación, orden, selección múltiple y tareas abiertas. Los formatos restantes ya se pueden configurar en el motor; necesitan unidades que justifiquen su uso. El validador de publicación exige audio y registros de revisión. Los pilotos en **Review** se habilitan en la vista explícita de piloto y quedan fuera del conteo de unidades publicadas.
+
+## Ampliación del catálogo
+
+Las diez unidades abarcan A1.1, A1.2, A2.1, A2.2, B1.1, B1.2, B2.1 y B2.2. Los bancos de diagnóstico, práctica, evaluación, transferencia, recuperación y retención tienen consignas distintas. La práctica correctiva puede ofrecer pistas; para reabrir la evaluación debe superarse sin usarlas. Los cambios preservan IDs de los ejercicios históricos. El audio reproducido por síntesis se indica en la interfaz. La transcripción sigue disponible como apoyo accesible y cambia el tipo de evidencia.
+
+Toda unidad permanece en **Review** hasta comprobar lenguaje, objetivos, accesibilidad, condiciones de escucha y rúbricas. La fuente académica se registra como referencia; el texto y los reactivos son originales.

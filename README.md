@@ -47,3 +47,9 @@ Las pruebas verifican la matriz, los currículos histórico y piloto, el motor d
 - [Estándar de contenido](docs/CONTENT_STANDARD.md)
 - [Estándar de evaluación](docs/ASSESSMENT_STANDARD.md)
 - [Aseguramiento de calidad](docs/QUALITY_ASSURANCE.md)
+
+## Motor pedagógico 2.0
+
+La **Academia piloto** tiene diez unidades. Si agotas las formas iniciales de evaluación o transferencia, abre **Práctica correctiva** para volver a intentarlo. El calendario distingue las próximas fechas, los repasos vencidos y el refuerzo. Con el servidor local, las tareas abiertas pueden enviarse desde la academia y revisarse en **Administración → Entregas para revisión**. La tarea oral admite una grabación WAV, WebM, M4A u Ogg de hasta 1 MB.
+
+Para verificar teclado y móvil en un navegador real ejecuta `node qa/browser.mjs`. Usa Brave de forma predeterminada en macOS o indica el ejecutable de un navegador Chromium con `DREEX_BROWSER`. La prueba crea su propio servidor, cuentas y perfil de navegador temporales.

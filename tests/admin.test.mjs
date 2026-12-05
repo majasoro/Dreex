@@ -119,4 +119,16 @@ test('administra usuarios por correo y aplica autorización, suspensión, reacti
   assert.equal((await reset()).status, 200);
   assert.equal((await reset()).status, 400);
   assert.equal((await (await call('/api/session', { session: sessionOf(active) })).json()).user, null);
+  const registrationCodes = [];
+  for (let index = 0; index < 16; index++) {
+    registrationCodes.push((await call('/api/register', { method:'POST', body:{} })).status);
+  }
+  assert.ok(registrationCodes.includes(400));
+  assert.equal(registrationCodes.at(-1), 429);
+  const resetCodes = [];
+  for (let index = 0; index < 16; index++) {
+    resetCodes.push((await call('/api/reset', { method:'POST', body:{ email:'student@example.test', code:'invalid' } })).status);
+  }
+  assert.ok(resetCodes.includes(400));
+  assert.equal(resetCodes.at(-1), 429);
 });

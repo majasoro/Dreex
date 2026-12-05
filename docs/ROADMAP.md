@@ -12,3 +12,10 @@ El roadmap mencionado en el encargo no estaba en la carpeta compartida. Esta sec
 ## Primera fase del motor pedagógico
 
 Esta fase añade cinco unidades en revisión y verifica el ciclo de evidencia completo antes de extender la producción. El siguiente hito es revisar el piloto con docentes y estudiantes, incorporar audio, validar accesibilidad y revisar las rúbricas y la fiabilidad de los bancos. Después se podrá ampliar A1, introducir evaluaciones agregadas y probar una revisión humana de tareas abiertas.
+
+## Motor 2.0 antes de escalar contenido
+
+1. Recuperación, suficiencia, modelo multidimensional, presupuesto, retención y fechas con pruebas de casos repetidos.
+2. Diez referencias en **Review** y flujo de evaluación humana para texto o grabación, integrado con la administración local.
+3. Pruebas de autorización, aislamiento y revisión; verificación real de foco, teclado y vista móvil.
+4. Siguiente hito: revisión independiente con docentes, calibración de mínimos y bancos inéditos, grabación académica y verificación cruzada de accesibilidad. No se planifica producir las 200 unidades antes de aprobar ese hito.
