@@ -101,3 +101,23 @@ test('el grafo Alpha traza las 334 entradas V1 y las 194 fichas AVI y no tiene c
   assert.ok(map.has('mediation.qualified-argument'));
   assert.ok(graph.profiles['B2+']);
 });
+
+test('el plan de 200 unidades traza conocimientos principales y secundarios sin referencias rotas', async () => {
+  const { readPlan, coverage } = await import('../scripts/curriculum-plan.mjs');
+  const graph = json('docs/knowledge-graph-alpha.json');
+  const plan = readPlan();
+  assert.equal(plan.length, 200);
+  const report = coverage(plan, graph);
+  assert.equal(report.size, 344);
+  assert.equal([...report.values()].reduce((sum, row) => sum + row.primary.length, 0), 200);
+  const ending = plan.find(unit => unit.title === 'Pronunciar el pasado');
+  assert.equal(ending.level, 'A1.2');
+  assert.equal(graph.nodes.find(node => node.id === ending.primary).level, 'A2');
+  assert.throws(() => coverage([{ ...ending, secondary: ['pronunciation.inexistente'] }], graph), /inexistente/);
+  assert.throws(() => coverage([{ ...ending, secondary: [ending.primary] }], graph), /repetido/);
+  for (const node of graph.nodes) {
+    assert.ok(node.level && node.descriptor, node.id);
+    assert.deepEqual((node.relations ?? []).map(link => link.target), node.prerequisites);
+    assert.ok((node.relations ?? []).every(link => link.rationale?.trim()));
+  }
+});

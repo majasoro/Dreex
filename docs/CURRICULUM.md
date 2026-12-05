@@ -22,3 +22,9 @@ Ocho subniveles, 200 unidades, 4.000 ejercicios y 2.000 preguntas adicionales de
 ## Unidades de referencia conservadas
 
 Present Simple, Present Perfect vs. Past Simple y Argumentation, Concession and Hedging conservan sus IDs y estado Review. Se añadieron muestras específicas de lectura y escucha para evaluación independiente, ejercicios de orden, selección múltiple y emparejamiento. El flujo oral y el escrito usan tareas separadas. Las muestras incluidas usan voz sintética identificada; las grabaciones y la validación docente corresponden al siguiente hito.
+
+## Trazabilidad Alpha 0.6
+
+El [plan curricular](curriculum-plan.tsv) reserva 200 unidades. Cada fila indica título, nodo principal y objetivo observable. Una cuarta columna opcional enumera nodos secundarios mediante comas. La auditoría registra 195 nodos principales distintos, 12 nodos secundarios distintos (dos solo secundarios) y 147 nodos aún sin vínculo. Los vínculos miden cobertura planificada y no acreditan dominio.
+
+Las terminaciones -ed mantienen su identificador histórico y se exploran con apoyo en A1.2, después de los verbos regulares. En A2 se refuerza la discriminación de /t/, /d/ e /ɪd/ y la producción independiente. [Guía de British Council](https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar/past-simple-regular-verbs)

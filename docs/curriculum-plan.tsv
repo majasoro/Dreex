@@ -1,14 +1,14 @@
 A1.1
-Bienvenida al grupo|grammar.subject-pronouns|Presentar a dos compañeros sin repetir sus nombres
-Mi ficha de estudiante|grammar.verb-to-be|Completar y leer una ficha con nombre y procedencia
-Objetos del aula|grammar.articles|Pedir tres objetos con a o an
-Inventario del taller|grammar.singular-and-plural-nouns|Distinguir uno de varios objetos en una lista dictada
-Esta carpeta, esos libros|grammar.demonstratives|Identificar objetos cercanos y lejanos para otra persona
+Bienvenida al grupo|grammar.subject-pronouns|Presentar a dos compañeros sin repetir sus nombres|grammar.verb-to-be,vocabulary.personal-information
+Mi ficha de estudiante|grammar.verb-to-be|Completar y leer una ficha con nombre y procedencia|grammar.subject-pronouns,vocabulary.personal-information
+Objetos del aula|grammar.articles|Pedir tres objetos con a o an|grammar.singular-and-plural-nouns,grammar.imperatives
+Inventario del taller|grammar.singular-and-plural-nouns|Distinguir uno de varios objetos en una lista dictada|grammar.articles,listening.reconocer-informacion-especifica
+Esta carpeta, esos libros|grammar.demonstratives|Identificar objetos cercanos y lejanos para otra persona|grammar.singular-and-plural-nouns,grammar.verb-to-be
 Mi familia|grammar.possessive-adjectives|Identificar parentescos en una ficha ilustrada
 ¿De quién es el cuaderno?|grammar.possessive-s|Devolver dos objetos a sus dueños
-Rutinas de trabajo|grammar.present-simple|Describir una rutina y preguntar por otra usando do o does
+Rutinas de trabajo|grammar.present-simple|Describir una rutina y preguntar por otra usando do o does|grammar.adverbs-of-frequency,vocabulary.daily-life
 ¿Con qué frecuencia?|grammar.adverbs-of-frequency|Comparar cuándo dos personas realizan un hábito
-Servicios del barrio|grammar.there-is-there-are|Informar qué servicios hay y dónde están
+Servicios del barrio|grammar.there-is-there-are|Informar qué servicios hay y dónde están|grammar.prepositions-of-place,vocabulary.transportation
 Un lugar en el mapa|grammar.prepositions-of-place|Localizar una tienda con dos referencias
 La hora del taller|grammar.prepositions-of-time|Acordar una cita usando hora y día
 Habilidades para el club|grammar.can-can-t|Anotar qué puede hacer cada voluntario
@@ -32,7 +32,7 @@ Mensajes que se entienden|grammar.word-order|Reordenar dos avisos usando sujeto 
 Ayer en la plaza|grammar.avi-739f0400c3f2|Describir qué había y qué faltaba en un mercado
 Un día fuera de casa|grammar.past-simple|Ordenar tres hechos ya terminados
 Postales de viaje|grammar.regular-and-irregular-verbs|Escribir una postal con acciones regulares e irregulares
-Pronunciar el pasado|pronunciation.terminaciones-ed-t-d-id|Distinguir y leer tres finales de pasado
+Pronunciar el pasado|pronunciation.terminaciones-ed-t-d-d|Distinguir y leer tres finales de pasado|grammar.regular-and-irregular-verbs
 Ropa para mañana|vocabulary.clothes-and-fashion|Elegir prendas tras escuchar un pronóstico breve
 En casa de un amigo|vocabulary.house-and-home|Indicar qué habitación usar y dónde dejar la mochila
 Invitación al partido|vocabulary.sports|Invitar a alguien e indicar lugar y hora del encuentro

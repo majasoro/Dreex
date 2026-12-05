@@ -56,3 +56,9 @@ Base auditada: `62401bc` de `feat/pedagogical-engine`. Ya estaban el editor, el 
 - **Producción y unidades.** Reentrega y evaluación enlazadas, recomendaciones de corrección, pruebas de productionWriting y tres unidades con estímulos independientes y estado Review.
 - **Verificado.** `node --test` pasó 19 pruebas. Brave confirmó navegación, teclado, menú a 390 px, Studio, revisión humana, productionWriting y activación de una publicación de prueba con historial anterior visible. Se verificó el proxy simulado de Codespaces y la cookie segura.
 - **Pendiente.** Validación académica independiente, grabaciones para las tres unidades, asignación de niveles pendientes y un Codespace real. No se inició la producción masiva.
+
+## Alpha 0.6 · primer lote en Review
+
+Se trazaron las 200 unidades del plan contra un grafo de 344 nodos. 195 tienen al menos un vínculo principal, 12 tienen vínculos secundarios y 147 carecen de ambos. La pronunciación de -ed se introduce en A1.2 y se consolida en A2. Cinco unidades nuevas en Review incorporan 30 prácticas, 35 reactivos en las formas de evaluación y reintento, y cinco tareas de cada habilidad. La prueba histórica de prerrequisitos requiere aislar el escenario sin la nueva unidad de pronombres. El siguiente lote queda pendiente de completar bancos y verificar el primero.
+
+Se ajustaron las pruebas de tamaño del catálogo y del prerrequisito orientativo. Resultado final local: 19 de 21 pruebas pasaron y dos quedaron bloqueadas por ENOSPC al crear directorios temporales para Administración y el proxy. Brave también quedó bloqueado al crear su perfil. La prueba nueva enlaza las cinco unidades con sus objetivos y bancos del plan. La revisión independiente y la ampliación de bancos siguen pendientes.

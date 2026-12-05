@@ -203,5 +203,184 @@ const alphaContent = (() => {
     ['Concesión con oración completa', 'Concesión con grupo nominal', 'Posibilidad sobre un hecho pasado'],
     ['0','1','2'], 'Although introduce la oración, despite puede introducir el nombre y may have señala posibilidad pasada.',
     ['Although attendance fell', 'Despite the low turnout', 'The rain may have affected attendance']);
-  return [present, perfect, argument];
+  // las filas describen reactivos originales. la puntuación depende del banco, no del orden de edición.
+  function introductory({ slug, target, title, objective, theory, structure, examples, error, vocabulary,
+    pronunciation, reading, listening, readingCheck, listeningCheck, speaking, writing, forms }) {
+    const banks = Object.fromEntries(forms.trim().split('\n').map(row => {
+      const [phase, ...items] = row.trim().split('|');
+      return [phase, items.map(spec => {
+        const [prompt, variants, explanation] = spec.split('~');
+        return [prompt, variants.split('/'), explanation];
+      })];
+    }));
+    for (const [kind, check] of [['reading', readingCheck], ['listening', listeningCheck]]) {
+      banks.practice.push(choice(kind, ...check));
+    }
+    const id = 'en-a11-' + slug;
+    return create({
+      id, knowledgeId: 'en.a11.' + slug, curriculumId: 'grammar.' + target, level: 'A1.1', difficulty: 1,
+      title, objective, theory, structure, example: examples[0], commonError: error, vocabulary, pronunciation,
+      reading, listening, stimuli: { practice: { reading, listening, audioKind: 'synthetic' } },
+      chapters: [
+        { title: 'Construye el mensaje', sections: [section('Forma y uso', theory, examples)] },
+        { title: 'Comprueba el sentido', sections: [section('Errores y pronunciación', error + ' ' + pronunciation, examples.slice(1))] }
+      ],
+      sets: phases.map(phase => banks[phase]),
+      speaking: task('speaking', 'Speaking', ...speaking),
+      writing: task('writing', 'Writing', ...writing)
+    });
+  }
+
+  const foundation = [
+    introductory({
+      slug: 'welcome-group', target: 'subject-pronouns', title: 'Bienvenida al grupo',
+      objective: 'Presenta a dos compañeros y retoma sus nombres con pronombres adecuados.',
+      theory: 'En una afirmación inglesa normalmente se expresa el sujeto. I identifica a quien habla, you a quien escucha, we incluye a quien habla y they puede retomar a varias personas. He y she retoman a una persona cuando conoces el pronombre que usa. Usa el nombre si no sabes qué pronombre prefiere.',
+      structure: 'Nombre + información. Pronombre sujeto + verbo + información nueva.',
+      examples: ['I am Sol. This is Ada. She is in my group.', 'Omar and I are new. We are in room five.', 'Jin and Tom are here. They are at the door.'],
+      error: 'En español puedes decir «Somos nuevos». En inglés expresa también el sujeto: We are new. Escribe I siempre con mayúscula.',
+      vocabulary: 'group (grupo), new (nuevo), partner (compañero), door (puerta), room (sala)',
+      pronunciation: 'En we y she mantén brevemente /iː/. Pronuncia el inicio de they con la lengua entre los dientes y la voz activa.',
+      reading: 'Welcome board: Hi, I am Ada. I am in Group Red. Leo and May are new. They are in Group Blue. Ada and Inez meet in Room 4.',
+      listening: 'Hello, my name is Rosa. I am in Group Green. Dan and I are partners. We meet at the door.',
+      readingCheck: ['¿En qué grupo están Leo y May?', ['Red','Blue','Green'], 1, 'They retoma a Leo y May; el aviso los sitúa en Blue.'],
+      listeningCheck: ['¿Dónde se reúnen Rosa y Dan?', ['At the door','In Room 4','At home'], 0, 'We incluye a Rosa y Dan. La grabación dice at the door.'],
+      speaking: ['Graba una bienvenida al grupo. Presenta a dos personas ficticias e indica un dato del grupo que compartes con una de ellas.',
+        ['Identifica a las dos personas.', 'Retoma al menos un nombre con un pronombre comprensible.', 'Usa we para incluirte en el dato compartido.']],
+      writing: ['Redacta una nota de tres frases para un compañero nuevo. Nombra a dos integrantes y retómalos en plural para decir dónde están.',
+        ['Menciona a dos integrantes.', 'Indica un lugar concreto.', 'They retoma a las dos personas.']],
+      forms: `
+diagnostic|___ am Elena. Habla Elena.~I~I identifica a quien habla.|Rita and I are partners. ___ are in Group Two.~We~We incluye a quien habla.
+practice|You y Pat esperan fuera. Háblales directamente: ___ are next.~You~You puede referirse a dos interlocutores.|Inés usa she. Inés is my partner. ___ is ready.~She~She retoma a Inés.|Una caja está junto a la puerta. Retoma la caja con ___ is heavy.~It~It retoma una cosa singular.|Corrige solo el sujeto de “Me am ready”.~I~I es sujeto; me no ocupa esa posición.
+assessment|Usa un pronombre para retomar a los dos guías: ___ are at the desk.~They~They retoma a ambos guías.|Hablas de ti y Noor: ___ are in Room 9.~We~We incluye al hablante.|Kai usa he. ___ is the group leader.~He~He retoma a Kai.
+assessmentAlternate|Le dices a Sam dónde debe esperar: ___ are in line two.~You~You se dirige a Sam.|Retoma the badge: ___ is yellow.~It~It retoma un objeto singular.
+transfer|Dices tu nombre sin repetirlo en el sujeto: ___ am Lucía from Group Oak.~I~I presenta a quien habla.|Al enviar el aviso sobre tus dos invitados, completa: ___ are at the gate.~They~Los invitados son las personas de quienes se habla.
+transferAlternate|Hablas directamente a todo el grupo: ___ are in the right room.~You~You incluye a todo el grupo al que te diriges.|Anuncias una actividad en la que participas: ___ are on the same team.~We~We incluye a quien habla.
+review|Escribe el pronombre sujeto que siempre lleva mayúscula en inglés.~I~I se escribe con mayúscula en cualquier posición.|Al retomar the keys, completa ___ are on the desk.~They~They retoma objetos plurales.
+reviewAlternate|Completa: My pass is new. ___ is green.~It~El segundo sujeto retoma un pase.|Jo y tú están en un equipo. Habla en primera persona plural: ___ are a team.~We~We incluye al hablante.
+repair|Completa el sujeto que falta: ___ am from Lima. Hablas de ti.~I~Am requiere I en esta afirmación.
+retryAssessment|Sobre Rosa y Leo, completa ___ are in Class B.~They~Son dos personas de quienes se habla.|Sobre Sol y tú, completa ___ are at table six.~We~We incluye al hablante y a Sol.
+retryTransfer|Confirmas a tu interlocutor que su asiento es correcto: ___ are in seat eight.~You~Te diriges a esa persona.|Completa un aviso sobre the printer: ___ is near Room C.~It~It retoma una impresora singular.
+sufficiency|Completa la presentación propia: ___ am new here.~I~I indica primera persona singular.|Un hablante comparte turno con Nita: ___ are both on duty.~We~Both abarca al hablante y a Nita.`
+    }),
+    introductory({
+      slug: 'student-profile', target: 'verb-to-be', title: 'Mi ficha de estudiante',
+      objective: 'Completa y lee una ficha con nombre y procedencia, y corrige un dato.',
+      theory: 'Usa am con I, is con he, she o it y are con you, we o they. Añade not después del verbo para negar. Para verificar un dato coloca be antes del sujeto. En respuestas cortas afirmativas se mantiene la forma plena: Yes, I am.',
+      structure: 'I am / she is / we are. Is she from Quito? She is not from Quito.',
+      examples: ['I am Eva. I am from Quito.', 'Is Eva from Lima? No, she isn’t.', 'We are in Class C. We aren’t in Class B.'],
+      error: 'Para decir la edad en inglés usa be: I am nineteen. Evita convertir «tengo» en have en esta expresión.',
+      vocabulary: 'first name (nombre), surname (apellido), from (de), age (edad), class (clase)',
+      pronunciation: 'En I’m, la /m/ final se une a I. En una respuesta breve plena como Yes, I am, deja am audible.',
+      reading: 'New student card: First name: Mei. Surname: Tan. City: Ipoh. Class: A. Age: 18.',
+      listening: 'Hi, I’m Sofía Pérez. I’m from Mérida. I’m eighteen. I’m in Class D.',
+      readingCheck: ['¿Qué dato corresponde al apellido de Mei?', ['Ipoh','Tan','A'], 1, 'Tan aparece junto a Surname.'],
+      listeningCheck: ['¿En qué clase está Sofía?', ['A','B','D'], 2, 'La última frase dice in Class D.'],
+      speaking: ['Graba cuatro frases para presentarte con datos ficticios. Corrige una ciudad que te asignaron por error.',
+        ['Indica nombre, ciudad y clase.', 'La corrección contiene una forma negativa de be.', 'Se entiende qué ciudad es la correcta.']],
+      writing: ['Entrega una ficha de cuatro campos y dos frases que confirmen el nombre y la procedencia de una persona.',
+        ['Los datos de las frases coinciden con la ficha.', 'Usa is con una persona identificada.', 'La ciudad aparece después de from.']],
+      forms: `
+diagnostic|Completa: My name ___ Ali.~is~Name es singular y lleva is.|Completa: I ___ from Rabat.~am~I concuerda con am.
+practice|Completa: Ana and Luz ___ in Class B.~are~Dos personas llevan are.|Niega con una contracción: He ___ from Porto.~isn’t~He usa is; la contracción de is not es isn’t.|Completa: ___ you in Class J?~Are~You usa are y el verbo va al principio.|Completa con be: My friends ___ nineteen.~are~La edad se expresa con be.
+assessment|Pregunta si Sam está en Class K. Usa las palabras Sam e in Class K.~Is Sam in Class K~Is va antes del sujeto singular.|El dato es incorrecto: I ___ from Venice. Completa con dos palabras negativas.~am not~I usa am, seguido de not.|Dos personas comparten apellido: Their surname ___ Soto.~is~El sujeto es surname en singular.
+assessmentAlternate|Completa una respuesta positiva: Yes, she ___.~is~La respuesta positiva breve mantiene is.|Corrige solamente el verbo en “We is in Room H”.~are~We concuerda con are.
+transfer|Escribe una pregunta a una persona para verificar si viene de Lima. Usa from Lima.~Are you from Lima~Are precede a you para verificar el dato.|Responde con dos palabras tras No: Are you sixteen? No, ___.~I’m not~La respuesta negativa retoma I y conserva not.
+transferAlternate|En una nota de grupo, completa Maria and I ___ from León.~are~La coordinación de dos personas se trata como we.|Corrige solo el verbo: “The class are full”.~is~Class designa un grupo singular aquí.
+review|Completa: My surname ___ Ruiz.~is~Surname lleva is en singular.|Pregunta si estás en la clase correcta. Usa in the right class.~Am I in the right class~Am se coloca antes de I.
+reviewAlternate|Confirma una ficha plural: They ___ from Dakar.~are~They lleva are.|Corrige el dato: She ___ in Class E. Usa is y not sin contraer.~is not~Not va después de is.
+repair|Completa “I ___ twenty”, sin contracción.~am~I usa am para la edad.
+retryAssessment|Completa: The student ___ from Accra.~is~The student es singular.|Pregunta si Tina y Jo están en Class M. Usa ambos nombres.~Are Tina and Jo in Class M~Dos personas usan are antes del sujeto.
+retryTransfer|La ficha errónea dice quince. Corrige con “I ___ fifteen” usando dos palabras.~am not~Niega con am not.|Una ficha indica Group Gold: Our group ___ Gold.~is~Group es singular.
+sufficiency|Completa: Inez ___ eighteen.~is~El nombre singular lleva is.|Completa el verbo en “___ they from Rome?”~Are~They exige are en la pregunta.`
+    }),
+    introductory({
+      slug:'classroom-objects', target:'articles', title:'Objetos del aula',
+      objective:'Pide tres objetos singulares con a o an y distingue un objeto ya identificado.',
+      theory:'A y an presentan un objeto contable singular. Elige por el primer sonido de la palabra siguiente, también si hay adjetivo. Usa an antes de sonido vocálico y a antes de sonido consonántico. Si ambas personas ya saben cuál es el objeto, puede corresponder the.',
+      structure:'a pencil / an eraser / an old ruler / the ruler on your desk',
+      examples:['Can I have an eraser, please?', 'Here’s a blue pen.', 'The pen in this box is mine.'],
+      error:'En a university card y an hour manda el sonido: university empieza con /j/ y la h de hour es muda.',
+      vocabulary:'eraser (goma), ruler (regla), marker (marcador), folder (carpeta), pencil case (estuche)',
+      pronunciation:'Escucha el enlace en an eraser. La n pertenece al artículo aunque suene unida a la palabra que sigue.',
+      reading:'Supply desk: You can borrow a ruler and an eraser. Return the ruler before lunch. Keep the eraser until Friday.',
+      listening:'I need a marker for the board and an empty folder for these papers. The marker must be black.',
+      readingCheck:['¿Qué debes devolver antes del almuerzo?',['The eraser','The ruler','The folder'],1,'Return the ruler indica que debes devolver la regla.'],
+      listeningCheck:['¿De qué color debe ser el marcador?',['Black','Blue','Red'],0,'La última instrucción dice black.'],
+      speaking:['Pide una goma, un marcador y un objeto adicional del aula con cortesía.',['Pide tres objetos identificables.','Usa a y an cuando corresponde.','Incluye una fórmula cortés.']],
+      writing:['Escribe una nota solicitando dos objetos que todavía no tienes y menciona una regla ya identificada.',['Incluye los dos objetos solicitados.','Distingue a o an de the según el contexto.','La regla identificada tiene una referencia clara.']],
+      forms:`
+diagnostic|Completa ___ pencil.~a~Pencil empieza con consonante.|Completa ___ orange notebook.~an~Orange comienza con vocal.
+practice|Pide ___ marker para escribir.~a~Marker inicia con /m/.|Necesitas ___ extra sheet.~an~Extra empieza con vocal.|Pide ___ useful guide.~a~Useful arranca con /j/.|Complete: Please return ___ pen I lent you.~the~La persona sabe cuál es el bolígrafo.
+assessment|Un objeto nuevo: ___ empty pencil case.~an~Empty empieza con vocal.|Para identificar la mesa ya acordada: Put it on ___ agreed table.~the~La mesa se identifica por el acuerdo.|Necesitas por primera vez ___ wooden ruler.~a~Wooden comienza con /w/.
+assessmentAlternate|Presenta un nuevo objeto: ___ English dictionary.~an~English empieza con vocal.|Pide prestado ___ calculator disponible cualquiera.~a~Calculator empieza con consonante.
+transfer|En el mostrador pide ___ umbrella para salir.~an~Umbrella comienza con vocal.|Habla del estuche que ya señalaste: Where is ___ pencil case?~the~El estuche está identificado.
+transferAlternate|Necesitas ___ blue folder para las reglas.~a~Blue empieza con consonante.|Pide ___ open box para esos papeles.~an~Open empieza con vocal.
+review|Pide ___ notebook cualquiera.~a~Notebook empieza con consonante.|Completa: We have ___ hour before class.~an~La h de hour es muda.
+reviewAlternate|Presenta ___ old poster que acabas de encontrar.~an~Old inicia con vocal.|Recoge el libro que nombraron: Get ___ book we discussed.~the~El libro ya está identificado.
+repair|Presenta ___ eraser sin señalar ninguna en particular.~an~Eraser empieza con sonido vocálico.
+retryAssessment|Pide ___ yellow highlighter.~a~Yellow inicia con /j/.|Menciona ___ item de la lista cualquiera.~an~Item empieza con vocal.
+retryTransfer|Consigue ___ additional chair para el grupo.~an~Additional comienza con vocal.|Usa ___ black pen nuevo para el cartel.~a~Black comienza con consonante.
+sufficiency|Una compañera pide ___ ink cartridge cualquiera.~an~Ink comienza con vocal.|Avisas que trajiste ___ small backpack.~a~Small empieza con consonante.`
+    }),
+    introductory({
+      slug:'workshop-inventory', target:'singular-and-plural-nouns', title:'Inventario del taller',
+      objective:'Distingue uno de varios objetos y escribe cantidades con plurales adecuados.',
+      theory:'Después de one usa el singular. Con two o más usa el plural de un sustantivo contable. Normalmente se añade -s. Con finales como -sh, -ch y -x suele añadirse -es. Con consonante más y, cambia y por -ies; con vocal más y conserva la y. Algunos plurales se aprenden por separado.',
+      structure:'one brush → two brushes; one tray → two trays; one child → two children',
+      examples:['One box is empty.', 'Two boxes are full.', 'Three trays are on the table.'],
+      error:'Evita “three box”. La palabra box cambia a boxes aunque three ya indique cantidad.',
+      vocabulary:'tray (bandeja), box (caja), brush (brocha), battery (pila), shelf (estante)',
+      pronunciation:'Compara trays /z/ con brushes /ɪz/. Solo brushes añade una sílaba final en este par.',
+      reading:'Workshop checklist: Table A: one tray and three brushes. Table B: two trays and one box. Shelf C: four batteries.',
+      listening:'Before you leave, count the tools by the door. There are two brushes, four trays and one empty box.',
+      readingCheck:['¿En qué lugar se guardan las pilas?',['Table A','Table B','Shelf C'],2,'Four batteries pertenece a Shelf C.'],
+      listeningCheck:['¿Cuántas bandejas hay junto a la puerta?',['Two','Four','One'],1,'La grabación dice four trays.'],
+      speaking:['Lee un inventario de cuatro objetos, con uno singular y dos plurales diferentes.',['Las cantidades se entienden.','Distingue singular de plural.','Al menos un plural añade una sílaba audible.']],
+      writing:['Prepara un inventario para la mesa de dibujo con tres líneas. Una cantidad debe ser uno y las demás deben ser mayores.',['Tres objetos identificables.','Singular después de one.','Dos plurales escritos correctamente.']],
+      forms:`
+diagnostic|Escribe el plural de tray.~trays~Vocal más y conserva la y.|Completa: one ___. Usa brush en la forma correcta.~brush~One lleva singular.
+practice|Registra three ___ (box).~boxes~Box añade -es.|Registra four ___ (battery).~batteries~Consonante más y cambia a -ies.|Escribe el plural de child para un cartel.~children~Children es irregular.|Completa two ___ (patch).~patches~Patch termina en -ch y añade -es.
+assessment|Escribe el plural de dish para una ficha de cocina.~dishes~Dish termina en -sh.|Completa six ___ (key) en recepción.~keys~Key conserva la y tras vocal.|Recibimos one ___ (battery).~battery~One pide singular.
+assessmentAlternate|Completa ten ___ (copy) de una hoja.~copies~Consonante más y cambia a -ies.|Completa two ___ (bench) del taller.~benches~Bench añade -es.
+transfer|Anota tres relojes. Completa three ___ (watch).~watches~Watch añade -es.|Cuenta una sola bandeja: one ___ (tray).~tray~One exige singular.
+transferAlternate|Registra five ___ (toy) para el aula.~toys~Toy conserva la y tras vocal.|Registra two ___ (cherry) en una caja.~cherries~Cherry cambia a -ies.
+review|Registra seven ___ (pen).~pens~Pen toma -s.|Escribe el plural de person cuando hablas de individuos en general.~people~People es el plural usual de person.
+reviewAlternate|Anota two ___ (glass) de seguridad como recipientes.~glasses~Glass añade -es.|Escribe el singular correspondiente a batteries.~battery~Recupera la y del singular.
+repair|Corrige solo el sustantivo en “three brush”.~brushes~Brush añade -es con una cantidad mayor que uno.
+retryAssessment|Registra eight ___ (badge).~badges~Badge ya termina en e; añade s.|Completa four ___ (city) para un mapa.~cities~City cambia a -ies.
+retryTransfer|Anota two ___ (sandwich) en la caja del almuerzo.~sandwiches~Sandwich añade -es.|Haz la ficha de un solo cajón: one ___ (drawer).~drawer~One lleva singular.
+sufficiency|Escribe el plural de notebook para dos cuadernos.~notebooks~Notebook forma el plural con -s.|Completa two ___ (class) en el horario.~classes~Class añade -es.`
+    }),
+    introductory({
+      slug:'pointing-to-objects', target:'demonstratives', title:'Esta carpeta, esos libros',
+      objective:'Identifica objetos cercanos y lejanos y selecciona demonstrativos según su número.',
+      theory:'This y these señalan lo que presentas como cercano. That y those señalan algo más alejado. This y that acompañan al singular; these y those al plural. También funcionan solos cuando señalas algo que ambos pueden identificar.',
+      structure:'this folder / these folders; that book / those books',
+      examples:['This folder is mine.', 'Those books are for Ali.', 'Are these yours?'],
+      error:'Evita “this books”. Con books cerca de ti usa these. Si están lejos, usa those.',
+      vocabulary:'folder (carpeta), shelf (estante), near (cerca), across the room (al otro lado), labels (etiquetas)',
+      pronunciation:'Distingue this /ðɪs/ de these /ðiːz/. These tiene una vocal más larga y una consonante final sonora.',
+      reading:'Desk labels: This folder beside the sign is for the tutor. Those books on the far shelf are for visitors. These pens here are for everyone.',
+      listening:'Please take this blue folder from my hand. Leave those red folders on the shelf across the room.',
+      readingCheck:['¿Para quién son los libros del estante lejano?',['The tutor','Visitors','Everyone'],1,'Those books are for visitors.'],
+      listeningCheck:['¿Qué debes tomar?',['A blue folder','Red folders','A red pen'],0,'La instrucción pide this blue folder.'],
+      speaking:['Señala un objeto junto a ti y dos objetos lejos en una foto. Nómbralos con frases cortas.',['Usa this con un singular cercano.','Usa those con un plural lejano.','Cada frase identifica el objeto de la foto.']],
+      writing:['Dibuja una mesa y un estante al fondo. Escribe tres etiquetas con demostrativos para dirigir a un visitante.',['Distingue las dos zonas.','Usa demostrativos con singular y plural.','Las palabras elegidas señalan los objetos dibujados.']],
+      forms:`
+diagnostic|La pluma está en tu mano: ___ pen is mine.~This~Cerca y singular pide this.|Los papeles están al otro lado: ___ papers are ready.~Those~Lejos y plural pide those.
+practice|Tienes junto a ti dos lápices: ___ pencils are new.~These~Cerca y plural exige these.|Ves un reloj en la pared opuesta: ___ clock is fast.~That~Lejos y singular exige that.|Señala la silla a tu lado: Is ___ chair free?~this~La silla es una y está cerca.|Señala unos mapas al fondo: Are ___ maps for us?~those~Los mapas están lejos y son varios.
+assessment|Estás sosteniendo una llave: ___ key opens the door.~This~Se trata de una llave cercana.|Señala dos ventanas al fondo: ___ windows are closed.~Those~Las ventanas son plurales y lejanas.|Señala las fotografías en tu mano: ___ photos are new.~These~Estas fotos están próximas.
+assessmentAlternate|Habla del autobús señalado lejos: ___ bus is ours.~That~Un referente lejano singular usa that.|Estás junto a varias cajas. Completa: Are ___ boxes empty?~these~Son varias cajas cercanas.
+transfer|En mesa de objetos perdidos tienes dos mochilas delante: Are ___ your bags?~these~El plural cercano permite usar these solo o con el sustantivo.|Desde la puerta, muestra una única oficina al fondo: ___ office is open.~That~La oficina está lejos.
+transferAlternate|Entrega un cuaderno que sostienes: ___ notebook is for you.~This~El cuaderno está a tu alcance.|Envía a otra persona por varios folletos al fondo: Bring me ___ leaflets, please.~those~Los folletos son lejanos y plurales.
+review|Completa para dos vasos ante ti: ___ glasses are clean.~These~Plural cercano toma these.|Completa para una mesa al fondo: ___ table is free.~That~Singular lejano toma that.
+reviewAlternate|Señala varias sillas lejos: ___ chairs are broken.~Those~Those combina distancia y plural.|Muestra un pase que llevas en mano: ___ pass is valid.~This~This combina cercanía y singular.
+repair|Corrige solo “this” en “this keys” si las llaves están en tu mano.~these~These concuerda con keys y mantiene cercanía.
+retryAssessment|Señala un abrigo lejos: Is ___ coat hers?~that~That indica un abrigo distante.|Señala monedas frente a ti: ___ coins are not mine.~These~Monedas plurales y cercanas piden these.
+retryTransfer|Indica un armario al otro extremo de la sala: Put the papers in ___ cupboard.~that~El armario es un referente singular distante.|Presenta tres etiquetas nuevas que sostienes: Use ___ labels.~these~Las etiquetas son varias y están contigo.
+sufficiency|Señalas un borrador junto a tu mano: Take ___ eraser.~this~Se trata de un objeto singular junto al hablante.|Señalas mapas al fondo: Don’t move ___ maps.~those~Los mapas están lejos y en plural.`
+    })
+  ];
+  return [present, perfect, argument, ...foundation];
 })();

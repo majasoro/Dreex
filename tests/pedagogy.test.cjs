@@ -14,7 +14,7 @@ function setup() {
 
 test('el catálogo exige bancos distintos, un grafo válido y controles de publicación', () => {
   const { catalog, validation } = setup();
-  assert.equal(catalog.units.length, 13);
+  assert.equal(catalog.units.length, 18);
   assert.equal(new Set(catalog.units.map(unit => unit.level)).size, 8);
   assert.equal(validation.validate(catalog).length, 0);
   const edited = structuredClone(catalog);
@@ -275,7 +275,7 @@ test('el grafo curricular orienta sin bloquear si falta una unidad y detecta cic
   const copy = structuredClone(curricular);
   copy.nodes.find(node => node.id === 'grammar.subject-pronouns').prerequisites.push('grammar.present-simple');
   assert.match(engine.curriculumIssues(copy).join(' '),/Ciclo/);
-  const library = { ...catalog, curriculum:curricular };
+  const library = { ...catalog, units: catalog.units.filter(item => item.curriculumId !== 'grammar.subject-pronouns'), curriculum:curricular };
   const unit = library.units.find(item => item.id === 'en-alpha-present-simple');
   const today = '2026-12-05';
   let profile = engine.migrate(null);
@@ -315,4 +315,21 @@ test('la política configurable distingue habilidades y prioriza corregir produc
   const correction = engine.recommend(focus,profile,nextDay,50)[0];
   assert.equal(correction.phase,'productionWriting');
   assert.match(correction.reason,/Corrige/);
+});
+
+test('las primeras cinco unidades A1.1 enlazan el plan y separan los bancos por fase', async () => {
+  const { readPlan } = await import('../scripts/curriculum-plan.mjs');
+  const { catalog } = setup();
+  for (const row of readPlan().slice(0, 5)) {
+    const unit = catalog.units.find(item => item.title === row.title);
+    assert.ok(unit, row.title);
+    assert.equal(unit.curriculumId, row.primary);
+    assert.equal(unit.editorial, 'Review');
+    assert.equal(unit.stimuli.practice.audioKind, 'synthetic');
+    assert.ok(unit.banks.practice.some(item => item.type === 'listening'));
+    assert.ok(unit.banks.practice.some(item => item.type === 'reading'));
+    assert.ok(unit.banks.assessment.length >= unit.evidenceMinimum);
+    assert.equal(unit.banks.production[0].type, 'speaking');
+    assert.equal(unit.banks.productionWriting[0].type, 'writing');
+  }
 });

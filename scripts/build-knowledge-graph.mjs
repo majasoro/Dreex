@@ -83,6 +83,16 @@ link('grammar.avi-739f0400c3f2', ['grammar.there-is-there-are'],
   'La construcción de existencia se conserva y cambia la flexión al pasado.');
 link('grammar.past-perfect-continuous', ['grammar.past-perfect-simple'], 'El punto de referencia pasado precede al contraste simple/continuo.');
 
+link('pronunciation.terminaciones-ed-t-d-d', ['grammar.regular-and-irregular-verbs'],
+  'Distinguir las bases y los pasados regulares permite concentrarse en el sonido final de la base.');
+link('grammar.demonstratives', ['grammar.singular-and-plural-nouns'],
+  'This y that contrastan con these y those según el número del referente.');
+link('grammar.yes-no-questions', ['grammar.verb-to-be'],
+  'La primera forma practicada confirma datos personales mediante la inversión de be.');
+const pastEndings = nodes.get('pronunciation.terminaciones-ed-t-d-d');
+pastEndings.descriptor = 'Distingue y produce tres terminaciones -ed en verbos regulares conocidos.';
+pastEndings.levelBasis = 'Introducción guiada en A1.2. Discriminación y producción independiente consolidadas en A2.';
+
 bridge.descriptor = 'Expone una recomendación, reconoce una objeción y explicita las limitaciones de la evidencia para otro lector.';
 
 const topicGroups = new Map();
