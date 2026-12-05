@@ -14,6 +14,12 @@
     <script src="./study-plan.js" defer></script>
     <script src="./academy/catalog.js" defer></script>
     <script src="./academy/assessment.js" defer></script>
+    <script src="./academy/pedagogy/exercises.js" defer></script>
+    <script src="./academy/pedagogy/engine.js" defer></script>
+    <script src="./academy/pedagogy/content.js" defer></script>
+    <script src="./academy/pedagogy/validation.js" defer></script>
+    <script src="./academy/pedagogy/storage.js" defer></script>
+    <script src="./academy/pedagogy/view.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -38,6 +44,7 @@
             <div class="crumb" id="crumb">Programa / Inicio</div>
           </div>
           <div class="actions">
+            <a class="btn secondary" id="adminLink" href="./admin.html" hidden>Administración</a>
             <button class="btn secondary" id="accountLink" data-go="access">Iniciar sesión</button>
             <button class="btn secondary theme-toggle" id="theme" type="button" aria-label="Tema oscuro" aria-pressed="false">
               <span class="theme-lamp" aria-hidden="true">

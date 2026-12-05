@@ -28,3 +28,9 @@ El inventario V1 usa claves posicionales como `grammar-A1-0`. Conserva el orden 
 2. Extraer un repositorio de progreso y migraciones. Conservar historial por ID de unidad y revisión, resultados por habilidad y evidencias de producción.
 3. Mantener catálogos y esquemas independientes de la interfaz para ampliar niveles y formatos. Al introducir audio grabado o archivos de usuario, evaluar IndexedDB y cuotas antes de incorporarlos.
 4. Si se adopta sincronización entre dispositivos, usar autenticación y autorización de servidor y migración explícita desde cada origen local. La sesión local actual sirve para separar perfiles en un navegador y puede administrarse desde sus herramientas.
+
+## Motor pedagógico de primera fase
+
+`academy/pedagogy/content.js` declara esquema, currículo, grafo y fuentes. `validation.js` comprueba su integridad. `exercises.js` corrige formatos sin acceso a almacenamiento ni DOM. `engine.js` deriva estados, comprueba elegibilidad, agenda repasos y recomienda contenidos. `storage.js` adapta el historial versionado a almacenamiento local. `view.js` presenta catálogo, unidades, formularios e historial. `app.js` conecta eventos y sesión con el motor y añade los repasos al calendario existente.
+
+Cada perfil usa un registro nuevo `dreex:learning:v1:<correo>`. La apertura inicial crea en memoria un historial vacío. Los datos anteriores siguen disponibles por sus vías actuales; ninguna casilla ni respuesta de V1 se convierte automáticamente en evidencia de dominio. Una versión incompatible se conserva en almacenamiento y el acceso a su historial se detiene. El piloto usa fecha civil local y no necesita backend.

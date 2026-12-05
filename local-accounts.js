@@ -1,5 +1,40 @@
 // guarda las cuentas en el navegador y vincula la sesión a la pestaña.
 const localAccounts = (() => {
+  const serverMode = document.querySelector?.('meta[name="dreex-auth"]')?.content === 'server';
+  let serverUser = null;
+
+  async function request(path, body) {
+    const response = await fetch('/api/' + path, body === undefined ? {} : {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const result = await response.json();
+    if (!response.ok) throw Object.assign(new Error(result.error), { status: response.status });
+    return result;
+  }
+
+  async function refresh() {
+    if (serverMode) serverUser = (await request('session')).user;
+    return current();
+  }
+
+  async function signInOnServer(email, password, name) {
+    const existing = read(email);
+    if (name !== undefined) {
+      if (existing) throw new Error('Ya existe una cuenta local con ese correo. Inicia sesión con tu contraseña anterior.');
+      serverUser = (await request('register', { email, password, name })).user;
+    } else {
+      try {
+        serverUser = (await request('login', { email, password })).user;
+      } catch (error) {
+        if (error.status !== 404 || !existing || await derive(password, existing.salt) !== existing.verifier) throw error;
+        serverUser = (await request('register', { email, password, name: existing.name, recovery: existing.recovery })).user;
+      }
+    }
+    return serverUser;
+  }
+
   const prefix = 'dreex-account:';
   const sessionKey = 'dreex-active-account';
   const iterations = 600000;
@@ -24,6 +59,7 @@ const localAccounts = (() => {
   }
 
   function current() {
+    if (serverMode) return serverUser;
     try {
       const saved = sessionStorage.getItem(sessionKey);
       if (!saved) return null;
@@ -41,6 +77,7 @@ const localAccounts = (() => {
     const email = rawEmail.trim().toLowerCase();
     const creating = name !== undefined;
     if (!email || !password) throw new Error('Escribe tu correo y tu contraseña.');
+    if (serverMode) return signInOnServer(email, password, name);
     let account;
     if (creating) {
       if (!name.trim() || password.length < 8) {
@@ -63,11 +100,13 @@ const localAccounts = (() => {
   }
 
   function signOut() {
+    if (serverMode) return request('logout', {}).then(() => { serverUser = null; });
     sessionStorage.removeItem(sessionKey);
   }
 
   // guarda solo la huella del código y reemplaza cualquier código anterior.
   async function createRecoveryCode() {
+    if (serverMode) return (await request('recovery', {})).code;
     const session = current();
     if (!session) throw new Error('Inicia sesión para generar un código.');
     const verifier = read(session.email).verifier;
@@ -83,6 +122,18 @@ const localAccounts = (() => {
 
   // consume el código al guardar la contraseña nueva y revoca la versión de sesión anterior.
   async function resetPassword(rawEmail, rawCode, password) {
+    if (serverMode) {
+      try {
+        await request('reset', { email: rawEmail, code: rawCode, password });
+        return;
+      } catch (error) {
+        if (error.status !== 404 || !read(rawEmail.trim().toLowerCase())) throw error;
+      }
+    }
+    await resetLocalPassword(rawEmail, rawCode, password);
+  }
+
+  async function resetLocalPassword(rawEmail, rawCode, password) {
     const email = rawEmail.trim().toLowerCase();
     const code = rawCode.toLowerCase().replace(/[\s-]/g, '');
     const account = read(email);
@@ -99,5 +150,5 @@ const localAccounts = (() => {
     write(email, { ...profile, salt, verifier, version: (latest.version ?? 0) + 1 });
   }
 
-  return { current, signIn, signOut, createRecoveryCode, resetPassword };
+  return { current, refresh, serverMode, signIn, signOut, createRecoveryCode, resetPassword };
 })();

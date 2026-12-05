@@ -21,3 +21,15 @@ La carpeta disponible no incluía `AGENTS.md`, la documentación citada ni el di
 Las instrucciones de arranque y verificación están en el [README](../README.md).
 
 La teoría, los ejemplos y las actividades de estudio requieren una sesión activa. El catálogo de temas y la biblioteca siguen disponibles para visitantes.
+
+## Motor pedagógico · primera fase
+
+- **Auditoría.** Se revisó el árbol versionado de Dreex, su README, documentación, datos académicos, HTML histórico, código, licencia y cuatro pruebas iniciales. La rama local `feat/pedagogical-engine` se creó desde `main` en `05277e5`. No se encontró `AGENTS.md` en el árbol de trabajo ni en los directorios ascendentes examinados.
+- **Entregado.** Cinco unidades originales en Review para A1.1, A1.2, A2.1, B1.1 y B2.2. El grafo valida IDs, referencias y ciclos. Hay diagnóstico, teoría, práctica con ayudas, dos formas de evaluación, transferencia, entrega abierta con rúbrica y repaso programado. La academia usa el diseño y las cuentas existentes. El historial tiene su propio registro por perfil y el calendario muestra los repasos.
+- **Verificado.** Las nueve pruebas de Node pasan y cubren el catálogo, formatos, grafo, navegación simulada, persistencia por cuenta, historial, avance sin equiparar la V1 a dominio y el ciclo completo hasta retención y reintento. Consulta el README para reproducirlas.
+- **Pendiente.** Revisión académica independiente, audio grabado, validación visual y de accesibilidad en dispositivos (Brave headless no produjo una comprobación válida), moderación humana de producción y calibración. Continúa pendiente la producción de los ocho subniveles completos, evaluaciones agregadas y simulacros.
+
+
+## Administración local
+
+El servidor Node habilita sesiones por correo y contraseña y reserva el panel de gestión al rol administrador. Permite consultar, suspender y reactivar cuentas de estudiantes. La compatibilidad de origen conserva el avance y el plan locales. Las cuentas de navegador anteriores se incorporan al servidor al iniciar sesión. La contraseña inicial de la primera cuenta administradora se materializa fuera del repositorio.

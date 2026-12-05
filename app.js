@@ -49,7 +49,7 @@
   }
 
   // define el orden del menú y los títulos de los módulos.
-  const navigationGroups = [['Programa', [['home', '01', 'Inicio'], ['dashboard', '↗', 'Mi progreso'], ['account', '◎', 'Mi cuenta y plan'], ['calendar', '02', 'Calendario diario'], ['evaluation', '03', 'Evaluación y diagnóstico']]], ['Temario', [['grammar', 'G', 'Grammar'], ['vocab', 'V', 'Vocabulary'], ['phrasal', 'PV', 'Phrasal verbs'], ['collocations', 'CO', 'Collocations'], ['idioms', 'ID', 'Idioms y funciones'], ['pronunciation', 'PR', 'Pronunciation'], ['listening', 'L', 'Listening'], ['speaking', 'S', 'Speaking'], ['reading', 'R', 'Reading'], ['writing', 'W', 'Writing']]], ['Herramientas', [['resources', '↗', 'Recursos y libros'], ['errors', '✎', 'Registro de errores']]]];
+  const navigationGroups = [['Programa', [['home', '01', 'Inicio'], ['dashboard', '↗', 'Mi progreso'], ['learning', '◎', 'Academia piloto'], ['account', '◎', 'Mi cuenta y plan'], ['calendar', '02', 'Calendario diario'], ['evaluation', '03', 'Evaluación y diagnóstico']]], ['Temario', [['grammar', 'G', 'Grammar'], ['vocab', 'V', 'Vocabulary'], ['phrasal', 'PV', 'Phrasal verbs'], ['collocations', 'CO', 'Collocations'], ['idioms', 'ID', 'Idioms y funciones'], ['pronunciation', 'PR', 'Pronunciation'], ['listening', 'L', 'Listening'], ['speaking', 'S', 'Speaking'], ['reading', 'R', 'Reading'], ['writing', 'W', 'Writing']]], ['Herramientas', [['resources', '↗', 'Recursos y libros'], ['errors', '✎', 'Registro de errores']]]];
   const studySections = {
     grammar: ['Grammar', '118 temas de A1 a B2; algunos contenidos sirven de transición a C1.'],
     vocab: ['Vocabulary', '30 campos semánticos y formación de palabras.'],
@@ -125,7 +125,7 @@
   }
 
   // muestra las opciones personales solo mientras haya una sesión activa.
-  const privatePages = new Set(['dashboard', 'account', 'calendar', 'evaluation']);
+  const privatePages = new Set(['dashboard', 'account', 'calendar', 'evaluation', 'learning']);
   const canVisit = page => account ? page !== 'access' : !privatePages.has(page);
 
   // muestra las secciones y resalta la pantalla activa.
@@ -180,8 +180,12 @@
     if (!account) {
       if (authMode === 'reset') return renderPasswordReset();
       const registering = authMode === 'register';
-      return `${renderIntro(registering ? 'Crea tu cuenta' : 'Inicia sesión', 'Tu cuenta, tu plan y tu avance se guardan en este navegador.', 'Cuenta local')}
+      const serverMode = localAccounts.serverMode;
+      const description = serverMode ? 'Inicia sesión con tu correo. Tu plan y tu avance se guardan en este navegador.'
+        : 'Tu cuenta, tu plan y tu avance se guardan en este navegador.';
+      return `${renderIntro(registering ? 'Crea tu cuenta' : 'Inicia sesión', description, serverMode ? 'Servidor de Dreex' : 'Cuenta local')}
         <div class="card account-card">
+          ${!serverMode && !registering ? '<p class="notice">Para entrar como administrador, <a href="http://localhost:8000/">abre Dreex desde el servidor local</a>.</p>' : ''}
           ${passwordResetDone ? '<p class="notice" role="status">Contraseña actualizada. Ya puedes iniciar sesión.</p>' : ''}
           <form id="accountForm" data-mode="${authMode}">
             ${registering ? '<label class="label" for="accountName">Nombre</label><input id="accountName" name="name" type="text" maxlength="80" autocomplete="name" required>' : ''}
@@ -293,6 +297,8 @@
     selectedDay = getRelevantSession().id;
     activeLevel = 'A1';
     quizIndex = 0;
+    currentLearningUnit = '';
+    currentLearningPhase = '';
   }
 
   async function submitAccount(form) {
@@ -447,8 +453,8 @@
   }
 
   // usa una voz inglesa instalada en el dispositivo para el ejercicio de escucha.
-  function playListeningLesson() {
-    const status = getElement('lessonAudioStatus');
+  function playListeningLesson(transcript = studyLessons.listening.transcript, statusId = 'lessonAudioStatus') {
+    const status = getElement(statusId);
     const speech = window.speechSynthesis;
     const voice = speech?.getVoices().find(item => item.localService && /^en\b/i.test(item.lang));
     if (!voice || !window.SpeechSynthesisUtterance) {
@@ -456,7 +462,7 @@
       return;
     }
     speech.cancel();
-    const announcement = new window.SpeechSynthesisUtterance(studyLessons.listening.transcript);
+    const announcement = new window.SpeechSynthesisUtterance(transcript);
     announcement.voice = voice;
     announcement.lang = voice.lang;
     announcement.rate = 0.9;
@@ -590,6 +596,7 @@
     const d = sessions.find(x => x.id === selectedDay) || getRelevantSession();
     const isToday = getLocalDate();
     return `${renderIntro('Calendario diario', `59 sesiones de ${sessionMinutes()} minutos. Las evaluaciones pueden sustituir los bloques habituales.`, 'Plan de estudio')}<div class="grid">${renderStat('Días realizados', countCompletedDays() + '/59')}${renderStat('Horas planificadas completadas', formatHours(countCompletedDays() * sessionMinutes()) + ' / ' + formatHours(sessions.length * sessionMinutes()))}${renderStat('Pendientes', 59 - countCompletedDays())}</div>
+      ${renderLearningCalendar()}
       <div class="section card" id="daypanel">
       <div class="row wrap">
       <div>
@@ -681,6 +688,89 @@
       </div>${progress.errors.length ? progress.errors.map((e, i) => `<div class="error-row"><div class="row"><small>${escapeHtml(e.date)}</small><button class="btn secondary" data-delete="${i}">Eliminar</button></div><p style="color:#b64c4c;margin:4px 0">${escapeHtml(e.wrong)}</p><p style="color:var(--green);margin:4px 0"><b>${escapeHtml(e.right)}</b></p><small>${escapeHtml(e.reason)}</small><div><label><input type="checkbox" data-reviewed="${i}" ${e.reviewed ? 'checked' : ''}> Repasado</label></div></div>`).join('') : '<div class="empty">Todavía no has registrado errores.</div>'}</div>`;
   }
 
+  // conecta la academia con la sesión y conserva las evidencias fuera del progreso histórico.
+  const learningErrors = pedagogyValidation.validate(pedagogyLibrary);
+  let currentLearningUnit = '';
+  let currentLearningPhase = '';
+
+  function learningProfile() {
+    try {
+      return pedagogyStorage.load(localStorage, account.email);
+    } catch {
+      return null;
+    }
+  }
+
+  function renderLearning() {
+    const intro = renderIntro('Academia piloto', 'Practica con unidades originales y revisa las evidencias detrás de tu avance.', 'English Lab');
+    const profile = learningProfile();
+    if (learningErrors.length || !profile) return intro + '<p class="notice" role="status">La academia no está disponible en este momento. El progreso anterior se conserva.</p>';
+    const unit = pedagogyLibrary.units.find(item => item.id === currentLearningUnit);
+    return intro + (unit
+      ? pedagogyView.unit(pedagogyLibrary, profile, unit, currentLearningPhase, getLocalDate(), escapeHtml)
+      : pedagogyView.overview(pedagogyLibrary, profile, getLocalDate(), sessionMinutes(), escapeHtml));
+  }
+
+  function renderLearningCalendar() {
+    const profile = learningProfile();
+    return profile && !learningErrors.length
+      ? pedagogyView.calendar(pedagogyLibrary, profile, getLocalDate(), escapeHtml) : '';
+  }
+
+  function openLearningUnit(id, phase = '') {
+    if (!account || learningErrors.length || (id && !pedagogyLibrary.units.some(item => item.id === id))) return;
+    window.speechSynthesis?.cancel();
+    currentLearningUnit = id;
+    currentLearningPhase = phase;
+    navigateTo('learning');
+  }
+
+  function submitLearning(form) {
+    if (!account || activePage !== 'learning' || learningErrors.length) return;
+    const profile = learningProfile();
+    const status = form.querySelector('.form-status');
+    if (!profile) {
+      if (status) status.textContent = 'No se pudo abrir el historial local.';
+      return;
+    }
+    const fields = new FormData(form);
+    let updated;
+    if (form.id === 'pedagogyGoal') {
+      const goal = fields.get('goal');
+      if (['', 'A1', 'A2', 'B1', 'B2'].includes(goal)) updated = { ...profile, goal };
+    } else {
+      const phase = form.dataset.pedagogyPhase;
+      const unit = pedagogyLibrary.units.find(item => item.id === form.dataset.pedagogyUnit);
+      if (!unit || currentLearningUnit !== unit.id || currentLearningPhase !== phase) return;
+      const items = Object.hasOwn(unit.banks, phase) ? unit.banks[phase] : [];
+      const answers = Object.fromEntries(items.map(item => {
+        let answer;
+        if (item.type === 'multiple') answer = fields.getAll(item.id);
+        else if (item.type === 'order' || item.type === 'match') {
+          const slots = item.type === 'order' ? item.options : item.pairs;
+          answer = slots.map((_, index) => fields.get(item.id + '-' + index));
+        } else answer = fields.get(item.id);
+        return [item.id, answer];
+      }));
+      updated = pedagogyEngine.record(pedagogyLibrary, profile, unit, {
+        phase, day: getLocalDate(), answers, hints: items.filter(item => fields.get('hint-' + item.id) === 'yes').map(item => item.id)
+      });
+    }
+    if (!updated) {
+      if (status) status.textContent = 'Completa todas las respuestas con opciones válidas o vuelve a abrir esta actividad.';
+      return;
+    }
+    try {
+      pedagogyStorage.save(localStorage, account.email, updated);
+    } catch {
+      if (status) status.textContent = 'No se pudo guardar. Tus respuestas siguen en el formulario.';
+      return;
+    }
+    currentLearningPhase = '';
+    preserveScroll(renderPage);
+    getElement('learningEvidence')?.focus?.();
+  }
+
   // asocia cada pantalla principal con su función de renderizado.
   const views = {
     home: renderHome,
@@ -689,6 +779,7 @@
     access: renderAccount,
     calendar: renderCalendar,
     evaluation: renderEvaluation,
+    learning: renderLearning,
     resources: renderResources,
     errors: renderErrorLog
   };
@@ -697,6 +788,7 @@
     const accountLink = getElement('accountLink');
     accountLink.textContent = account ? 'Mi cuenta y plan' : 'Iniciar sesión';
     accountLink.dataset.go = account ? 'account' : 'access';
+    getElement('adminLink').hidden = account?.role !== 'admin';
     const renderView = Object.hasOwn(views, activePage) ? views[activePage] : renderStudy;
     getElement('app').innerHTML = renderView();
     applyTheme();
@@ -712,7 +804,7 @@
   // restablece los filtros al cambiar de pantalla.
   function navigateTo(p, scroll = true) {
     if (!canVisit(p) || (p !== 'access' && !navigationGroups.flatMap(x => x[1]).some(x => x[0] === p))) return;
-    if (activePage === 'listening' && p !== activePage) window.speechSynthesis?.cancel();
+    if (['listening', 'learning'].includes(activePage) && p !== activePage) window.speechSynthesis?.cancel();
     activePage = p;
     searchTerm = '';
     statusFilter = 'all';
@@ -733,6 +825,19 @@
     window.scrollTo(0, y);
   }
 
+  // espera a que el servidor cierre la sesión antes de actualizar la pantalla.
+  function finishSignOut() {
+    switchAccount(null);
+    navigateTo('home');
+  }
+
+  function signOut() {
+    const pending = localAccounts.signOut();
+    if (pending) {
+      pending.then(finishSignOut).catch(() => alert('No se pudo cerrar la sesión. Inténtalo de nuevo.'));
+    } else finishSignOut();
+  }
+
   // atiende los botones incluso cuando una pantalla se vuelve a dibujar.
   function handleClick(e) {
     const b = e.target.closest('button');
@@ -745,10 +850,22 @@
     } else if (b.id === 'createRecoveryCode') {
       void showRecoveryCode(b);
     } else if (b.id === 'signOut') {
-      localAccounts.signOut();
-      switchAccount(null);
-      navigateTo('home');
+      signOut();
+    } else if (d.learningUnit !== undefined) {
+      openLearningUnit(d.learningUnit, d.learningPhase);
+    } else if (d.learningHint && account) {
+      const fieldset = b.closest('fieldset');
+      fieldset.querySelector('input[type="hidden"]').value = 'yes';
+      fieldset.querySelector('.learning-hint').hidden = false;
+      b.disabled = true;
+    } else if (d.learningAudio && account && activePage === 'learning') {
+      const unit = pedagogyLibrary.units.find(item => item.id === d.learningAudio && item.id === currentLearningUnit);
+      if (unit) playListeningLesson(unit.listening, 'pilotAudioStatus');
     } else if (d.go) {
+      if (d.go === 'learning') {
+        openLearningUnit('');
+        return;
+      }
       navigateTo(d.go);
       if (d.anchor) getElement(d.anchor)?.scrollIntoView({ block: 'start' });
     } else if (d.level) {
@@ -851,7 +968,9 @@
   // registra los errores y las puntuaciones desde sus formularios.
   function handleSubmit(e) {
     e.preventDefault();
-    if (e.target.dataset.unit) {
+    if (e.target.dataset.pedagogyPhase || e.target.id === 'pedagogyGoal') {
+      submitLearning(e.target);
+    } else if (e.target.dataset.unit) {
       submitAcademyUnit(e.target);
     } else if (e.target.id === 'accountForm') {
       void submitAccount(e.target);
@@ -889,4 +1008,18 @@
   document.addEventListener('submit', handleSubmit);
   selectedDay = getRelevantSession().id;
   renderPage();
+  if (localAccounts.serverMode) {
+    const refresh = async () => {
+      try {
+        const next = await localAccounts.refresh();
+        if (next?.email === account?.email && next?.role === account?.role) return;
+        switchAccount(next);
+        navigateTo(next ? 'dashboard' : 'home');
+      } catch {
+        // conserva la vista si el servidor no está disponible temporalmente.
+      }
+    };
+    void refresh();
+    window.addEventListener('focus', refresh);
+  }
 })();

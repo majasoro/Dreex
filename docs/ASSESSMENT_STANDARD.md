@@ -1,0 +1,13 @@
+# Estándar de evaluación
+
+| Evidencia | Uso |
+| --- | --- |
+| Diagnóstico | Un banco independiente estima reconocimiento del objetivo específico. El umbral configurable inicial es 75% y habilita una vía provisional a la evaluación. |
+| Formativa | La práctica da explicación por respuesta y registra qué pistas se abrieron. Puede repetirse. |
+| Independiente | El banco sumativo interno exige 80% como regla inicial. Tras fallar, el estudiante puede usar una forma distinta después de practicar. La fase conserva ambos intentos. |
+| Transferencia | Un estímulo distinto permite comprobar aplicación controlada. Tras un fallo se ofrece un segundo contexto. La producción libre permanece pendiente de revisión y fuera del porcentaje automático. |
+| Retención | Dos formas alternas en fechas elegibles aportan evidencia de retención. Un fallo reduce el estado de retención y programa un reintento al día siguiente. |
+
+Los umbrales son reglas de producto, todavía sin calibración empírica. Con bancos pequeños, el porcentaje funciona como criterio binario sobre la forma. Se guarda la respuesta, la ayuda usada, fecha, unidad y revisión. Los fallos se asocian con errores del grafo. Una actividad de audio con transcripción disponible aporta evidencia de comprensión del mensaje, sin inferir habilidad auditiva aislada.
+
+La escritura, conversación y mediación requieren juicios sobre cumplimiento, adecuación, organización, recursos lingüísticos o respuesta al interlocutor, según la tarea. El piloto guarda sus rúbricas y entregas pendientes. La revisión humana, las evaluaciones agregadas de módulo y nivel, y los simulacros se incorporarán después de validar los bancos y ampliar la cobertura. El diagnóstico anterior de la aplicación sigue disponible como herramienta independiente.

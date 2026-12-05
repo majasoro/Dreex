@@ -1,0 +1,148 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+function setup() {
+  const context = vm.createContext({});
+  for (const file of ['exercises', 'engine', 'content', 'validation', 'storage']) {
+    const path = 'academy/pedagogy/' + file + '.js';
+    vm.runInContext(fs.readFileSync(path, 'utf8'), context, { filename: path });
+  }
+  return vm.runInContext('({engine: pedagogyEngine, catalog: pedagogyLibrary, validation: pedagogyValidation, exercises: pedagogyExercises, storage: pedagogyStorage})', context);
+}
+
+test('el catálogo exige bancos distintos, un grafo válido y controles de publicación', () => {
+  const { catalog, validation } = setup();
+  assert.equal(catalog.units.length, 5);
+  assert.equal(new Set(catalog.units.map(unit => unit.level)).size, 5);
+  assert.equal(validation.validate(catalog).length, 0);
+  const edited = structuredClone(catalog);
+  edited.graph[0].prerequisites = ['en.existence.past', 'en.missing'];
+  edited.units[0].banks.review[0].prompt = edited.units[0].banks.diagnostic[0].prompt;
+  edited.units[0].editorial = 'Published';
+  edited.units[0].references.push('unknown');
+  const errors = validation.validate(edited).join('\n');
+  for (const check of [/ciclo/, /inexistente/, /ejercicio repetido/, /publicación sin audio/, /metadatos incompletos/]) {
+    assert.match(errors, check);
+  }
+  const duplicated = structuredClone(catalog);
+  duplicated.graph.push(duplicated.graph[0]);
+  assert.match(validation.validate(duplicated).join('\n'), /ids duplicados/);
+  assert.match(validation.validate(duplicated).join('\n'), /descriptores duplicados/);
+});
+
+test('los formatos cerrados corrigen respuestas válidas y el formato abierto queda pendiente', () => {
+  const { exercises, validation } = setup();
+  const base = { id: 'example', prompt: 'Consigna de prueba', error: 'en.example.usage', feedback: { correct: 'Correcta por la regla.', incorrect: 'Revisa la regla.' } };
+  const options = [{ id: 'a', label: 'First' }, { id: 'b', label: 'Second' }, { id: 'c', label: 'Third' }];
+  for (const type of ['gap', 'word-formation', 'transformation', 'correction', 'translation', 'dictation']) {
+    const item = { ...base, type, variants: ["It isn't far", 'It is not far'] };
+    assert.equal(validation.exerciseValid(item), true);
+    assert.equal(exercises.grade(item, '  It isn’t FAR!  ').status, 'correct');
+    assert.equal(exercises.grade(item, 'It is far.').status, 'incorrect');
+    assert.equal(exercises.grade(item, ''), null);
+  }
+  for (const type of ['choice', 'listening', 'reading']) {
+    const item = { ...base, type, options, key: 'b' };
+    assert.equal(validation.exerciseValid(item), true);
+    assert.equal(exercises.grade(item, 'b').status, 'correct');
+    assert.equal(exercises.grade(item, 'c').status, 'incorrect');
+    assert.equal(exercises.grade(item, 'unknown'), null);
+  }
+  const multiple = { ...base, type: 'multiple', options, key: ['a', 'c'] };
+  const order = { ...base, type: 'order', options, key: ['b', 'a', 'c'] };
+  const match = { ...base, type: 'match', options, pairs: ['Primero', 'Tercero'], key: ['a', 'c'] };
+  for (const item of [multiple, order, match]) {
+    assert.equal(validation.exerciseValid(item), true);
+    assert.equal(exercises.grade(item, item.key).status, 'correct');
+  }
+  assert.equal(exercises.grade(multiple, ['c','a']).status, 'correct');
+  assert.equal(exercises.grade(multiple, ['a','a']), null);
+  assert.equal(exercises.grade(order, ['a','b','c']).status, 'incorrect');
+  assert.equal(exercises.grade(order, ['b','a','a']), null);
+  assert.equal(exercises.grade(match, ['c','a']).status, 'incorrect');
+  for (const type of ['writing', 'conversation', 'communicative']) {
+    const item = { ...base, type, rubric: ['Expresa la idea central.', 'Relaciona el ejemplo con el objetivo.'] };
+    assert.equal(validation.exerciseValid(item), true);
+    assert.equal(exercises.score([item], { example: 'This is a submitted response.' }).fraction, null);
+    assert.equal(exercises.grade(item, 'This is a submitted response.').status, 'pending');
+    assert.equal(exercises.grade(item, '  '), null);
+  }
+});
+
+test('un ciclo completo conserva ayudas, independencia, aplicación y dos repasos en fechas distintas', () => {
+  const { engine, catalog } = setup();
+  const [unit] = catalog.units;
+  const result = profile => engine.evidence(profile, unit);
+  const day = '2026-12-05';
+  let profile = engine.migrate({ academyAttempts: { old: { score: 1 } }, done: { old: true } });
+  const put = (phase, date, answers = {}, help = false) => {
+    const next = engine.record(catalog, profile, unit, { phase, day: date, answers, hints: help ? ['present-location'] : [] });
+    assert.ok(next, phase);
+    profile = next;
+  };
+  assert.equal(result(profile).state, 'Not assessed');
+  assert.equal(engine.record(catalog, profile, unit, { phase:'assessment', day, answers:{} }), null);
+  put('diagnostic', day, {'present-count': '0'});
+  put('intro', day);
+  assert.equal(result(profile).state, 'Introduced');
+  put('practice', day, {'present-location': 'there is', 'present-map': '1'}, true);
+  assert.equal(profile.events.at(-1).assisted, true);
+  assert.equal(result(profile).state, 'Practised');
+  put('assessment', day, {'present-question': 'Is there a station nearby?', 'present-two': 'there are'});
+  assert.equal(result(profile).state, 'Independent');
+  assert.equal(result(profile).due, '2026-12-07');
+  put('production', day, {'present-guide': 'There is a store. There are two benches near it.'});
+  assert.equal(result(profile).pending, 1);
+  assert.equal(result(profile).state, 'Independent');
+  put('transfer', day, {'present-message':'0'});
+  assert.equal(result(profile).state, 'Applied');
+  assert.equal(engine.eligibility(catalog, profile, unit, 'review', '2026-12-06'), false);
+  assert.equal(engine.recommend(catalog, profile, '2026-12-07', 3)[0].phase, 'review');
+  put('review', '2026-12-07', {'present-review-singular':'there is'});
+  assert.equal(result(profile).due, '2026-12-14');
+  assert.equal(result(profile).state, 'Applied');
+  put('reviewAlternate', '2026-12-14', {'present-review-plural':'1'});
+  assert.equal(result(profile).state, 'Retained');
+  put('review', '2027-01-04', {'present-review-singular':'there are'});
+  assert.equal(result(profile).state, 'Applied');
+  assert.equal(result(profile).due, '2027-01-05');
+  assert.equal(result(profile).errors['en.existence.present.usage'], 2);
+  assert.equal(engine.recommend(catalog, profile, '2027-01-05', 2).length, 0);
+});
+
+test('los prerrequisitos admiten una entrada provisional con diagnóstico y la reevaluación usa otro banco', () => {
+  const { engine, catalog } = setup();
+  const [, unit] = catalog.units;
+  const day = '2026-12-05';
+  const record = (profile, phase, answers) => engine.record(catalog, profile, unit, { phase, answers, day });
+  const empty = engine.migrate(null);
+  let weak = record(empty, 'diagnostic', {'past-count':'1'});
+  weak = record(weak, 'intro', {});
+  weak = record(weak, 'practice', {'past-report':'0', 'past-negative':'were not'});
+  assert.equal(engine.eligibility(catalog, weak, unit, 'assessment', day), false);
+  let strong = record(empty, 'diagnostic', {'past-count':'2'});
+  assert.equal(engine.evidence(strong, unit).state, 'Recognised');
+  assert.equal(engine.eligibility(catalog, strong, unit, 'assessment', day), true);
+  strong = record(strong, 'assessment', {'past-question':'were there a market yesterday', 'past-tables':'1'});
+  assert.equal(engine.eligibility(catalog, strong, unit, 'assessment', day), false);
+  strong = record(strong, 'intro', {});
+  strong = record(strong, 'practice', {'past-report':'0', 'past-negative':'weren’t'});
+  strong = record(strong, 'assessmentAlternate', {'past-new-sign':'1'});
+  assert.equal(engine.evidence(strong, unit).state, 'Independent');
+  assert.equal(engine.recommend(catalog, { ...empty, goal:'B2' }, day, 3)[0].unit.level, 'B2.2');
+});
+
+test('el repositorio no transforma ni sobrescribe datos históricos de otros perfiles', () => {
+  const { storage, engine } = setup();
+  const persisted = new Map([['english-lab-b2-2026-v1:account:ana', '{"days":{"2026-12-05":true}}']]);
+  const backend = { getItem: key => persisted.get(key), setItem: (key, value) => persisted.set(key, value) };
+  assert.equal(storage.load(backend, 'ana').events.length, 0);
+  storage.save(backend, 'ana', { ...engine.migrate(null), goal: 'A2' });
+  assert.equal(storage.load(backend, 'ana').goal, 'A2');
+  assert.equal(storage.load(backend, 'luis').goal, '');
+  assert.equal(persisted.get('english-lab-b2-2026-v1:account:ana'), '{"days":{"2026-12-05":true}}');
+  persisted.set('dreex:learning:v1:ana', '{"version":2,"events":[]}');
+  assert.throws(() => storage.load(backend, 'ana'), /incompatible/);
+});

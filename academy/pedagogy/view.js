@@ -1,0 +1,146 @@
+// presenta los resultados del motor con los componentes visuales de la aplicación.
+const pedagogyView = (() => {
+  const labels = {
+    diagnostic: 'Diagnóstico', intro: 'Teoría', practice: 'Práctica guiada',
+    assessment: 'Evaluación independiente', assessmentAlternate: 'Evaluación alternativa',
+    transfer: 'Aplicación en contexto', transferAlternate: 'Aplicación en otro contexto', review: 'Repaso de retención', reviewAlternate: 'Repaso de retención · variante',
+    production: 'Tarea comunicativa'
+  };
+  const states = ['Sin evaluar', 'Introducido', 'Reconocido', 'Practicado', 'Independiente', 'Aplicado', 'Retenido'];
+  const stateLabel = state => states[pedagogyEngine.states.indexOf(state)];
+  const button = (unit, phase, label, css = 'btn secondary') =>
+    `<button class="${css}" type="button" data-learning-unit="${unit.id}"${phase ? ` data-learning-phase="${phase}"` : ''}>${label}</button>`;
+
+  function overview(library, profile, day, minutes, escape) {
+    const suggestions = pedagogyEngine.recommend(library, profile, day, minutes);
+    return `<section class="card section">
+      <h2>Recomendaciones de hoy</h2>
+      <p>Hasta ${minutes} minutos del plan. Cada sugerencia indica por qué aparece.</p>
+      <form id="pedagogyGoal" class="row wrap">
+        <label for="learningGoal">Nivel prioritario</label>
+        <select id="learningGoal" name="goal">${[['', 'Cualquier nivel'], ...['A1', 'A2', 'B1', 'B2'].map(level => [level, level])]
+          .map(([value, label]) => `<option value="${value}" ${profile.goal === value ? 'selected' : ''}>${label}</option>`).join('')}</select>
+        <button class="btn secondary" type="submit">Guardar objetivo</button><p class="form-status" role="status"></p>
+      </form>
+      ${suggestions.length ? `<ul class="learning-list">${suggestions.map(item => `<li><b>${escape(item.unit.title)}</b>
+        <p>${item.reason} · ${item.minutes} min</p>${button(item.unit, item.phase, labels[item.phase])}</li>`).join('')}</ul>` :
+        '<p class="muted">No hay pasos recomendados para hoy. Puedes consultar tus unidades y próximas fechas de repaso.</p>'}
+      </section>
+      <section class="section">
+        <h2>Unidades del piloto</h2>
+        <div class="grid scope-grid">${library.units.map(unit => {
+          const state = pedagogyEngine.evidence(profile, unit);
+          return `<article class="card"><small>${unit.level} · Piloto en revisión</small><h3>${escape(unit.title)}</h3>
+            <p>${escape(unit.objective)}</p><p><b>${stateLabel(state.state)}</b>${state.due ? ` · Repaso: ${state.due}` : ''}</p>
+            ${button(unit, '', 'Abrir unidad')}</article>`;
+        }).join('')}</div>
+      </section>`;
+  }
+
+  function calendar(library, profile, day, escape) {
+    const schedule = library.units.flatMap(unit => {
+      const state = pedagogyEngine.evidence(profile, unit);
+      return state.due ? [{ unit, ...state }] : [];
+    }).sort((a, b) => a.due.localeCompare(b.due));
+    return `<section class="section card"><h2>Repasos de la academia</h2>
+      ${schedule.length ? `<ul class="learning-list">${schedule.map(item => `<li><strong>${escape(item.unit.title)}</strong>
+        · <time datetime="${item.due}">${item.due}</time>
+        ${item.due <= day ? button(item.unit, item.reviewPhase, 'Hacer repaso') : ''}</li>`).join('')}</ul>` :
+        '<p>Las evaluaciones superadas programan el primer repaso.</p>'}</section>`;
+  }
+
+  function exercise(item, escape) {
+    let control;
+    if (item.type === 'order' || item.type === 'match') {
+      const prompts = item.type === 'match' ? item.pairs : item.options.map((_, index) => 'Posición ' + (index + 1));
+      control = prompts.map((prompt, index) => `<label>${escape(prompt)}
+        <select required name="${item.id}-${index}"><option value="">Elige una opción</option>
+          ${item.options.map(option => `<option value="${option.id}">${escape(option.label)}</option>`).join('')}
+        </select></label>`).join('');
+    } else if (item.options) {
+      const multiple = item.type === 'multiple';
+      control = item.options.map(option => `<label><input type="${multiple ? 'checkbox' : 'radio'}"
+        name="${item.id}" value="${option.id}" ${multiple ? '' : 'required'}> <span>${escape(option.label)}</span></label>`).join('');
+    } else if (pedagogyExercises.openTypes.has(item.type)) {
+      control = `<label>Tu entrega<textarea name="${item.id}" rows="4" maxlength="5000" required></textarea></label>
+        <p><b>Criterios de revisión</b></p><ul>${item.rubric.map(criterion => `<li>${escape(criterion)}</li>`).join('')}</ul>`;
+    } else {
+      control = `<label>Tu respuesta<input type="text" name="${item.id}" autocomplete="off" maxlength="500" required></label>`;
+    }
+    return `<fieldset><legend>${escape(item.prompt)}</legend>${control}
+      ${item.hint ? `<input type="hidden" name="hint-${item.id}" value=""><button class="btn secondary" type="button" data-learning-hint="${item.id}">Ver pista</button>
+        <p class="learning-hint" hidden>${escape(item.hint)}</p>` : ''}</fieldset>`;
+  }
+
+  function form(unit, phase, escape) {
+    const items = unit.banks[phase];
+    const reading = items.some(item => item.type === 'reading');
+    const listening = items.some(item => ['listening', 'dictation'].includes(item.type));
+    return `<section class="card section" aria-labelledby="learning-phase">
+      <h3 id="learning-phase">${labels[phase]}</h3>
+      ${reading ? `<blockquote lang="en">${escape(unit.reading)}</blockquote>` : ''}
+      ${listening ? `<div class="lesson"><button class="btn secondary" type="button" data-learning-audio="${unit.id}">Escuchar el mensaje</button>
+        <p id="pilotAudioStatus" role="status"></p><details><summary>Consultar transcripción</summary><p lang="en">${escape(unit.listening)}</p></details></div>` : ''}
+      <form class="academy-form" data-pedagogy-phase="${phase}" data-pedagogy-unit="${unit.id}">
+        ${items.map(item => exercise(item, escape)).join('')}
+        <button class="btn" type="submit">${phase === 'production' ? 'Guardar entrega' : 'Comprobar respuestas'}</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </section>`;
+  }
+
+  function history(unit, profile, escape) {
+    const events = profile.events.filter(event => event.unitId === unit.id && event.revision === unit.revision && event.results);
+    if (!events.length) return '';
+    return `<section class="section card"><h3 id="learningEvidence" tabindex="-1">Historial de evidencias</h3>${events.toReversed().map((event, index) => {
+      const items = unit.banks[event.phase];
+      return `<details ${index === 0 ? 'open' : ''}><summary>${labels[event.phase]} · ${event.day}
+        · ${event.fraction === null ? 'Pendiente de revisión' : Math.round(event.fraction * 100) + '% interno'}
+        ${event.assisted ? ' · Con ayuda' : ''}</summary><ol>${event.results.map(result => {
+        const item = items.find(candidate => candidate.id === result.itemId);
+        if (!item) return '';
+        const response = (Array.isArray(result.answer) ? result.answer : [result.answer])
+          .map(value => item.options?.find(option => option.id === value)?.label ?? value).join(' · ');
+        const grade = pedagogyExercises.grade(item, result.answer);
+        return `<li><b>${escape(item.prompt)}</b><p>${escape(response)}</p><p>${
+          grade?.status === 'pending' ? 'Entrega guardada para revisión.' : escape(grade?.feedback ?? '')}</p></li>`;
+      }).join('')}</ol></details>`;
+    }).join('')}</section>`;
+  }
+
+  function unit(library, profile, current, phase, day, escape) {
+    const info = pedagogyEngine.evidence(profile, current);
+    const node = library.graph.find(entry => entry.id === current.knowledgeId);
+    const allowed = phase && pedagogyEngine.eligibility(library, profile, current, phase, day);
+    const available = (key, label = labels[key]) => pedagogyEngine.eligibility(library, profile, current, key, day) ?
+      button(current, key, label, key === phase ? 'btn' : 'btn secondary') : '';
+    const prerequisites = node.prerequisites.map(id => library.units.find(item => item.knowledgeId === id)).filter(Boolean);
+    return `<section class="card">
+      <button class="btn secondary" type="button" data-learning-unit="">Volver a unidades</button>
+      <h2>${escape(current.title)}</h2><p>${escape(current.objective)}</p>
+      <p>${current.level} · <b>${stateLabel(info.state)}</b>${info.due ? ` · Repaso: ${info.due}` : ''}</p>
+      ${prerequisites.length ? `<p>Conocimiento previo</p><div class="actions">${prerequisites.map(item =>
+        button(item, '', escape(item.title))).join('')}</div>` : ''}
+      ${info.diagnostic && !info.latest('intro') ? '<p>Abre la teoría para empezar la práctica. Un diagnóstico sólido permite intentar la evaluación provisionalmente.</p>' : ''}
+      <div class="actions">
+        ${available('diagnostic', 'Empezar diagnóstico')}
+        ${info.latest('intro') ? button(current, 'intro', 'Volver a la teoría') : available('intro', 'Abrir teoría')}
+        ${available('practice')}${available('assessment')}${available('assessmentAlternate')}
+        ${available('transfer')}${available('transferAlternate')}${available('review')}${available('reviewAlternate')}${available('production')}
+      </div>
+    </section>
+    ${phase === 'intro' && (allowed || info.latest('intro')) ? `<section class="card lesson section">
+      <h3>Teoría</h3><p>${escape(current.theory)}</p><p>${escape(current.structure)}</p>
+      <p class="lesson-example" lang="en">${escape(current.example)}</p>
+      <p><b>Error frecuente</b> ${escape(current.commonError)}</p>
+      <p><b>Vocabulario</b> <span lang="en">${escape(current.vocabulary)}</span></p>
+      <p><b>Pronunciación</b> ${escape(current.pronunciation)}</p>
+      ${current.mediation ? `<p><b>Mediación</b> ${escape(current.mediation)}</p>` : ''}
+      ${allowed ? `<form data-pedagogy-phase="intro" data-pedagogy-unit="${current.id}">
+        <button class="btn" type="submit">Ya revisé la teoría</button><p class="form-status" role="status"></p></form>` : ''}
+      </section>` : allowed ? form(current, phase, escape) : ''}
+    ${history(current, profile, escape)}`;
+  }
+
+  return { overview, calendar, unit, stateLabel };
+})();

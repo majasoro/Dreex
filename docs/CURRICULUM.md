@@ -1,0 +1,20 @@
+# Currículo de English Lab
+
+El inventario histórico y su matriz son insumos temáticos. Las unidades del nuevo catálogo se cuentan por separado. [Inventario V1](curriculum-v1.json) · [Matriz AVI](AVI_CROSSWALK.md)
+
+| Subnivel | Unidad piloto y evidencia observada |
+| --- | --- |
+| A1.1 | Encuentra servicios cerca de ti. Existencia en presente, ubicación, lectura de un aviso y transferencia a otro mensaje. |
+| A1.2 | Cuenta qué había en un mercado. Existencia en pasado y selección por número, lectura y corrección de un parte breve. |
+| A2.1 | Explica un contratiempo de viaje. Fondo y evento de interrupción con pasado continuo y simple. |
+| A2.2 | Pendiente de producción. |
+| B1.1 | Aclara los detalles de una reserva. Preguntas indirectas, reformulación y selección de una petición adecuada. |
+| B1.2 | Pendiente de producción. |
+| B2.1 | Pendiente de producción. |
+| B2.2 | Defiende una propuesta con matices. Concesión, límites de evidencia y transferencia a un mensaje de mediación. |
+
+Cada unidad tiene un banco de producción con rúbrica. Las cinco son pilotos en revisión editorial. La cobertura de B2+ es una meta interna de consolidación. C1, C2 y otros idiomas se incorporarán mediante catálogos propios y revisión académica.
+
+## Objetivo de producción
+
+Ocho subniveles, 200 unidades, 4.000 ejercicios y 2.000 preguntas adicionales de evaluación. El objetivo también incluye 200 actividades de cada una de escucha, oralidad y escritura, 200 lecturas, 300 phrasal verbs, 500 colocaciones, 150 modismos, 300 familias léxicas, ocho evaluaciones de subnivel, diez simulacros B2, 40 proyectos y diez módulos de inglés profesional. La fase actual comprueba el motor con cinco unidades. Cada incremento se publicará al cumplir criterios editoriales y pedagógicos.

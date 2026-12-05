@@ -22,3 +22,5 @@ Academia local para hispanohablantes, con itinerario A1, A2, B1 y B2 y un tramo 
 Una unidad declara nivel, objetivo observable, situaciones de uso, teoría, ejemplos originales, instrucciones, material de práctica, respuestas o rúbrica y retroalimentación. Las actividades abiertas deben indicar qué revisar y pueden ofrecer modelos variados. La interfaz debe admitir teclado y ofrecer mensajes de estado. Las unidades efectivamente publicadas se cuentan por separado del inventario de temas y de las referencias externas.
 
 El piloto de esta etapa comprueba forma y comprensión de un diálogo breve. La producción oral sugerida se revisa con un modelo y no se incluye en la puntuación. El resultado es formativo.
+
+La [fase del motor pedagógico](PEDAGOGY.md) amplía el piloto histórico con cinco unidades en revisión. Se mantienen separados el inventario V1, las evidencias del motor y los objetivos del [currículo](CURRICULUM.md). Los estados editoriales y las reglas de evaluación se definen en los estándares enlazados en el README.

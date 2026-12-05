@@ -8,3 +8,7 @@ El roadmap mencionado en el encargo no estaba en la carpeta compartida. Esta sec
 | 1 · correspondencia y piloto | Matriz AVI, brechas priorizadas, arquitectura inicial y una unidad A1 | Cada ficha del índice tiene enlace de origen y correspondencia trazable. El piloto tiene teoría, seis preguntas funcionales, retroalimentación y un intento persistente por perfil. |
 | Siguiente · primer bloque A1 | Secuencia corta de unidades con lectura, escucha, interacción y escritura | Revisar pedagógicamente el objetivo, las consignas y la evaluación de cada unidad. Probar navegación, accesibilidad y persistencia en navegador. |
 | Posterior · cobertura por nivel | Completar A1 y continuar con A2, B1 y B2/B2+ | Publicar unidades por lotes, medir cobertura por objetivo y habilidad, y mantener la compatibilidad de datos entre entregas. |
+
+## Primera fase del motor pedagógico
+
+Esta fase añade cinco unidades en revisión y verifica el ciclo de evidencia completo antes de extender la producción. El siguiente hito es revisar el piloto con docentes y estudiantes, incorporar audio, validar accesibilidad y revisar las rúbricas y la fiabilidad de los bancos. Después se podrá ampliar A1, introducir evaluaciones agregadas y probar una revisión humana de tareas abiertas.

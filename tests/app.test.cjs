@@ -20,13 +20,18 @@ const element = id => {
   if (!elements.has(id)) elements.set(id, { innerHTML: '', dataset: {}, setAttribute(key, value) { this[key] = value; }, classList: { toggle() {}, remove() {} }, scrollIntoView() {} });
   return elements.get(id);
 };
+let today = '2026-12-05';
+class FixtureDate extends Date {
+  constructor(...args) { super(...(args.length ? args : [today + 'T12:00:00'])); }
+}
 const sandbox = vm.createContext({
+  Date: FixtureDate,
   crypto: webcrypto, TextEncoder, localStorage, sessionStorage,
   FormData: class { constructor(form) { return form.fields; } },
   document: { getElementById: element, body: element('body'), addEventListener: (name, callback) => events[name] = callback },
   window: { scrollTo() {}, scrollY: 0 }
 });
-const scripts = ['course-data.js', 'lessons.js', 'local-accounts.js', 'study-plan.js', 'academy/catalog.js', 'academy/assessment.js', 'app.js'];
+const scripts = ['course-data.js', 'lessons.js', 'local-accounts.js', 'study-plan.js', 'academy/catalog.js', 'academy/assessment.js', ...['exercises', 'engine', 'content', 'validation', 'storage', 'view'].map(name => 'academy/pedagogy/' + name + '.js'), 'app.js'];
 assert.deepEqual([...fs.readFileSync('index.html','utf8').matchAll(/<script src="\.\/(.*?)" defer>/g)].map(m => m[1]), scripts);
 for (const file of scripts) vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox);
 const html = () => element('app').innerHTML;
@@ -37,7 +42,7 @@ const submit = (id, data, mode) => {
   const button = {};
   const result = {};
   events.submit({preventDefault() {}, target: {
-    id, dataset:{mode, unit: data.unit}, fields: {get: key => data[key], getAll: key => data[key] ?? []},
+    id, dataset:{mode, unit: data.unit, pedagogyPhase:data.phase, pedagogyUnit:data.pilot}, fields: {get: key => data[key], getAll: key => data[key] ?? []},
     querySelector: selector => selector === '.academy-result' ? result : selector === '.form-status' ? status : button
   }});
   return {status, button, result};
@@ -53,7 +58,7 @@ test('flujos locales, cuenta, plan, temario y piloto', async () => {
   assert.equal(element('theme')['aria-pressed'], 'true');
   click({}, 'theme');
   assert.equal(element('theme')['aria-pressed'], 'false');
-  const privateRoutes = ['dashboard', 'account', 'calendar', 'evaluation'];
+  const privateRoutes = ['dashboard', 'account', 'calendar', 'evaluation', 'learning'];
   const assertGuest = () => {
     assert.equal(element('accountLink').dataset.go, 'access');
     for (const route of privateRoutes) {
@@ -162,6 +167,39 @@ test('flujos locales, cuenta, plan, temario y piloto', async () => {
   assert.equal(ana.plan.minutes, 45);
   assert.deepEqual(JSON.parse(localStorage.getItem(legacy)).done, {'grammar-A1-0':true});
 
+  click({go:'learning'});
+  assert.match(html(), /Recomendaciones de hoy/);
+  assert.equal((html().match(/Piloto en revisión/g) ?? []).length, 5);
+  const pilot = 'en-a11-town-services';
+  const step = (phase, answers) => {
+    click({learningUnit:pilot, learningPhase:phase});
+    assert.ok(html().includes('data-pedagogy-phase="' + phase + '"'));
+    return submit('', {pilot, phase, ...answers});
+  };
+  const rejectedDiagnostic = step('diagnostic', {});
+  assert.match(rejectedDiagnostic.status.textContent, /Completa todas/);
+  step('diagnostic', {'present-count':'0'});
+  step('intro', {});
+  step('practice', {'present-location':'there is', 'present-map':'1', 'hint-present-location':'yes'});
+  assert.match(html(), /Con ayuda/);
+  step('assessment', {'present-question':'is there a station nearby', 'present-two':'there are'});
+  step('transfer', {'present-message':'0'});
+  assert.match(html(), /Aplicado/);
+  step('production', {'present-guide':'There is a shop near the station.'});
+  assert.match(html(), /Pendiente de revisión/);
+  click({go:'calendar'});
+  assert.match(html(), /<time datetime="2026-12-07">/);
+  assert.doesNotMatch(html(), /Hacer repaso/);
+  today = '2026-12-07';
+  click({go:'calendar'});
+  assert.match(html(), /Hacer repaso/);
+  step('review', {'present-review-singular':'there is'});
+  today = '2026-12-14';
+  step('reviewAlternate', {'present-review-plural':'1'});
+  assert.match(html(), /Retenido/);
+  assert.deepEqual(JSON.parse(localStorage.getItem(legacy + ':account:ana@example.com')), ana);
+  assert.equal(JSON.parse(localStorage.getItem('dreex:learning:v1:ana@example.com')).events.length, 8);
+
   click({}, 'signOut');
   assertGuest();
   assertLocked();
@@ -169,6 +207,9 @@ test('flujos locales, cuenta, plan, temario y piloto', async () => {
   const second = submit('accountForm',{name:'Luis', email:'luis@example.com', password:'otra-clave'},'register');
   await waitFor(second.button);
   assert.match(html(), /Luis/);
+  click({go:'learning'});
+  assert.doesNotMatch(html(), /Retenido/);
+  assert.equal(localStorage.getItem('dreex:learning:v1:luis@example.com'), null);
   click({go:'calendar'});
   assert.match(html(), /59 sesiones de 240 minutos/);
   click({go:'grammar'});
@@ -185,6 +226,8 @@ test('flujos locales, cuenta, plan, temario y piloto', async () => {
   assert.match(html(), /Ana, tu ruta/);
   assert.match(html(), /45 min por sesión/);
   vm.runInContext(fs.readFileSync('app.js','utf8'), sandbox);
+  click({go:'learning'});
+  assert.match(html(), /Retenido/);
   click({go:'account'});
   assert.match(html(), /value="45"/);
   click({go:'grammar'});

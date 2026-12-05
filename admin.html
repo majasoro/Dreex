@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración | Dreex English Lab</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./admin.js" defer></script>
+  </head>
+  <body>
+    <main class="content admin-console">
+      <header class="page-head">
+        <a class="btn secondary" href="./">Volver a English Lab</a>
+        <h1>Administración de usuarios</h1>
+      </header>
+      <section class="card" aria-labelledby="users-title">
+        <h2 id="users-title">Cuentas de este servidor</h2>
+        <label class="label" for="userSearch">Buscar por nombre o correo</label>
+        <input id="userSearch" type="search">
+        <p id="adminStatus" role="status">Cargando usuarios…</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+            <tbody id="adminUsers"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
