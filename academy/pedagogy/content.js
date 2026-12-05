@@ -365,10 +365,23 @@ const pedagogyLibrary = (() => {
     misconceptions: [{ id: unit.knowledgeId + '.usage', description: unit.commonError }],
     mastery: { independent: 'assessment', applied: 'transfer', retained: ['review', 'reviewAlternate'] }
   }));
+  if (typeof alphaContent !== 'undefined') {
+    units.push(...alphaContent);
+    const links = ['grammar.present-simple', 'grammar.present-perfect-vs-past-simple', 'mediation.qualified-argument'];
+    alphaContent.forEach((unit, index) => {
+      unit.curriculumId = links[index];
+      graph.push({
+        id: unit.knowledgeId, language: 'en', level: unit.level, competence: index === 2 ? 'mediation' : 'linguistic',
+        descriptor: unit.objective, difficulty: unit.difficulty, prerequisites: [],
+        misconceptions: [{ id: unit.knowledgeId + '.usage', description: unit.commonError }],
+        mastery: { independent: 'assessment', applied: 'transfer', retained: ['review', 'reviewAlternate'] }
+      });
+    });
+  }
   for (const unit of units) {
     for (const [bank, items] of Object.entries(unit.banks)) {
       for (const item of items) {
-        if (bank !== 'production') item.error = unit.knowledgeId + '.usage';
+        if (!['production', 'productionWriting'].includes(bank)) item.error = unit.knowledgeId + '.usage';
         if (bank === 'production' && item.type === 'conversation') item.dimension = 'Interaction';
       }
     }

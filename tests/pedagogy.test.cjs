@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 function setup() {
   const context = vm.createContext({});
-  for (const file of ['exercises', 'engine', 'content', 'validation', 'storage']) {
+  for (const file of ['exercises', 'engine', 'alpha-content', 'content', 'validation', 'storage']) {
     const path = 'academy/pedagogy/' + file + '.js';
     vm.runInContext(fs.readFileSync(path, 'utf8'), context, { filename: path });
   }
@@ -14,7 +14,7 @@ function setup() {
 
 test('el catálogo exige bancos distintos, un grafo válido y controles de publicación', () => {
   const { catalog, validation } = setup();
-  assert.equal(catalog.units.length, 10);
+  assert.equal(catalog.units.length, 13);
   assert.equal(new Set(catalog.units.map(unit => unit.level)).size, 8);
   assert.equal(validation.validate(catalog).length, 0);
   const edited = structuredClone(catalog);

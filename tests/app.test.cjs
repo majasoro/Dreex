@@ -31,7 +31,7 @@ const sandbox = vm.createContext({
   document: { getElementById: element, body: element('body'), addEventListener: (name, callback) => events[name] = callback },
   window: { scrollTo() {}, scrollY: 0 }
 });
-const scripts = ['course-data.js', 'lessons.js', 'local-accounts.js', 'study-plan.js', 'academy/catalog.js', 'academy/assessment.js', ...['exercises', 'engine', 'content', 'validation', 'storage', 'view'].map(name => 'academy/pedagogy/' + name + '.js'), 'app.js'];
+const scripts = ['course-data.js', 'lessons.js', 'local-accounts.js', 'study-plan.js', 'academy/catalog.js', 'academy/assessment.js', ...['exercises', 'engine', 'alpha-content', 'content', 'validation', 'storage', 'view'].map(name => 'academy/pedagogy/' + name + '.js'), 'app.js'];
 assert.deepEqual([...fs.readFileSync('index.html','utf8').matchAll(/<script src="\.\/(.*?)" defer>/g)].map(m => m[1]), scripts);
 for (const file of scripts) vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox);
 const html = () => element('app').innerHTML;
@@ -169,7 +169,7 @@ test('flujos locales, cuenta, plan, temario y piloto', async () => {
 
   click({go:'learning'});
   assert.match(html(), /Recomendaciones de hoy/);
-  assert.equal((html().match(/Piloto en revisión/g) ?? []).length, 10);
+  assert.equal((html().match(/Piloto en revisión/g) ?? []).length, 13);
   const pilot = 'en-a11-town-services';
   const step = (phase, answers) => {
     click({learningUnit:pilot, learningPhase:phase});

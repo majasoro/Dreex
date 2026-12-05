@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { dataDirectory, token } from './accounts.mjs';
 
 const catalog = runInNewContext(
-  readFileSync(new URL('../academy/pedagogy/content.js', import.meta.url), 'utf8') + '\npedagogyLibrary'
+  ['alpha-content', 'content'].map(name => readFileSync(new URL('../academy/pedagogy/' + name + '.js', import.meta.url), 'utf8')).join('\n') + '\npedagogyLibrary'
 );
 const ratingValues = ['logrado', 'parcial', 'por-revisar'];
 const error = (status, message) => Object.assign(new Error(message), { status });
@@ -50,7 +50,7 @@ export function reviewStore(directory = dataDirectory) {
   function submit(user, payload) {
     const unit = catalog.units.find(entry => entry.id === payload.unit && entry.revision === payload.revision &&
       ['Review', 'Validated', 'Published'].includes(entry.editorial));
-    const item = unit?.banks.production.find(entry => entry.id === payload.item);
+    const item = unit && [...unit.banks.production, ...(unit.banks.productionWriting ?? [])].find(entry => entry.id === payload.item);
     if (!item) throw error(400, 'La tarea o revisión no está disponible.');
     const audio = item.type === 'speaking' ? audioValue(payload.audio) : null;
     if (item.type === 'speaking' ? !audio : !isText(payload.answer, 5000)) {

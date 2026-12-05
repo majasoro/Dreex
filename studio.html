@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreex Academic Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./studio.js" defer></script>
+</head>
+<body>
+  <main class="content admin-console">
+    <header>
+      <a class="btn secondary" href="./admin.html">Volver a Administración</a>
+      <h1>Dreex Academic Studio</h1>
+      <p>Edita versiones de trabajo en Draft y Review. El catálogo que usan los estudiantes se mantiene separado.</p>
+    </header>
+    <section class="card section" aria-labelledby="studioCollection">
+      <h2 id="studioCollection">Unidades y versiones</h2>
+      <div class="row wrap">
+        <label>Unidad <select id="studioUnit"></select></label>
+        <label>Versión <select id="studioVersion"></select></label>
+        <button class="btn secondary" id="studioNew" type="button">Nueva unidad</button>
+        <a class="btn secondary" href="./docs/knowledge-graph-alpha.json">Consultar grafo curricular</a>
+      </div>
+    </section>
+    <section class="card section" aria-labelledby="studioEditor">
+      <h2 id="studioEditor">Editor académico</h2>
+      <form id="studioForm">
+        <label class="label" for="studioSource">Unidad en JSON · capítulos, bancos, rúbricas y referencias</label>
+        <textarea id="studioSource" rows="24" spellcheck="false" required></textarea>
+        <div class="actions">
+          <button class="btn" type="submit">Guardar versión</button>
+          <button class="btn secondary" id="studioPreview" type="button">Actualizar vista previa</button>
+        </div>
+      </form>
+      <label class="label" for="studioAudio">Audio WAV, WebM, M4A u Ogg de hasta 1 MB</label>
+      <input id="studioAudio" type="file" accept="audio/wav,audio/webm,audio/mp4,audio/ogg,.m4a">
+      <button class="btn secondary" id="studioUpload" type="button">Adjuntar audio</button>
+      <div id="studioPlayback"></div>
+      <p id="studioStatus" role="status"></p>
+    </section>
+    <section class="card section" aria-labelledby="studioPreviewTitle">
+      <h2 id="studioPreviewTitle">Vista previa</h2>
+      <div id="studioRender"></div>
+    </section>
+  </main>
+</body>
+</html>

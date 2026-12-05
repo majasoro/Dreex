@@ -64,6 +64,20 @@ const pedagogyValidation = (() => {
     return type === 'match' && Array.isArray(item.pairs) && item.pairs.length >= 2 && key.length === item.pairs.length && item.pairs.every(text);
   }
 
+  // valida capítulos y tablas sin exigir que la línea base histórica tenga el esquema ampliado.
+  function chapterErrors(unit) {
+    if (!unit.chapters) return [];
+    const validSections = sections => Array.isArray(sections) && sections.length > 0 && sections.every(section =>
+      text(section.title) && text(section.text) && Array.isArray(section.examples) &&
+      section.examples.length > 0 && section.examples.every(text) &&
+      (!section.table || (Array.isArray(section.table) && section.table.length >= 2 &&
+        Array.isArray(section.table[0]) && section.table[0].length >= 2 &&
+        section.table.every(row => Array.isArray(row) && row.length === section.table[0].length && row.every(text)))));
+    return Array.isArray(unit.chapters) && unit.chapters.length >= 2 &&
+      unit.chapters.every(chapter => text(chapter.title) && validSections(chapter.sections))
+      ? [] : [unit.id + ': capítulos o tablas inválidos'];
+  }
+
   function validate(library) {
     const errors = graphErrors(library.graph);
     if (!Array.isArray(library.graph) || !Array.isArray(library.units) || library.schemaVersion !== 1 ||
@@ -73,6 +87,12 @@ const pedagogyValidation = (() => {
     const allPrompts = new Set();
     for (const unit of library.units) {
       const node = library.graph.find(entry => entry.id === unit.knowledgeId);
+      errors.push(...chapterErrors(unit));
+      if (unit.chapters && (!Number.isInteger(unit.evidenceMinimum) || unit.evidenceMinimum < 2 ||
+          !['assessment', 'assessmentAlternate', 'transfer', 'transferAlternate', 'retryAssessment', 'retryTransfer', 'review', 'reviewAlternate']
+            .every(phase => unit.banks?.[phase]?.length >= unit.evidenceMinimum) ||
+          !unit.banks?.production?.some(item => item.type === 'speaking') ||
+          !unit.banks?.productionWriting?.some(item => item.type === 'writing'))) errors.push(unit.id + ': evidencia de referencia insuficiente');
       const required = ['title', 'objective', 'theory', 'structure', 'example', 'commonError', 'vocabulary', 'pronunciation', 'reading', 'listening', 'license'];
       if (!id(unit.id) || !node || node.level !== unit.level || node.difficulty !== unit.difficulty || node.language !== library.language ||
           !Number.isInteger(unit.revision) || unit.revision < 1 || !editorial.includes(unit.editorial) ||
@@ -85,14 +105,15 @@ const pedagogyValidation = (() => {
       }
       for (const bank of pedagogyEngine.banks) {
         const items = unit.banks?.[bank];
+        if (bank === 'productionWriting' && !items && !unit.chapters) continue;
         if (bank === 'sufficiency' && !items && !library.graph.some(entry => entry.prerequisites.includes(unit.knowledgeId))) continue;
-        if (!Array.isArray(items) || !items.length || (bank !== 'production' && !(unit.minutes?.[bank] > 0))) {
+        if (!Array.isArray(items) || !items.length || (!['production', 'productionWriting'].includes(bank) && !(unit.minutes?.[bank] > 0))) {
           errors.push(unit.id + ': banco incompleto ' + bank);
           continue;
         }
         for (const item of items) {
-          if (!exerciseValid(item) || (bank === 'production') !== pedagogyExercises.openTypes.has(item.type) ||
-              (bank !== 'production' && !node?.misconceptions?.some(error => error.id === item.error)) ||
+          if (!exerciseValid(item) || ['production', 'productionWriting'].includes(bank) !== pedagogyExercises.openTypes.has(item.type) ||
+              (!['production', 'productionWriting'].includes(bank) && !node?.misconceptions?.some(error => error.id === item.error)) ||
               (item.hint && !['practice', 'repair'].includes(bank))) errors.push(unit.id + ': ejercicio inválido ' + item.id);
           const prompt = text(item.prompt) ? pedagogyExercises.normalize(item.prompt) : '';
           if (allItemIds.has(item.id) || allPrompts.has(prompt)) errors.push(unit.id + ': ejercicio repetido ' + item.id);
@@ -104,5 +125,5 @@ const pedagogyValidation = (() => {
     return errors;
   }
 
-  return { validate, graphErrors, exerciseValid };
+  return { validate, graphErrors, exerciseValid, chapterErrors };
 })();
