@@ -221,6 +221,25 @@ try {
   await until(() => evaluate('document.body.innerText.includes("Entrega enviada al servidor.")'));
   console.log('Navegador real: la unidad de referencia abre capítulos y envía productionWriting.');
 
+  await openUnit('en-a11-welcome-group');
+  await click('[data-learning-phase="diagnostic"]');
+  await evaluate(`(() => {
+    const form = document.querySelector('[data-pedagogy-phase="diagnostic"]');
+    const [first, second] = form.querySelectorAll('input[type=text]');
+    first.value = 'I';
+    second.value = 'We';
+    form.requestSubmit();
+  })()`);
+  await click('[data-learning-phase="intro"]');
+  await evaluate('document.querySelector("[data-pedagogy-phase=intro]").requestSubmit()');
+  await click('[data-learning-phase="practice"]');
+  assert.equal(await evaluate('document.querySelector("[data-pedagogy-phase=practice]").dataset.pedagogyForm.split(",").length'), 20);
+  assert.equal(await evaluate('document.querySelector("[data-learning-audio]").textContent'), 'Escuchar audio sintético');
+  await openUnit('en-a11-family-possessive-adjectives');
+  assert.equal(await evaluate('document.querySelector("#app").textContent.includes("Mi familia")'), true);
+  console.log('Navegador real: práctica ampliada de pronombres y acceso a la unidad de posesivos.');
+
+
   const studio = studioStore(directory);
   const original = studio.read('en-alpha-present-simple').original;
   const clip = Buffer.alloc(46);

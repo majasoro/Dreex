@@ -354,7 +354,7 @@ sufficiency|Escribe el plural de notebook para dos cuadernos.~notebooks~Notebook
     }),
     introductory({
       slug:'pointing-to-objects', target:'demonstratives', title:'Esta carpeta, esos libros',
-      objective:'Identifica objetos cercanos y lejanos y selecciona demonstrativos según su número.',
+      objective:'Identifica objetos cercanos y lejanos y selecciona demostrativos según su número.',
       theory:'This y these señalan lo que presentas como cercano. That y those señalan algo más alejado. This y that acompañan al singular; these y those al plural. También funcionan solos cuando señalas algo que ambos pueden identificar.',
       structure:'this folder / these folders; that book / those books',
       examples:['This folder is mine.', 'Those books are for Ali.', 'Are these yours?'],
@@ -382,5 +382,346 @@ retryTransfer|Indica un armario al otro extremo de la sala: Put the papers in __
 sufficiency|Señalas un borrador junto a tu mano: Take ___ eraser.~this~Se trata de un objeto singular junto al hablante.|Señalas mapas al fondo: Don’t move ___ maps.~those~Los mapas están lejos y en plural.`
     })
   ];
-  return [present, perfect, argument, ...foundation];
+  // las ampliaciones conservan los identificadores de los reactivos ya entregados.
+  const extensions = [
+    {
+      unit: foundation[0], title: 'Quién habla y a quién se refiere',
+      explanation: 'Al cambiar de interlocutor, I y you intercambian sus papeles. En un diálogo, repite el nombre cuando dos personas podrían ser el referente de she o he. Para objetos y mascotas cuyo nombre no importa puedes empezar con it; para varios, usa they. En preguntas con be el sujeto sigue apareciendo, aunque cambia de posición.',
+      examples: [
+        'I am Lina. Are you my partner?', 'You are in Room C, Luis.', 'You are both on the list.',
+        'Ana is the guide. She has the map.', 'Hugo is at the desk. He has the tickets.',
+        'The hall is open. It is behind the café.', 'My parents are here. They are outside.',
+        'The lifts are busy. They are on your left.', 'Luz and I are classmates. We study together.',
+        'We are on duty, but you are free.', 'Is she on the list?', 'Are they at the gate?'
+      ],
+      practice: `
+Cambia “Omar and I” por un pronombre en “Omar and I are early”.~We are early~We incluye al hablante.
+Hablas a Carla y Luz. ¿You indica una o dos personas aquí? Responde una o dos.~dos~El interlocutor es el grupo de dos.
+Completa el correo: The files are ready. ___ are in the shared folder.~They~They retoma varios archivos.
+Escribe la forma correcta de “i” para iniciar “i am Alex”.~I~La primera persona siempre lleva mayúscula.
+Ana utiliza she. Corrige el sujeto en “Her is our guide”.~She~Her no funciona como sujeto de is aquí.
+Leo usa he. Completa el parte: ___ is at the back door.~He~Leo es la persona retomada.
+Completa la respuesta: Are you new here? Yes, ___ am.~I~El hablante habla de sí al responder.
+Completa la pregunta sobre un portátil: Is ___ on the shelf?~it~It retoma un solo objeto.
+Un compañero te pregunta por ustedes dos: Are ___ both ready?~you~You puede dirigirse a ambos.
+Retoma “the keys and the pass” en “___ are in the drawer”.~They~El referente incluye varios objetos.
+Di en español quién incluye we en “Eva and I are here. We are early”. Escribe “Eva y yo”.~Eva y yo~We incluye a Eva y al hablante.
+Completa la identificación: My seat is by the window. ___ is seat eleven.~It~It retoma my seat.
+Corrige solo el sujeto “Us” en “Us are partners”.~We~We es el pronombre de sujeto.
+Completa para una persona llamada Nuri sin sustituir el nombre por un pronombre: ___ is in Group B.~Nuri~El nombre es una opción clara cuando no sabes qué pronombre usa.`,
+      assessment: `
+En un aviso del museo, retoma “the main doors”: ___ are locked at nine.~They~El referente tiene número plural.
+El encargado dice a Jo: “___ are on this list”. Habla directamente a Jo.~You~Jo es quien recibe el mensaje.
+Sustituye el sujeto de “My sister and I share a room” por un pronombre. Escribe la oración.~We share a room~El sujeto incluye al hablante.`
+    },
+    {
+      unit: foundation[1], title: 'Afirmar, negar y verificar en una ficha',
+      explanation: 'Be une el sujeto con una identificación, edad, estado o lugar. En la negativa se puede contraer el sujeto con be, o is/are con not. En respuestas breves afirmativas no se deja la contracción al final. La pregunta invierte el orden de be, incluso si comienza con una palabra interrogativa.',
+      examples: [
+        'Marta is the receptionist.', 'I am from Toluca.', 'My cousins are eighteen.', 'The hall is cold.',
+        'Those bags are in Room Two.', 'I’m not in the afternoon class.', 'We aren’t from Madrid.',
+        'The printer isn’t on.', 'Is your surname Vega?', 'Are you on the list?', 'Where is Room C?',
+        'Yes, he is. He’s at the desk.'
+      ],
+      practice: `
+Elige la forma de be para la ficha “I ___ twenty-one”.~am~La edad se expresa con be y el sujeto es I.
+Completa el turno de bienvenida: We ___ from Sonora.~are~We requiere are.
+Una ficha dice “My address are wrong”. Corrige solo are.~is~Address es singular.
+Escribe la contracción de “she is” para una presentación.~she’s~El apóstrofo marca la reducción de is.
+Completa la negativa “They ___ ready” con are + not sin contraer.~are not~Not sigue al verbo are.
+Escribe la negativa de “I am at Gate 4” usando I’m.~I’m not at Gate 4~La forma I’m admite not.
+Pregunta si el carnet es nuevo. Usa “your card” y “new”.~Is your card new~Is precede al objeto singular your card.
+Responde “No, ___” a “Is she in Class A?” con una contracción de is not.~she isn’t~El sujeto sigue siendo she y la respuesta niega con isn’t.
+Ordena “from / where / you / are” como pregunta.~Where are you from~Where encabeza la pregunta y are va antes de you.
+Completa “Yes, we ___” para responder “Are you classmates?”~are~La respuesta afirmativa breve conserva are completo.
+Completa con el verbo en “The doors ___ open”.~are~Doors es plural.
+Corrige solo el verbo “have” en “I have sixteen years old”.~am~Con years old se usa be.
+Completa “Class A and Class B ___ full”.~are~Dos clases forman un sujeto plural.
+Completa con la contracción de “is not”: The desk ___ open today.~isn’t~La contracción reúne is y not.`,
+      assessment: `
+Verifica con un visitante si sus bolsas están listas. Escribe una pregunta con “your bags” y “ready”.~Are your bags ready~Bags es plural y la pregunta empieza con are.
+Completa el aviso “The only lift ___ broken” con la forma de be adecuada.~is~Lift es singular, aunque el aviso se dirija a muchas personas.
+La nota te sitúa en el grupo incorrecto. Niega “I am in the evening group”.~I am not in the evening group/I’m not in the evening group~Not modifica am y corrige la identificación.`
+    },
+    {
+      unit: foundation[2], title: 'La primera mención y las referencias compartidas',
+      explanation: 'Haz una primera mención con a/an si cualquiera que cumpla la descripción sirve. Cuando especificas cuál, usa the si el lector puede identificarlo. A y an requieren un contable singular. No los añadas a un plural ni a un nombre de masa como paper cuando significa material; para una unidad, di a sheet of paper.',
+      examples: [
+        'We need a ruler.', 'I found an orange pen.', 'Can I borrow a black marker?', 'Please bring an extra chair.',
+        'I need a USB cable.', 'Wait an hour before opening the box.', 'I have a notebook. The notebook is green.',
+        'Close the door next to the desk.', 'Take the only umbrella.', 'There are pencils by the window.',
+        'We need paper for the printer.', 'Can I have a sheet of paper?'
+      ],
+      practice: `
+Completa ___ USB cable. USB se pronuncia letra por letra.~a~La primera letra se pronuncia con /j/.
+Completa ___ ID card. ID se lee letra por letra.~an~I comienza con un sonido vocálico.
+Pide ___ large envelope cualquiera.~a~El sonido de large determina el artículo.
+Completa ___ unmarked envelope, si cualquiera sirve.~an~Unmarked empieza con vocal.
+Elige el artículo de “___ university notebook” para una primera mención.~a~University empieza con el sonido /j/.
+Corrige “an heavy box” y escribe solo el artículo correcto.~a~Heavy comienza con h pronunciada.
+Pide que devuelvan el diccionario concreto que está sobre tu mesa: Return ___ dictionary on my desk.~the~El lugar especifica el diccionario.
+Completa “We need ___ sheet of paper” con a o an.~a~Sheet es la unidad contable y comienza con consonante.
+Elimina el artículo indebido y escribe “a pencils” correctamente en plural indefinido.~pencils~A no acompaña un plural.
+Se anuncia el único reloj de la sala: Check ___ only clock.~the~Only hace identificable el referente.
+En “Please close ___ door behind you” se identifica la puerta. Completa.~the~Behind you especifica cuál.
+Una compañera pide un cable cualquiera. Completa “Do you have ___ spare cable?”~a~Spare empieza con consonante.
+Completa “We need ___ orange label” para pedir una etiqueta nueva.~an~Orange aporta el primer sonido.
+Escribe solo la palabra de medida que falta: a ___ of paper.~sheet~Sheet convierte el material en una unidad contable.`,
+      assessment: `
+Dos personas buscan el cartel que colocaron ayer: Have you seen ___ poster we put up yesterday?~the~La relativa identifica el cartel compartido.
+En una compra de material, elige a o an en “___ A4 folder”.~an~La letra A se pronuncia con sonido vocálico inicial.
+Reescribe “I need an scissors” con “pair” para pedir unas tijeras.~I need a pair of scissors~A se aplica a pair, que es contable, singular y comienza con consonante.`
+    },
+    {
+      unit: foundation[3], title: 'Número, ortografía y lectura de cantidades',
+      explanation: 'Antes de escribir un inventario, separa cantidad, nombre y ubicación. Con cero también suele aparecer el plural: zero boxes. Algunos nombres tienen formas irregulares y algunas palabras conservan su forma. No uses un apóstrofo para añadir el plural. Si entiendes el número al escuchar pero no oyes el sufijo, comprueba ambos antes de leer tu inventario.',
+      examples: [
+        'One brush is clean.', 'Four brushes are wet.', 'Two families use the workshop.', 'The keys are in the drawer.',
+        'I count three buses.', 'There are zero empty boxes.', 'A child waits at the desk.', 'Two children are in the hall.',
+        'One person is waiting.', 'Five people are outside.', 'One sheep is in the field.', 'Six sheep are by the gate.'
+      ],
+      practice: `
+Quita el apóstrofo indebido de “two pen’s”. Escribe solo el sustantivo.~pens~Un plural regular usa -s sin apóstrofo.
+Una caja contiene zero ___ (brush).~brushes~El inglés usa plural después de zero.
+Completa: one ___ (class) starts at nine.~class~One señala un único grupo.
+Escribe el plural de sheep en una ficha de animales.~sheep~Sheep conserva la misma forma.
+En el taller de cocina se lavan six ___ (dish).~dishes~Dish termina en -sh y toma -es.
+Se entregan three ___ (story) por equipo.~stories~Consonante más y cambia a -ies.
+Inventaría seven ___ (day) en el calendario.~days~La y se conserva después de una vocal.
+Cambia children a singular.~child~Child es el singular correspondiente.
+Hay una fila de cuatro personas. Completa “four ___” con el plural habitual de person.~people~People es el plural usual para individuos.
+Escribe el plural de fox en el cartel del parque.~foxes~Fox termina en x y añade -es.
+Corrige el nombre en “one benches”.~bench~One requiere singular.
+Se necesitan two ___ (battery) para una linterna.~batteries~La y precedida de consonante cambia a -ies.
+¿Qué palabra añade una sílaba al formar plural, desk o brush?~brush~Brushes termina en /ɪz/.
+Completa “one shelf and two ___ (tray)”.~trays~La vocal anterior a y permite añadir solo -s.`,
+      assessment: `
+Prepara un informe de asistencia: Twelve ___ (person) came to the class. Usa el plural habitual.~people~People es la forma habitual para contar individuos.
+Anota el número de pruebas pendientes: There are zero ___ (match) on the list.~matches~Zero se combina con plural y match añade -es.
+Entrega una lista con “tres bolsas de material”. Escribe “three” seguido del plural de “supply bag”.~three supply bags~El sustantivo central bag lleva el plural; supply lo modifica.`
+    },
+    {
+      unit: foundation[4], title: 'Señalar desde el punto de vista del hablante',
+      explanation: 'La distancia depende de quien habla. Si sostienes una carpeta, di this folder. Si tu compañero la tiene y tú la ves desde lejos, puedes decir that folder. El demostrativo puede aparecer sin sustantivo si el objeto es claro. En inglés no se combina con a ni con the delante del mismo sustantivo.',
+      examples: [
+        'This label is for my bag.', 'That shelf is for visitors.', 'These forms are blank.', 'Those folders belong to the office.',
+        'Is this your receipt?', 'Are those your boots?', 'I don’t need that card.', 'I can’t read these labels.',
+        'This is the new form.', 'That is your chair by the window.', 'These are my notes.', 'Those are the spare chairs.'
+      ],
+      practice: `
+Tienes un vaso delante. Completa “___ is my glass” sin repetir glass.~This~El demostrativo funciona como pronombre singular cercano.
+Ves varios coches a distancia. Completa “___ are taxis”.~Those~Plural y distancia requieren those.
+Tu compañero sostiene una foto lejos de ti: “Is ___ your photo?”~that~La distancia se interpreta desde quien habla.
+Quita el artículo sobrante de “the this chair”. Escribe la expresión correcta.~this chair~No se antepone the al demostrativo.
+Un libro está en tu mano. Corrige solo “those” en “those book”.~this~El libro es singular y cercano.
+Hay varias llaves bajo tu mano. Corrige solo “that” en “that keys”.~these~Las llaves están cerca y son plurales.
+Señala la única puerta del fondo: Go through ___ door.~that~Puerta singular distante.
+Pides que te dejen unas etiquetas al lado de tu mano: Leave ___ labels here.~these~El referente es un grupo cercano.
+Comprueba el número con el verbo. Completa “These papers ___ mine” con be.~are~These y papers son plurales.
+Señala un edificio lejano y completa “___ is the library”.~That~That funciona solo si puedes indicar el edificio.
+Corrige solo el verbo en “Those boxes is heavy”.~are~Boxes es plural y concuerda con are.
+Señala dos lápices en tu mano: “___ are yours”.~These~Se pueden señalar sin repetir el sustantivo.
+Escribe this o these para una única entrada que tienes en la mano: “Is ___ valid?”~this~Una entrada cercana usa this.
+Desde la calle ves un escaparate al fondo: “I like ___ window display”.~that~El escaparate es singular y está lejos.`,
+      assessment: `
+En recepción, señala varios pases sobre el mostrador donde estás: “___ passes are for the tour”.~These~Los pases son varios y se encuentran cerca de quien habla.
+A lo lejos solo hay una taquilla. Pregunta si está abierta usando that, “ticket booth” y open.~Is that ticket booth open~That concuerda con el singular distante; is abre la pregunta.
+Corrige “Those signs over there is in English”. Escribe la frase completa.~Those signs over there are in English~El demostrativo y el sustantivo plurales requieren are.`
+    }
+  ];
+  for (const extension of extensions) {
+    const { unit, title, explanation, examples, practice, assessment } = extension;
+    unit.chapters.push({ title, sections: [section('Usa la forma en contexto', explanation, examples)] });
+    for (const [bank, rows] of [['practice', practice], ['assessmentAlternate', assessment]]) {
+      for (const [index, row] of rows.trim().split('\n').entries()) {
+        const [prompt, variants, feedback] = row.split('~');
+        unit.banks[bank].push({
+          ...gap([prompt, variants.split('/'), feedback]), id: unit.id + '-extension-' + bank.toLowerCase() + '-' + (index + 1)
+        });
+      }
+    }
+    unit.minutes.practice = 20;
+    unit.minutes.assessmentAlternate = 10;
+  }
+  const practiceFormats = [
+    ['order', 'Ordena la presentación de la persona que habla.', ['new', 'I', 'here', 'am'], ['1', '3', '0', '2'],
+      'I identifica al hablante y precede al verbo am.'],
+    ['order', 'Ordena la pregunta que confirma una procedencia.', ['from', 'Are', 'Cusco?', 'you'], ['1', '3', '0', '2'],
+      'En una pregunta de sí o no, are precede a you.'],
+    ['multiple', 'Selecciona las dos peticiones que usan an porque el sonido siguiente es vocálico.',
+      ['an orange pen', 'an useful ruler', 'an empty bag', 'an USB cable'], ['0', '2'],
+      'Orange y empty empiezan con una vocal. Useful y USB empiezan con /j/.'],
+    ['multiple', 'Selecciona las dos etiquetas correctas para el inventario.',
+      ['two brushes', 'one batteries', 'six tray’s', 'three boxes'], ['0', '3'],
+      'Brush y box añaden -es en plural. One toma el singular y un plural no usa apóstrofo.'],
+    ['match', 'Relaciona cada etiqueta con lo que puedes señalar desde tu mesa.',
+      ['this notebook', 'those notebooks', 'these notebooks'], ['0', '1', '2'],
+      'This señala uno cerca, those señala varios lejos y these señala varios cerca.',
+      ['Un cuaderno en tu mano', 'Varios cuadernos en el estante del fondo', 'Varios cuadernos sobre tu mesa']]
+  ];
+  for (const [index, unit] of foundation.entries()) {
+    // se reemplaza un hueco de esta misma ampliación para mantener el banco en veinte prácticas.
+    unit.banks.practice.pop();
+    varied(unit, ...practiceFormats[index]);
+  }
+
+  const challengeForms = [
+    [
+      'En una llamada, Kim dice “Sam and I are inside”. Completa su siguiente frase “___ can wait here”.~We~El hablante Kim se incluye junto con Sam.',
+      'En un mensaje, “The passes are orange”. Retoma el referente: “___ are easy to see”.~They~The passes es un grupo de objetos.',
+      'Completa la corrección de un aviso: “___ am your new tutor”. La frase la dice el tutor.~I~Am concuerda con el hablante en primera persona.',
+      'Hablas directamente a Sara y Leo. Completa “___ can sign here”.~You~You se dirige a ambos.'
+    ],
+    [
+      'Completa una pregunta de admisión: “___ the other students in Class F?”~Are~El sujeto students es plural y are inicia la pregunta.',
+      'Corrige la tarjeta “Jon are nineteen”. Escribe la oración completa.~Jon is nineteen~Jon es un sujeto singular y be expresa edad.',
+      'Negación sin contraer: “I ___ on the list” con dos palabras.~am not~Am va antes de not.',
+      'Completa “No, he ___” con una contracción negativa para responder “Is he from Osaka?”~isn’t~He se retoma con is not contraído.'
+    ],
+    [
+      'Lee un inventario: “I found a key. ___ key opens the cupboard.”~The~La segunda mención señala la llave encontrada.',
+      'Pide “___ unopened packet” cuando sirve cualquiera.~an~Unopened empieza por un sonido vocálico.',
+      'Corrige solo el artículo de “an yellow folder”.~a~Yellow arranca con el sonido consonántico /j/.',
+      'Si se menciona “the only marker”, ¿ya está identificado? Responde sí o no.~sí/si~Only permite identificar cuál es el marcador.'
+    ],
+    [
+      'Completa el recuento del botiquín: “six ___ (bandage)”.~bandages~Bandage forma el plural añadiendo s a su e final.',
+      'El aviso informa de dos mujeres. Completa “two ___ (woman)”.~women~Woman tiene plural irregular.',
+      'Corrige solo “shelf” en “four shelf” para el almacén.~shelves~Shelf cambia f por v y añade -es.',
+      'Escribe el singular de boxes para un registro de una unidad.~box~El singular no incluye el sufijo plural -es.'
+    ],
+    [
+      'Una persona sostiene una radio junto a ti. Pregunta si es nueva usando this, radio y new.~Is this radio new~Un objeto singular cercano toma this; is inicia la pregunta.',
+      'Desde la entrada indicas los interruptores lejanos. Completa “Turn off ___ switches”.~those~Those señala varios referentes distantes.',
+      'En “this red folders”, corrige el demostrativo para carpetas que están en tu mano.~these~These concuerda con folders y mantiene cercanía.',
+      'Señala tres sillas junto a ti sin repetir chairs: “___ are free”.~These~These puede funcionar solo y marca plural cercano.'
+    ]
+  ];
+  for (const [index, unit] of foundation.entries()) {
+    for (const [i, bank] of ['assessment', 'assessment', 'repair', 'reviewAlternate'].entries()) {
+      const [prompt, variants, explanation] = challengeForms[index][i].split('~');
+      unit.banks[bank].push({
+        ...gap([prompt, variants.split('/'), explanation]), id: unit.id + '-challenge-' + (i + 1)
+      });
+    }
+    unit.minutes.assessment = 10;
+  }
+  const possessives = introductory({
+    slug: 'family-possessive-adjectives', target: 'possessive-adjectives', title: 'Mi familia',
+    objective: 'Identifica parentescos y selecciona el posesivo según la persona a quien se refiere.',
+    theory: 'My, your, his, her, its, our y their preceden al sustantivo. La elección depende de la persona o cosa relacionada, no del género ni número del sustantivo que viene después. Your sirve para uno o varios interlocutores. Su en español puede requerir his, her o their según el contexto.',
+    structure: 'poseedor → posesivo + nombre: Leo → his sister; Eva → her cousins.',
+    examples: ['This is my brother.', 'Ana lives with her parents.', 'Leo and Kim visit their aunt.',
+      'They are our neighbours.', 'Is that your cousin?', 'Her son is not in the photo.'],
+    error: 'Evita elegir his porque father es masculino. En Eva visits her father, her representa a Eva.',
+    vocabulary: 'parents (padres), cousin (primo o prima), aunt (tía), family photo (foto familiar), neighbour (vecino)',
+    pronunciation: 'En their, usa voz en /ð/ al comienzo. Contrasta her /hɜː/ con their /ðeə/ en las formas fuertes británicas.',
+    reading: 'Family photo: I’m Bea. This is my aunt Sara. Her son is Tom. Tom and Lina are cousins. Their grandmother lives in León.',
+    listening: 'Hi, I’m Dani. My sister is Rosa. Her husband is Ben. Our parents live next door.',
+    readingCheck: ['¿Quién es el hijo de Sara?', ['Bea', 'Lina', 'Tom'], 2, 'Her son retoma a Sara y nombra a Tom.'],
+    listeningCheck: ['¿Quién vive al lado de Dani?', ['Sus padres', 'Ben', 'Rosa'], 0, 'Our parents incluye a los padres de Dani y Rosa.'],
+    speaking: ['Presenta tres personas de un árbol familiar ficticio y explica dos parentescos.',
+      ['Presenta tres personas distintas.', 'Usa dos posesivos con referentes claros.', 'Expresa correctamente dos parentescos.']],
+    writing: ['Escribe un pie de foto para una familia ficticia. Incluye dos adultos y dos parentescos.',
+      ['Los referentes pueden seguirse.', 'Usa dos posesivos distintos.', 'Los parentescos coinciden con la descripción.']],
+    forms: `
+diagnostic|Paul usa he. Completa Paul lives with ___ dad.~his~His representa a Paul.|Tú y yo compartimos abuela. She is ___ grandmother.~our~Our incluye al hablante y al interlocutor.
+practice|Mina usa she. Mina calls ___ brothers on Fridays.~her~Her representa a Mina aunque brothers sea plural.|Pregunta directamente a Pam: Is this ___ sister?~your~Your representa a la interlocutora.|Los gemelos comparten tía: This is ___ aunt.~their~Their retoma a los gemelos.
+assessment|I’m Kim. ___ cousin lives in Puebla.~My~La frase la dice Kim sobre su propio parentesco.|Rafa usa he. Rafa has ___ grandmother’s photo.~his~His retoma a Rafa.|Dos hermanas presentan a su madre. This is ___ mother.~our~Our las representa a ambas cuando hablan.
+assessmentAlternate|Sofía usa she: ___ father is a teacher.~Her~El posesivo depende de Sofía, no de father.|Raj and Ira show me a picture of ___ children.~their~Their representa a las dos personas.
+transfer|En un formulario para ti, completa “___ parents are in Oaxaca” en primera persona.~My~My identifica al hablante.|Preguntas a dos visitantes por su madre: Is this ___ mother?~your~Your funciona con uno o varios interlocutores.
+transferAlternate|Un voluntario acompaña a Jo, que usa he: We are looking for ___ sister.~his~His indica que se busca a la hermana de Jo.|Dos tutores hablan de su propio grupo: ___ students are here.~Our~Our expresa posesión compartida por los hablantes.
+review|La niña Amira usa she. ___ cousins are in town.~Her~Her retoma a Amira.|Hablas a Iván: Where is ___ uncle?~your~Your retoma a la persona a quien hablas.
+reviewAlternate|Dos primas presentan su casa en primera persona plural: This is ___ home.~our~Our incluye a ambas primas.|Ana y Teo van con su padre: They are with ___ father.~their~Their retoma a Ana y Teo.
+repair|Corrige solo el posesivo: “Sofía loves his mother”. Se refiere a la madre de Sofía, que usa she.~her~Elige el posesivo según Sofía.
+retryAssessment|Una familia busca su perro: They are looking for ___ dog.~their~Their representa a la familia como varias personas.|Completa “I’m Omar. ___ aunt is at the gate”.~My~My se refiere a Omar como hablante.
+retryTransfer|Hugo usa he: Tell Hugo ___ uncle is here.~his~His retoma a Hugo.|Dos alumnos comparten profesor y hablan de él: ___ teacher is new.~Our~Our expresa que ambos hablan de su profesor.
+sufficiency|Mia usa she. ___ brother is in the photo.~Her~Her retoma a Mia.|Pregunta a una familia si esa es su casa: Is that ___ home?~your~Your se dirige a toda la familia.`
+  });
+  const possession = introductory({
+    slug: 'lost-property-ownership', target: 'possessive-s', title: '¿De quién es el cuaderno?',
+    objective: 'Devuelve objetos perdidos e identifica a sus dueños en avisos y mensajes.',
+    theory: 'Con una persona o nombre singular, añade apóstrofo y s al dueño antes del objeto. Cuando el plural regular acaba en s, añade solo el apóstrofo. Los plurales irregulares sin s final reciben ’s. En una respuesta breve puedes omitir el objeto si ya está claro.',
+    structure: 'Nora’s pen / the students’ bags / the children’s coats.',
+    examples: ['This is Sara’s notebook.', 'Those are the players’ bags.', 'These are the children’s coats.',
+      'Is that Eli’s?', 'That isn’t Sam’s umbrella.', 'Whose ruler is this?'],
+    error: 'Distingue the student’s bag, de un solo estudiante, de the students’ bags, de varios.',
+    vocabulary: 'lost property (objetos perdidos), owner (dueño), umbrella (paraguas), label (etiqueta), notebook (cuaderno)',
+    pronunciation: 'Escucha /z/ al final de Leo’s y /s/ en Kate’s. El apóstrofo por sí mismo no añade un sonido.',
+    reading: 'Lost property desk: Eli’s blue notebook is in Box A. The children’s coats are beside the desk. Bea’s keys are in Box B.',
+    listening: 'This red umbrella is Rosa’s. The green one is Dan’s. The teachers’ bags are on the floor.',
+    readingCheck: ['¿Dónde están las llaves de Bea?', ['Box A', 'Box B', 'Beside the desk'], 1, 'El aviso dice Bea’s keys are in Box B.'],
+    listeningCheck: ['¿De quién es el paraguas rojo?', ['Rosa', 'Dan', 'Los docentes'], 0, 'This red umbrella is Rosa’s identifica a su dueña.'],
+    speaking: ['Responde a tres preguntas de mostrador sobre un cuaderno, un abrigo y un objeto de varios dueños.',
+      ['Identifica al dueño de cada objeto.', 'Distingue dueño singular de grupo.', 'Responde al menos una vez sin repetir el objeto.']],
+    writing: ['Redacta un aviso de objetos perdidos con dos dueños individuales y un grupo de dueños.',
+      ['Cada objeto tiene dueño claro.', 'El apóstrofo corresponde al número del dueño.', 'Incluye un dato que permite recuperar cada objeto.']],
+    forms: `
+diagnostic|Etiqueta “el bolso de Eli” empezando por Eli.~Eli’s bag~Eli recibe ’s antes de bag.|Completa para varias niñas “the ___ coats” usando girls como dueño.~girls’~Un plural regular acabado en s recibe solo el apóstrofo.
+practice|Etiqueta “la regla de Omar” empezando por Omar.~Omar’s ruler~El nombre singular recibe ’s.|Etiqueta “la mesa de los niños” usando “the children” y table.~the children’s table~Children es plural irregular sin s.|Completa una respuesta: Whose is the folder? It’s ___ (Ada).~Ada’s~El objeto folder ya se conoce.
+assessment|Escribe “las llaves de Luz” con keys y el nombre al inicio.~Luz’s keys~El dueño singular recibe ’s.|Escribe “los asientos de las estudiantes” usando the students y seats.~the students’ seats~Students es plural en s.|Completa “the ___ books” con women como dueñas.~women’s~Women es un plural irregular.
+assessmentAlternate|Señala el reloj de Dan usando “Dan” y watch. Empieza con Dan.~Dan’s watch~El nombre recibe ’s.|Completa “It’s ___” para indicar que el paraguas ya mencionado es de Jo.~Jo’s~El referente ya está claro.
+transfer|El cajón pertenece a varios trabajadores. Etiquétalo con “the workers” y drawer.~the workers’ drawer~El plural regular recibe apóstrofo final.|Devuelve el teléfono de Alma. Completa “This is ___ phone”.~Alma’s~Alma recibe ’s como dueña singular.
+transferAlternate|Identifica los vasos de dos bebés usando “the babies” y cups.~the babies’ cups~Babies es plural regular terminado en s.|Responde “It’s ___” si el pase olvidado es de Eva.~Eva’s~El objeto se omite tras una mención previa.
+review|Escribe “la bici de Marta” con bike y empezando por Marta.~Marta’s bike~El dueño singular precede al objeto.|Completa para varios artistas “the ___ brushes” con artists.~artists’~Se añade solo el apóstrofo al plural en s.
+reviewAlternate|Identifica el vestidor de los hombres con “the men” y room.~the men’s room~Men no termina en s, por lo que admite ’s.|Completa “Where is ___ badge?” con Nora como dueña.~Nora’s~El nombre singular toma ’s.
+repair|Corrige “Anas coat” si pertenece a Ana. Escribe toda la expresión.~Ana’s coat~El apóstrofo precede a s con Ana.
+retryAssessment|Completa “the ___ desk” si pertenece a varios doctors.~doctors’~El dueño es plural ya terminado en s.|Escribe “la botella de Mei” con bottle y empezando por Mei.~Mei’s bottle~Mei es el dueño singular.
+retryTransfer|Un paño es de Kim. Completa “Is this ___ cloth?”~Kim’s~El nombre recibe ’s.|Completa “the ___ uniforms” usando players como dueños.~players’~Players es plural regular.
+sufficiency|Identifica “el pase de Bea” con pass y el nombre al inicio.~Bea’s pass~El apóstrofo marca el posesivo singular.|Completa un letrero del cuarto de varios nurses: the ___ room.~nurses’~Solo se agrega apóstrofo al plural en s.`
+  });
+  const frequency = introductory({
+    slug: 'habit-frequency', target: 'adverbs-of-frequency', title: '¿Con qué frecuencia?',
+    objective: 'Compara dos hábitos y ubica los adverbios de frecuencia con verbos léxicos y con be.',
+    theory: 'Always, usually, often, sometimes y never indican frecuencia sin fijar un porcentaje. Normalmente se sitúan antes del verbo léxico y después de be. Sometimes también puede iniciar la frase. Con never, el verbo puede aparecer en forma afirmativa porque never ya aporta el sentido negativo.',
+    structure: 'I often walk. / I am often early. / How often do you walk?',
+    examples: ['I usually walk to work.', 'Sal is never late.', 'Sometimes we meet after class.',
+      'How often does Dara cook?', 'I don’t often drive.', 'They always bring water.'],
+    error: 'Evita “I don’t never walk” para decir que nunca caminas en el inglés estándar de esta unidad. Usa I never walk.',
+    vocabulary: 'usually (habitualmente), often (a menudo), sometimes (a veces), never (nunca), early (temprano)',
+    pronunciation: 'En often son válidas las pronunciaciones con y sin /t/. Al comparar hábitos, da énfasis a la frecuencia que cambia.',
+    reading: 'Club survey: Ada always walks to practice. Luz usually takes the bus, but she sometimes walks. Tim is never late.',
+    listening: 'On Tuesdays I usually cycle to the hall. I sometimes take the bus when it rains. I am always early for class.',
+    readingCheck: ['¿Quién nunca llega tarde?', ['Ada', 'Luz', 'Tim'], 2, 'El último dato indica Tim is never late.'],
+    listeningCheck: ['¿Qué medio usa habitualmente la persona los martes?', ['Bus', 'Bicycle', 'Train'], 1, 'Usually cycle indica que normalmente va en bicicleta.'],
+    speaking: ['Compara dos hábitos semanales tuyos con dos de otra persona. Incluye un enunciado con be.',
+      ['Expresa dos diferencias comprensibles.', 'Ubica el adverbio correctamente con be.', 'Ubica el adverbio correctamente con otro verbo.']],
+    writing: ['Redacta tres líneas para la encuesta del club. Explica un hábito frecuente, uno ocasional y uno que nunca realizas.',
+      ['Los tres grados de frecuencia son distinguibles.', 'Usa un orden comprensible.', 'Never expresa la negación sin do not.']],
+    forms: `
+diagnostic|Ordena “is / usually / Ali / early”.~Ali is usually early~Usually suele ir después de be.|Completa “I ___ ride on Sundays” para decir que nunca vas en bici.~never~Never indica frecuencia cero.
+practice|Coloca often en “We study together” antes del verbo.~We often study together~Often suele preceder a study.|Coloca sometimes al comienzo de “I cook after class”.~Sometimes I cook after class~Sometimes admite posición inicial.|Corrige “They don’t never walk to school”. Usa never.~They never walk to school~Never ya expresa la negación.
+assessment|Coloca always en “She is on time”.~She is always on time~Con be, el adverbio suele ir después.|Coloca usually en “Ben has lunch at noon”.~Ben usually has lunch at noon~Usually precede al verbo léxico.|Pregunta con how often si alguien usa el metro. Usa “you” y “take the metro”.~How often do you take the metro~Do introduce la pregunta sobre un hábito.
+assessmentAlternate|Coloca never en “I work on Fridays”.~I never work on Fridays~Never va antes de work.|Coloca often en “The buses are full”.~The buses are often full~Often sigue a are.
+transfer|Redacta “a veces vamos al parque” usando “we go to the park” y sometimes.~We sometimes go to the park/Sometimes we go to the park/We go to the park sometimes~Sometimes admite las tres posiciones aquí.|Expresa que Kai siempre llega temprano usando “Kai arrives early” y always.~Kai always arrives early~Always suele preceder a arrives.
+transferAlternate|Expresa que las tiendas normalmente están abiertas. Usa “the shops are open” y usually.~The shops are usually open~Usually va después de are.|Pregunta la frecuencia con la que Ana trabaja desde casa. Usa “how often” y “work from home”.~How often does Ana work from home~Does marca concordancia y work queda en la base.
+review|Completa “I ___ forget my badge” para indicar que nunca lo olvidas.~never~Never indica que el hecho no ocurre.|Coloca always en “We are ready at six”.~We are always ready at six~Always va después de are.
+reviewAlternate|Coloca often en “Raj reads on the train”.~Raj often reads on the train~Often precede al verbo léxico.|Expresa que solo a veces hay retraso con “sometimes” antes de la frase “the bus is late”.~Sometimes the bus is late~Sometimes admite posición inicial.
+repair|Corrige el orden “I arrive always before noon”.~I always arrive before noon~Always va normalmente antes de arrive.
+retryAssessment|Coloca usually en “She leaves at five”.~She usually leaves at five~Usually va antes de leaves.|Completa “The lights are ___ on at night” para indicar que nunca se encienden.~never~Never expresa frecuencia cero y sigue a are.
+retryTransfer|Redacta que el tren normalmente está lleno. Usa usually y “the train is full”.~The train is usually full~Usually sigue a is.|Pregunta “¿Con qué frecuencia abre temprano el museo?” con “the museum” y “open early”.~How often does the museum open early~Hace falta does antes del sujeto singular.
+sufficiency|Coloca often en “We clean the hall”.~We often clean the hall~Often precede al verbo léxico.|Coloca never en “The office is busy on Mondays”.~The office is never busy on Mondays~Never sigue a be.`
+  });
+
+  present.chapters.push({ title: 'Del horario al intercambio', sections: [
+    section('Pregunta por el dato que falta', 'Usa When para pedir la hora o el día y How often para pedir frecuencia. Responde primero con el dato preguntado. Para horarios expresados con be utiliza is o are sin do.',
+      ['When does the gallery close?', 'How often do you work the early shift?', 'Is the gallery open on Sundays?',
+        'The gallery opens at ten.', 'Does Jo take the bus on Mondays?', 'The front desk doesn’t close at noon.'])
+  ] });
+  present.banks.practice.push(
+    { ...choice('choice', 'El centro anuncia “Lessons start at six on Thursdays”. ¿Qué comunica el presente simple?',
+      ['Un horario vigente', 'Lo que pasa en este preciso instante', 'Una actividad que terminó'], 0,
+      'On Thursdays señala un horario que se repite.'), id: 'en-alpha-present-simple-schedule-meaning' },
+    { ...gap(['Completa la respuesta corta a “Does Mina volunteer on Mondays?”: Yes, ___.',
+      'she does', 'La respuesta breve mantiene el auxiliar does.']), id: 'en-alpha-present-simple-short-reply' },
+    { ...gap(['La clase empieza ahora mismo en la sala. Para una rutina distinta completa: “The club ___ at seven every Friday” con meet.',
+      'meets', 'Every Friday señala repetición y the club funciona como sujeto singular.']), id: 'en-alpha-present-simple-routine-meet' }
+  );
+  present.banks.assessmentAlternate.push({
+    ...gap(['Reformula como negativa “The office sends notices on Saturdays”.',
+      ['The office doesn’t send notices on Saturdays', 'The office does not send notices on Saturdays'],
+      'Does not marca singular y el verbo send queda en la base.']),
+    id: 'en-alpha-present-simple-notice-negative'
+  });
+  return [present, perfect, argument, ...foundation, possessives, possession, frequency];
 })();

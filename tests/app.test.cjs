@@ -169,7 +169,7 @@ test('flujos locales, cuenta, plan, temario y piloto', async () => {
 
   click({go:'learning'});
   assert.match(html(), /Recomendaciones de hoy/);
-  assert.equal((html().match(/Piloto en revisión/g) ?? []).length, 18);
+  assert.equal((html().match(/Piloto en revisión/g) ?? []).length, 21);
   const pilot = 'en-a11-town-services';
   const step = (phase, answers) => {
     click({learningUnit:pilot, learningPhase:phase});

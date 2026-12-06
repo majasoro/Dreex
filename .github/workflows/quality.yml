@@ -11,14 +11,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Pruebas y validación del grafo
+      - id: node_checks
+        name: Pruebas y validación del grafo
         run: |
           set -o pipefail
           mkdir -p reports
           node scripts/build-knowledge-graph.mjs
           git diff --exit-code -- docs/knowledge-graph-alpha.json
           node --test --test-reporter=tap | tee reports/node.tap
-      - name: Navegación, teclado y diseño móvil
+      - id: browser_checks
+        name: Navegación, teclado y diseño móvil
         if: ${{ !cancelled() }}
         run: |
           set -o pipefail
@@ -26,6 +28,14 @@ jobs:
           export DREEX_BROWSER="$(command -v google-chrome)"
           test -x "$DREEX_BROWSER"
           node qa/browser.mjs 2>&1 | tee reports/browser.log
+      - name: Informe de producción académica
+        if: ${{ !cancelled() }}
+        env:
+          DREEX_NODE_OUTCOME: ${{ steps.node_checks.outcome }}
+          DREEX_BROWSER_OUTCOME: ${{ steps.browser_checks.outcome }}
+        run: |
+          mkdir -p reports
+          node scripts/academic-report.mjs reports > reports/academic-production.json
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

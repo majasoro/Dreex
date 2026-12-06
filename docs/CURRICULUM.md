@@ -25,6 +25,16 @@ Present Simple, Present Perfect vs. Past Simple y Argumentation, Concession and 
 
 ## Trazabilidad Alpha 0.6
 
-El [plan curricular](curriculum-plan.tsv) reserva 200 unidades. Cada fila indica título, nodo principal y objetivo observable. Una cuarta columna opcional enumera nodos secundarios mediante comas. La auditoría registra 195 nodos principales distintos, 12 nodos secundarios distintos (dos solo secundarios) y 147 nodos aún sin vínculo. Los vínculos miden cobertura planificada y no acreditan dominio.
+El [plan curricular](curriculum-plan.tsv) reserva 200 unidades. Cada fila indica título, nodo principal y objetivo observable. Una cuarta columna opcional enumera nodos secundarios mediante comas. La auditoría registra 195 nodos principales distintos, 18 nodos secundarios distintos (seis solo secundarios) y 143 nodos aún sin vínculo. Los vínculos miden cobertura planificada y no acreditan dominio.
 
 Las terminaciones -ed mantienen su identificador histórico y se exploran con apoyo en A1.2, después de los verbos regulares. En A2 se refuerza la discriminación de /t/, /d/ e /ɪd/ y la producción independiente. [Guía de British Council](https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar/past-simple-regular-verbs)
+
+## Producción A1.1
+
+Las plazas 1 a 5 alcanzaron los mínimos de ejemplos, práctica y evaluación en Review. Las plazas 6 a 10 ya tienen contenidos en el catálogo. Present Simple y Servicios del barrio conservan sus IDs y revisiones. La unidad piloto de cafetería queda vinculada a la plaza 19, Un menú sencillo, por su práctica de peticiones y lectura de un menú.
+
+Los vínculos nuevos se justifican por el contenido. Mi familia usa vocabulario de parentesco y los referentes de pronombres. El posesivo con apóstrofo usa número y la pronunciación de las terminaciones. La unidad de frecuencia retoma el presente habitual y el orden de palabras. Acordar una cita exige encontrar una hora y un día en el mensaje. El uso de have en pedidos enlaza el menú con sus colocaciones. En artículos, reconocer el primer sonido ayuda a elegir a o an.
+
+La evaluación acumulativa queda pendiente. Su diseño deberá combinar comprensión de avisos y mensajes breves, verificación de datos, un intercambio oral y una nota escrita con rúbricas separadas. La producción se abrirá cuando estén revisadas las veinte unidades y haya consignas independientes de los bancos de las lecciones.
+
+Genera la auditoría con `node scripts/academic-report.mjs`. GitHub Actions adjunta `academic-production.json` con los resultados de la ejecución. El informe se limita al catálogo en Git. Los cambios editoriales guardados en instancias locales de Studio se consultan en cada instancia.

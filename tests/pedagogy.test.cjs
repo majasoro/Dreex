@@ -14,7 +14,7 @@ function setup() {
 
 test('el catálogo exige bancos distintos, un grafo válido y controles de publicación', () => {
   const { catalog, validation } = setup();
-  assert.equal(catalog.units.length, 18);
+  assert.equal(catalog.units.length, 21);
   assert.equal(new Set(catalog.units.map(unit => unit.level)).size, 8);
   assert.equal(validation.validate(catalog).length, 0);
   const edited = structuredClone(catalog);
@@ -328,8 +328,28 @@ test('las primeras cinco unidades A1.1 enlazan el plan y separan los bancos por 
     assert.equal(unit.stimuli.practice.audioKind, 'synthetic');
     assert.ok(unit.banks.practice.some(item => item.type === 'listening'));
     assert.ok(unit.banks.practice.some(item => item.type === 'reading'));
-    assert.ok(unit.banks.assessment.length >= unit.evidenceMinimum);
+    assert.equal(unit.banks.practice.length, 20);
+    assert.equal(unit.banks.assessment.length + unit.banks.assessmentAlternate.length, 10);
+    assert.equal(new Set(unit.chapters.flatMap(chapter => chapter.sections.flatMap(section => section.examples))).size, 15);
+    assert.ok(unit.banks.repair.length >= 2);
+    assert.ok(unit.banks.reviewAlternate.length >= 3);
     assert.equal(unit.banks.production[0].type, 'speaking');
     assert.equal(unit.banks.productionWriting[0].type, 'writing');
   }
+});
+
+test('el segundo lote tiene un solo representante por plaza y conserva las revisiones existentes', async () => {
+  const { readPlan } = await import('../scripts/curriculum-plan.mjs');
+  const { catalog } = setup();
+  for (const row of readPlan().slice(5, 10)) {
+    const matches = catalog.units.filter(unit => unit.level === row.level && unit.curriculumId === row.primary);
+    assert.equal(matches.length, 1, row.title);
+    assert.equal(matches[0].editorial, 'Review');
+  }
+  const present = catalog.units.find(unit => unit.id === 'en-alpha-present-simple');
+  const services = catalog.units.find(unit => unit.id === 'en-a11-town-services');
+  assert.equal(present.revision, 1);
+  assert.equal(services.revision, 1);
+  assert.equal(services.banks.production[0].id, 'present-guide');
+  assert.equal(services.banks.productionWriting[0].type, 'writing');
 });

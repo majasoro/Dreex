@@ -89,6 +89,12 @@ link('grammar.demonstratives', ['grammar.singular-and-plural-nouns'],
   'This y that contrastan con these y those según el número del referente.');
 link('grammar.yes-no-questions', ['grammar.verb-to-be'],
   'La primera forma practicada confirma datos personales mediante la inversión de be.');
+link('grammar.possessive-adjectives', ['grammar.subject-pronouns'],
+  'Identificar quién habla y a quién se refiere permite elegir my, your, his, her, our o their.');
+link('grammar.possessive-s', ['grammar.singular-and-plural-nouns'],
+  'El número y la forma del poseedor determinan la posición del apóstrofo.');
+link('grammar.adverbs-of-frequency', ['grammar.present-simple'],
+  'La comparación de hábitos requiere reconocer el verbo léxico en presente y su posición.');
 const pastEndings = nodes.get('pronunciation.terminaciones-ed-t-d-d');
 pastEndings.descriptor = 'Distingue y produce tres terminaciones -ed en verbos regulares conocidos.';
 pastEndings.levelBasis = 'Introducción guiada en A1.2. Discriminación y producción independiente consolidadas en A2.';

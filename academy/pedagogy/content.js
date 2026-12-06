@@ -23,7 +23,7 @@ const pedagogyLibrary = (() => {
       ...metadata, id: 'en-a11-town-services', knowledgeId: 'en.existence.present', level: 'A1.1', difficulty: 1,
       title: 'Encuentra servicios cerca de ti',
       objective: 'Describe qué servicios hay cerca e indica su ubicación con frases sencillas.',
-      theory: 'There is introduce un elemento singular o una cantidad no contable. There are introduce elementos plurales. En preguntas, be precede a there. Para ubicar un servicio usa next to, opposite o near; aquí there introduce existencia y no indica por sí solo un lugar.',
+      theory: 'There is introduce un elemento singular o una cantidad no contable. There are introduce elementos plurales. En preguntas, be precede a there. Para ubicar un servicio usa next to, opposite o near; aquí there introduce existencia y no indica por sí solo un lugar. Usa There isn’t a lift para negar un singular y There aren’t any lockers para negar el plural. En una pregunta, Is there a lift? pide confirmar un servicio, mientras que Where is the lift? pregunta por el lugar de un servicio que ya supones que existe. Responde Yes, there is o No, there isn’t sin repetir el sustantivo.',
       structure: 'There is + singular. There are + plural. Is there…? / Are there…?',
       example: 'There is a bus stop outside the library, and there are two bike racks near the door.',
       commonError: '“There have two shops.” En esta construcción de existencia usa are con two shops.',
@@ -360,6 +360,12 @@ const pedagogyLibrary = (() => {
       'A water fountain es singular.', 'Usa there is con un sustantivo singular.'));
     unit.minutes = { ...unit.minutes, production: 12, repair: 5, retryAssessment: 5, retryTransfer: 5, sufficiency: 4 };
   }
+  const townServices = units[0];
+  townServices.banks.productionWriting = [production('present-service-directory', 'writing',
+    'Escribe una ficha para un visitante. Indica qué hay cerca de la entrada, qué falta y pregunta si hay otro servicio en la planta de arriba.',
+    ['Menciona un servicio y ubícalo.', 'Describe una ausencia con la concordancia adecuada.', 'Formula una pregunta completa que el visitante pueda responder.'])];
+  townServices.minutes = { ...townServices.minutes, productionWriting: 10 };
+
   const skills = ['linguistic', 'linguistic', 'reception', 'interaction', 'mediation', 'interaction', 'interaction', 'writing', 'mediation', 'interaction'];
   const graph = units.map((unit, index) => ({
     id: unit.knowledgeId, language: 'en', level: unit.level,
@@ -382,6 +388,7 @@ const pedagogyLibrary = (() => {
     });
   }
   const legacyCurriculum = {
+    'en-cafe-orders':'vocabulary.food-and-drinks',
     'en-a11-town-services':'grammar.there-is-there-are',
     'en-a12-market-report':'grammar.avi-739f0400c3f2',
     'en-a21-travel-interruption':'grammar.narrative-tenses',
