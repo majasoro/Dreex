@@ -1,12 +1,11 @@
+import catalogSources from '../academy/catalog-sources.cjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { coverage, readPlan } from './curriculum-plan.mjs';
 
 const source = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
-const context = ['exercises', 'engine', 'alpha-content', 'content', 'validation']
-  .map(name => source('academy/pedagogy/' + name + '.js')).join('\n');
-const { library, errors } = runInNewContext(context + '\n({library: pedagogyLibrary, errors: pedagogyValidation.validate(pedagogyLibrary)})');
+const { library, errors } = runInNewContext(catalogSources.catalogSource() + '\n({library: pedagogyLibrary, errors: pedagogyValidation.validate(pedagogyLibrary)})');
 const graph = JSON.parse(source('docs/knowledge-graph-alpha.json'));
 const plan = readPlan();
 const links = coverage(plan, graph);

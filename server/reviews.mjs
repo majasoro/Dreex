@@ -1,11 +1,10 @@
+import catalogSources from '../academy/catalog-sources.cjs';
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { dataDirectory, token } from './accounts.mjs';
 
-const catalog = runInNewContext(
-  ['alpha-content', 'content'].map(name => readFileSync(new URL('../academy/pedagogy/' + name + '.js', import.meta.url), 'utf8')).join('\n') + '\npedagogyLibrary'
-);
+const catalog = runInNewContext(catalogSources.catalogSource() + '\npedagogyLibrary');
 const ratingValues = ['logrado', 'parcial', 'por-revisar'];
 const error = (status, message) => Object.assign(new Error(message), { status });
 export const maxAudioBytes = 1024 * 1024;

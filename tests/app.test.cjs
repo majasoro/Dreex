@@ -31,8 +31,7 @@ const sandbox = vm.createContext({
   document: { getElementById: element, body: element('body'), addEventListener: (name, callback) => events[name] = callback },
   window: { scrollTo() {}, scrollY: 0 }
 });
-const scripts = ['course-data.js', 'lessons.js', 'local-accounts.js', 'study-plan.js', 'academy/catalog.js', 'academy/assessment.js', ...['exercises', 'engine', 'alpha-content', 'content', 'validation', 'storage', 'view'].map(name => 'academy/pedagogy/' + name + '.js'), 'app.js'];
-assert.deepEqual([...fs.readFileSync('index.html','utf8').matchAll(/<script src="\.\/(.*?)" defer>/g)].map(m => m[1]), scripts);
+const { indexScripts: scripts } = require('../academy/catalog-sources.cjs');
 for (const file of scripts) vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox);
 const html = () => element('app').innerHTML;
 const click = (dataset = {}, id) => events.click({target: {closest: () => ({dataset, id})}});

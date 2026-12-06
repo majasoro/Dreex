@@ -50,3 +50,9 @@ Studio registra autor, revisor independiente, evidencia de cada control y versio
 La vista combina las publicaciones del servidor con el catálogo histórico y el grafo curricular. La política de dominio se aplica por fase y habilidad y sigue leyendo eventos existentes. Las nuevas reevaluaciones reutilizan el banco alternativo con su intervalo, conservando los reactivos e identificadores de la evidencia previa.
 
 En localhost el servidor escucha en loopback. En Codespaces escucha en el contenedor y acepta el origen HTTPS predefinido. `server/origin.mjs` limita el host y los encabezados de reenvío al Codespace exacto en el puerto 8000. El origen se comprueba en escrituras, las cookies HTTPS llevan `Secure` y se mantienen `HttpOnly` y `SameSite=Strict`. La prueba de proxy local no equivale a un despliegue real.
+
+## Módulos académicos
+
+Los módulos nuevos viven en `academy/content/<idioma>/<nivel>/<subnivel>/<unidad>.js`. Cada archivo registra una unidad y agrupa sus capítulos, estímulos, bancos y rúbricas. Las funciones compartidas en `academy/pedagogy/alpha-content.js` conservan el contrato de autoría y el esquema que consumen el motor y Studio.
+
+El orden de carga se declara en `index.html`. `academy/catalog-sources.cjs` usa ese mismo manifiesto para el servidor, el generador del grafo, los informes y las pruebas. Node sirve exclusivamente las rutas de unidades declaradas. Las publicaciones y los datos personales se gestionan en los almacenes existentes.

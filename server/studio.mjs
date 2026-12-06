@@ -1,13 +1,12 @@
+import catalogSources from '../academy/catalog-sources.cjs';
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { dataDirectory, token } from './accounts.mjs';
 import { audioValue } from './reviews.mjs';
 
-const names = ['exercises', 'engine', 'alpha-content', 'content', 'validation'];
 const { library, validation } = runInNewContext(
-  names.map(name => readFileSync(new URL('../academy/pedagogy/' + name + '.js', import.meta.url), 'utf8')).join('\n') +
-  '\n({library: pedagogyLibrary, validation: pedagogyValidation})'
+  catalogSources.catalogSource() + '\n({library: pedagogyLibrary, validation: pedagogyValidation})'
 );
 const curriculumIds = new Set(JSON.parse(
   readFileSync(new URL('../docs/knowledge-graph-alpha.json', import.meta.url), 'utf8')

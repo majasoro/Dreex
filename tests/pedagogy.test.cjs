@@ -5,8 +5,8 @@ const vm = require('node:vm');
 
 function setup() {
   const context = vm.createContext({});
-  for (const file of ['exercises', 'engine', 'alpha-content', 'content', 'validation', 'storage']) {
-    const path = 'academy/pedagogy/' + file + '.js';
+  const { sourcePaths } = require('../academy/catalog-sources.cjs');
+  for (const path of [...sourcePaths, 'academy/pedagogy/storage.js']) {
     vm.runInContext(fs.readFileSync(path, 'utf8'), context, { filename: path });
   }
   return vm.runInContext('({engine: pedagogyEngine, catalog: pedagogyLibrary, validation: pedagogyValidation, exercises: pedagogyExercises, storage: pedagogyStorage})', context);

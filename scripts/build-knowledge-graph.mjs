@@ -1,3 +1,4 @@
+import catalogSources from '../academy/catalog-sources.cjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
@@ -107,9 +108,7 @@ for (const node of nodes.values()) {
   if (!topicGroups.has(key)) topicGroups.set(key, []);
   topicGroups.get(key).push(node.id);
 }
-const content = ['alpha-content','content'].map(name =>
-  readFileSync(new URL('../academy/pedagogy/' + name + '.js', import.meta.url), 'utf8')).join('\n');
-const library = runInNewContext(content + '\npedagogyLibrary');
+const library = runInNewContext(catalogSources.catalogSource() + '\npedagogyLibrary');
 for (const unit of library.units) {
   if (!unit.curriculumId) continue;
   const node = nodes.get(unit.curriculumId);

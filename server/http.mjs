@@ -1,3 +1,4 @@
+import catalogSources from '../academy/catalog-sources.cjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
@@ -9,6 +10,7 @@ import { reviewStore } from './reviews.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const allowedFiles = /^(?:index\.html|admin\.html|admin\.js|studio\.html|studio\.js|docs\/knowledge-graph-alpha\.json|styles\.css|app\.js|local-accounts\.js|course-data\.js|lessons\.js|study-plan\.js|assets\/library\.jpg|legacy\/index\.html|academy\/(?:pedagogy\/)?[a-z-]+\.js)$/;
+const allowedUnits = new Set(catalogSources.unitScripts);
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.json': 'application/json; charset=utf-8' };
 const cookie = (value, age, secure) => `dreex_session=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}${secure ? '; Secure' : ''}`;
 const lifetime = 8 * 60 * 60;
@@ -250,7 +252,7 @@ export function createDreexServer({ directory, publicOrigin = codespaceOrigin() 
             return;
           }
         }
-        if (!['GET', 'HEAD'].includes(request.method) || !allowedFiles.test(path)) throw fail(404, 'Archivo no disponible.');
+        if (!['GET', 'HEAD'].includes(request.method) || !(allowedFiles.test(path) || allowedUnits.has(path))) throw fail(404, 'Archivo no disponible.');
         let content = await readFile(resolve(root, path));
         if (path === 'index.html') {
           content = content.toString('utf8').replace('<head>', '<head><meta name="dreex-auth" content="server">');

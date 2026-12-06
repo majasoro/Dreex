@@ -11,3 +11,4 @@
 - studio valida con una cuenta revisora distinta del autor. solo una cuenta administradora puede publicar la versión validada sin alterar su contenido. una publicación nueva cambia la revisión académica y conserva sus versiones anteriores.
 - no confundas los hitos de una ruta histórica con el dominio por habilidad. documenta mínimos, riesgo de olvido y el origen de la evidencia.
 - prueba studio, catálogo, reentregas y autorización con datos de prueba. distingue la simulación del proxy de una comprobación en un codespace real.
+- registra cada unidad nueva en index.html y mantenla en su ruta de idioma, nivel y subnivel. conserva las claves de evidencia al mover unidades entre archivos.
