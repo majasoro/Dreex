@@ -130,6 +130,11 @@ test('administra usuarios por correo y aplica autorización, suspensión, reacti
   const downloaded = await call('/api/learning/audio/' + oralId, { session:admin });
   assert.equal(downloaded.headers.get('content-type'), 'audio/wav');
   assert.deepEqual(Buffer.from(await downloaded.arrayBuffer()), wav);
+  const servicesOral = await send({ unit:'en-a11-town-services', revision:1, item:'present-service-voice',
+    audio:{type:'audio/wav',data:wav.toString('base64')} });
+  assert.equal(servicesOral.status, 200);
+  assert.equal((await call('/api/learning/audio/' + (await servicesOral.json()).id)).status, 401);
+
   const studioUpload = await call('/api/admin/studio/audio', { method:'POST', session:admin,
     body:{type:'audio/wav',data:wav.toString('base64')} });
   assert.equal(studioUpload.status,200);

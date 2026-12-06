@@ -28,3 +28,5 @@ La autenticación y los límites están diseñados para el servidor local. El in
 Las pruebas cubren las transiciones con roles separados, el rechazo de publicar contenido cambiado o incompleto, el acceso privado al audio, la selección de revisión publicada, la consulta de evidencias anteriores y el rechazo de orígenes ajenos. La suite de navegador usa perfiles y cuentas desechables para verificar el catálogo publicado y productionWriting.
 
 Se valida el proxy de Codespaces por simulación HTTP, incluidos origen exacto, cabeceras de reenvío y atributo Secure. No se inició un Codespace real. Las unidades existentes no se publicaron ni se declararon validadas académicamente.
+
+El workflow comprueba el manifiesto y genera los informes de producción en dos formatos. Sus conteos distinguen reactivos independientes y otros bancos. Los defectos estructurales se reportan incluso si impiden cerrar el lote.

@@ -119,7 +119,7 @@ export function studioStore(directory = dataDirectory) {
         problems.push('El identificador interno de conocimiento corresponde a otra unidad.');
       }
       if (!unit.chapters?.length || !publishBanks.every(bank => unit.banks?.[bank]?.length >= 2) ||
-          !unit.banks?.production?.some(item => item.type === 'speaking') ||
+          ![...(unit.banks?.production ?? []), ...(unit.banks?.productionSpeaking ?? [])].some(item => item.type === 'speaking') ||
           !unit.banks?.productionWriting?.some(item => item.type === 'writing') ||
           !unit.audioAsset || !audio(unit.audioAsset) || unit.audioKind !== 'recorded') {
         problems.push('La publicación requiere capítulos, dos reactivos por banco, rúbricas oral y escrita y un audio grabado de Studio.');

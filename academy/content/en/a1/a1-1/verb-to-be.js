@@ -1,6 +1,6 @@
 // unidad original de dreex.
 (() => {
-  const { introductory, expand } = pedagogyAuthoring;
+  const { introductory, expand, choice, addAssessmentContext } = pedagogyAuthoring;
   const unit = introductory({
       slug: 'student-profile', target: 'verb-to-be', title: 'Mi ficha de estudiante',
       objective: 'Completa y lee una ficha con nombre y procedencia, y corrige un dato.',
@@ -66,5 +66,10 @@ La nota te sitúa en el grupo incorrecto. Niega “I am in the evening group”.
       'Negación sin contraer: “I ___ on the list” con dos palabras.~am not~Am va antes de not.',
       'Completa “No, he ___” con una contracción negativa para responder “Is he from Osaka?”~isn’t~He se retoma con is not contraído.'
   ]);
+  addAssessmentContext(unit,
+    "Summer class card: Tom Okafor, 19, from Lagos. Group: Morning B. Mina Park, 18, from Busan. Group: Morning A.",
+    "Hello, I am Valeria Cruz. I am not from Lima. I am from Arequipa. My class is Afternoon C.",
+    [choice("reading", "¿Quién está en el turno Morning A?", ["Tom Okafor", "Mina Park", "Valeria Cruz"], 1, "La ficha de Mina indica Morning A."),
+      choice("listening", "¿Cuál es la ciudad de Valeria en su mensaje?", ["Lima", "Busan", "Arequipa"], 2, "Valeria descarta Lima y dice que es de Arequipa.")]);
   alphaContent.push(unit);
 })();

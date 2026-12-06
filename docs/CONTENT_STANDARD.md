@@ -23,3 +23,9 @@ Toda unidad permanece en **Review** hasta comprobar lenguaje, objetivos, accesib
 ## Publicación editorial
 
 Draft y Review son versiones privadas de edición. Validated exige un manuscrito Review de otro autor y evidencia registrada en los cuatro controles. Published exige ese mismo manuscrito validado, una revisión académica nueva, bancos suficientes, capítulos, rúbricas de Speaking y Writing, una grabación de lección y una grabación independiente cuando la evaluación tiene escucha. Antes de publicar se valida el vínculo curricular. Las tres unidades de referencia incluidas siguen en Review.
+
+## Autoría modular y léxico inicial
+
+Registra las unidades en el manifiesto de `index.html` y agrupa los bancos por función en el archivo de cada unidad. Las ampliaciones conservan los IDs de los reactivos existentes. Usa muestras diferenciadas para práctica y evaluación.
+
+La colección opcional `lexicon` describe cada sentido, pronunciación, ejemplos, combinaciones, registro y referencias. Las tarjetas permiten estudiar en ambas direcciones. Distingue el reconocimiento en el diagnóstico de la recuperación en los repasos y admite variantes regionales justificadas.

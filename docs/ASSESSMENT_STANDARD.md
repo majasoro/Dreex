@@ -25,3 +25,5 @@ La política separa los mínimos por fase de los de habilidad. Evaluación, tran
 El máximo histórico, la evidencia reciente y el riesgo de olvido se muestran por separado. La reevaluación usa un banco alternativo transcurrido el intervalo y respeta los prerrequisitos disponibles. El audio con transcripción consultada cuenta como lectura, y los reactivos gramaticales no acreditan habilidades productivas.
 
 Cada reentrega conserva el vínculo a la entrega anterior, su rúbrica, fechas y valoración. La recomendación identifica la tarea oral o escrita que debe corregirse. Se mantiene pendiente hasta la revisión humana. Los resultados internos no son certificación.
+
+La comprensión auditiva exige reproducción completada. Las respuestas tras consultar la transcripción pueden contar como lectura. En vocabulario, los reactivos de selección aportan evidencia de reconocimiento. La acreditación independiente exige recuperación activa, además de los mínimos existentes de evidencia.

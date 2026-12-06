@@ -207,6 +207,7 @@ test('la suficiencia falta cuando no existe una unidad y la producción abierta 
   profile = engine.record(catalog, profile, unit, {phase:'intro',day});
   profile = engine.record(catalog, profile, unit, {phase:'assessment',day,
     answers:{'present-question':'Is there a station nearby','present-two':'There are'}});
+  unit.banks.transfer[0].dimension = 'Listening';
   profile = engine.record(catalog, profile, unit, {phase:'transfer',day,audio:'transcript',answers:{'present-message':'0'}});
   assert.equal(engine.competencies(profile,unit,day).Listening.attempts,0);
   assert.equal(engine.competencies(profile,unit,day).Reading.attempts,1);
@@ -329,7 +330,11 @@ test('las primeras cinco unidades A1.1 enlazan el plan y separan los bancos por 
     assert.ok(unit.banks.practice.some(item => item.type === 'listening'));
     assert.ok(unit.banks.practice.some(item => item.type === 'reading'));
     assert.equal(unit.banks.practice.length, 20);
-    assert.equal(unit.banks.assessment.length + unit.banks.assessmentAlternate.length, 10);
+    assert.equal(unit.banks.assessment.length + unit.banks.assessmentAlternate.length, 12);
+    for (const skill of ['reading', 'listening']) {
+      assert.notEqual(unit.stimuli.assessment[skill], unit.stimuli.practice[skill]);
+      assert.ok(unit.banks.assessment.some(item => item.type === skill));
+    }
     assert.equal(new Set(unit.chapters.flatMap(chapter => chapter.sections.flatMap(section => section.examples))).size, 15);
     assert.ok(unit.banks.repair.length >= 2);
     assert.ok(unit.banks.reviewAlternate.length >= 3);
@@ -345,6 +350,12 @@ test('el segundo lote tiene un solo representante por plaza y conserva las revis
     const matches = catalog.units.filter(unit => unit.level === row.level && unit.curriculumId === row.primary);
     assert.equal(matches.length, 1, row.title);
     assert.equal(matches[0].editorial, 'Review');
+    if (row.primary !== 'grammar.there-is-there-are') {
+      const unit = matches[0];
+      assert.equal(unit.banks.practice.length, 20);
+      assert.equal(unit.banks.assessment.length + unit.banks.assessmentAlternate.length, 10);
+      assert.notEqual(unit.stimuli.assessment.listening, unit.stimuli.practice?.listening ?? unit.listening);
+    }
   }
   const present = catalog.units.find(unit => unit.id === 'en-alpha-present-simple');
   const services = catalog.units.find(unit => unit.id === 'en-a11-town-services');
@@ -352,4 +363,17 @@ test('el segundo lote tiene un solo representante por plaza y conserva las revis
   assert.equal(services.revision, 1);
   assert.equal(services.banks.production[0].id, 'present-guide');
   assert.equal(services.banks.productionWriting[0].type, 'writing');
+  assert.equal(services.banks.productionSpeaking[0].type, 'speaking');
+});
+
+test('la separación de estímulos y las referencias de léxico se validan', () => {
+  const { catalog, validation } = setup();
+  const copy = structuredClone(catalog);
+  const unit = copy.units.find(item => item.id === 'en-a11-classroom-objects');
+  unit.stimuli.assessment.reading = unit.stimuli.practice.reading;
+  unit.lexicon[0].references = ['desconocida'];
+  assert.match(validation.validate(copy).join('\n'), /estímulo compartido/);
+  assert.match(validation.validate(copy).join('\n'), /léxico inválido/);
+  assert.ok(unit.banks.diagnostic.some(item => item.dimension === 'Vocabulary' && item.type === 'choice'));
+  assert.ok(unit.banks.review.some(item => item.dimension === 'Vocabulary' && item.type === 'translation'));
 });

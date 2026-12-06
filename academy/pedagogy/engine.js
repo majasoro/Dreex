@@ -8,8 +8,8 @@ const pedagogyEngine = (() => {
   const policy = Object.freeze({ recognition:0.75, mastery:0.8, intervals:Object.freeze([2, 7, 21, 45]),
     retryDays:1, reuseDays:2, legacyPathMinimum:1, difficultyCompression:0.15, skills:skillPolicy,
     minima:Object.freeze({ assessment:2, transfer:2, review:2, sufficiency:2, reassessment:2 }) });
-  const productionPhases = ['production', 'productionWriting'];
-  const banks = ['diagnostic', 'practice', 'assessment', 'assessmentAlternate', 'transfer', 'transferAlternate', 'review', 'reviewAlternate', 'production', 'productionWriting', 'repair', 'retryAssessment', 'retryTransfer', 'sufficiency'];
+  const productionPhases = ['production', 'productionWriting', 'productionSpeaking'];
+  const banks = ['diagnostic', 'practice', 'assessment', 'assessmentAlternate', 'transfer', 'transferAlternate', 'review', 'reviewAlternate', ...productionPhases, 'repair', 'retryAssessment', 'retryTransfer', 'sufficiency'];
   const states = ['Not assessed', 'Introduced', 'Recognised', 'Practised', 'Independent', 'Applied', 'Retained'];
   const assessments = ['assessment', 'assessmentAlternate', 'retryAssessment', 'reassessment'];
   const transfers = ['transfer', 'transferAlternate', 'retryTransfer'];
@@ -221,10 +221,10 @@ const pedagogyEngine = (() => {
   }
 
   function dimensionFor(item, audio) {
-    if (item.dimension) return item.dimension;
     if (['listening', 'dictation'].includes(item.type)) {
       return audio === 'heard' ? 'Listening' : audio === 'transcript' ? 'Reading' : null;
     }
+    if (item.dimension) return item.dimension;
     if (item.type === 'reading') return 'Reading';
     if (item.type === 'word-formation') return 'Vocabulary';
     if (item.type === 'speaking') return 'Speaking';
@@ -270,7 +270,7 @@ const pedagogyEngine = (() => {
       const rows = event.results.flatMap(row => {
         const item = unit.banks[bankFor(event.phase)]?.find(candidate => candidate.id === row.itemId);
         const dimension = item && (row.dimension ?? dimensionFor(item));
-        return result[dimension] ? [{ row, dimension }] : [];
+        return result[dimension] ? [{ row, dimension, item }] : [];
       });
       for (const { row, dimension } of rows) {
         const entry = result[dimension];
@@ -286,12 +286,16 @@ const pedagogyEngine = (() => {
           entry.state = spaced && proof.independent.size >= skillMinimum(dimension, settings, 'independent') ? 'Independent' : 'Practised';
         }
       }
-      for (const { row, dimension } of rows) {
+      for (const { row, dimension, item } of rows) {
         if (row.status !== 'correct' || productive.has(dimension) || dimensionsInError.has(dimension)) continue;
         const entry = result[dimension];
         const proof = samples[dimension];
         if (event.phase === 'diagnostic') raise(entry, 'Recognised');
         if (['practice', 'repair'].includes(event.phase)) raise(entry, 'Practised');
+        if (dimension === 'Vocabulary' && !pedagogyExercises.textTypes.has(item.type)) {
+          raise(entry, 'Recognised');
+          continue;
+        }
         if (!pass(event, settings.mastery)) continue;
         if (assessments.includes(event.phase)) {
           if (!pass(event, settings.mastery, minimum(unit, settings, event.phase))) continue;

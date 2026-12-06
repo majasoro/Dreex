@@ -1,6 +1,6 @@
 // unidad original de dreex.
 (() => {
-  const { introductory, expand } = pedagogyAuthoring;
+  const { introductory, expand, choice, addAssessmentContext } = pedagogyAuthoring;
   const unit = introductory({
       slug: 'welcome-group', target: 'subject-pronouns', title: 'Bienvenida al grupo',
       objective: 'Presenta a dos compañeros y retoma sus nombres con pronombres adecuados.',
@@ -67,5 +67,10 @@ Sustituye el sujeto de “My sister and I share a room” por un pronombre. Escr
       'Completa la corrección de un aviso: “___ am your new tutor”. La frase la dice el tutor.~I~Am concuerda con el hablante en primera persona.',
       'Hablas directamente a Sara y Leo. Completa “___ can sign here”.~You~You se dirige a ambos.'
   ]);
+  addAssessmentContext(unit,
+    "At the volunteer desk: I am Mai. This is Nico. He opens the main door. Lia and Jo bring the maps. They are at the side gate.",
+    "Hi, I’m Celia. Ben and I are in Team Pine. We wait by the lifts. Ana is in Team Oak.",
+    [choice("reading", "¿Quién abre la puerta principal del recinto?", ["Mai", "Nico", "Lia"], 1, "He retoma a Nico, que abre la puerta principal."),
+      choice("listening", "En el mensaje de Celia, ¿dónde espera el equipo Pine?", ["Junto a los ascensores", "En la puerta secundaria", "En la entrada principal"], 0, "We incluye a Celia y Ben. El mensaje dice by the lifts.")]);
   alphaContent.push(unit);
 })();

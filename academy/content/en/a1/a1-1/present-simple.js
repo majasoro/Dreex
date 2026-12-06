@@ -1,6 +1,6 @@
 // unidad original de dreex.
 (() => {
-  const { create, gap, choice, section, task, varied, addAssessmentContext } = pedagogyAuthoring;
+  const { create, gap, choice, section, task, varied, addAssessmentContext, addRows } = pedagogyAuthoring;
   const present = create({
     id:'en-alpha-present-simple', knowledgeId:'en.grammar.present-simple', level:'A1.1', difficulty:1,
     title:'Present Simple · Tu semana en el centro comunitario',
@@ -70,5 +70,21 @@
       'Does not marca singular y el verbo send queda en la base.']),
     id: 'en-alpha-present-simple-notice-negative'
   });
+  addRows(present, 'practice', `
+Corrige la concordancia de “My uncle drive a van every morning”. Escribe la frase completa.~My uncle drives a van every morning~My uncle es tercera persona singular.
+Describe una tarea habitual de Ivy. Completa con fix: “Ivy ___ bikes on Fridays”.~fixes~Fix termina en x y añade -es.
+Lee el horario “The gym shuts at nine”. Escribe una pregunta con when, the gym y shut.~When does the gym shut~Does lleva la concordancia; shut vuelve a su base.
+Usa be para preguntar por el estado del comedor: “___ the dining hall open?”~Is~Be no necesita el auxiliar do.
+Convierte “They deliver parcels on Saturdays” en negativa.~They don’t deliver parcels on Saturdays/They do not deliver parcels on Saturdays~They usa do not y deliver queda en la base.
+Completa la respuesta afirmativa: “Do you clean the room before lunch? Yes, ___”.~I do~El hablante responde en primera persona y retoma el auxiliar.
+Corrige solo el verbo “haves” en “Mina haves a morning shift”.~has~Have toma la forma irregular has.
+Corrige “She doesn’t has a morning shift”. Escribe toda la frase.~She doesn’t have a morning shift/She does not have a morning shift~Does lleva la marca de tercera persona; usa have.
+En un mensaje de tu equipo, completa “We ___ (start) at eight every weekday”.~start~We se combina con la forma base.
+Completa la nota con carry: “Omar ___ two boxes to the shop on Mondays”.~carries~Consonante más y cambia a -ies.
+Transforma “You call the centre on Tuesdays” en pregunta de sí o no.~Do you call the centre on Tuesdays~Do se coloca antes de you.
+Completa la pregunta de una coordinadora: “___ the visitors need a badge?” Usa do.~Do~Visitors es plural.
+Pregunta si Luis suele llegar a las nueve mediante “usually arrive at nine”.~Does Luis usually arrive at nine~Does marca singular y usually antecede al verbo léxico.
+Completa el aviso “The café ___ (serve) lunch on Sundays”.~serves~El nombre del café es singular; serve añade -s.`);
+  present.minutes.practice = 20;
   alphaContent.push(present);
 })();

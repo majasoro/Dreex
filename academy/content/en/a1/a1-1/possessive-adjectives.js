@@ -1,6 +1,6 @@
 // unidad original de dreex.
 (() => {
-  const { introductory } = pedagogyAuthoring;
+  const { introductory, choice, addAssessmentContext, section, addRows, varied } = pedagogyAuthoring;
   const possessives = introductory({
     slug: 'family-possessive-adjectives', target: 'possessive-adjectives', title: 'Mi familia',
     objective: 'Identifica parentescos y selecciona el posesivo según la persona a quien se refiere.',
@@ -33,5 +33,41 @@ retryAssessment|Una familia busca su perro: They are looking for ___ dog.~their~
 retryTransfer|Hugo usa he: Tell Hugo ___ uncle is here.~his~His retoma a Hugo.|Dos alumnos comparten profesor y hablan de él: ___ teacher is new.~Our~Our expresa que ambos hablan de su profesor.
 sufficiency|Mia usa she. ___ brother is in the photo.~Her~Her retoma a Mia.|Pregunta a una familia si esa es su casa: Is that ___ home?~your~Your se dirige a toda la familia.`
   });
+  addAssessmentContext(possessives,
+    "Family meeting: I am Luca. My mother is Bea. My cousins are Gina and Pau. Their father is at work.",
+    "Hello, I’m Teresa. Jo and I are sisters. Our father lives in Morelia. Jo’s son is Leo. Her son is at school.",
+    [choice("reading", "¿Quién está en el trabajo según Luca?", ["El padre de Gina y Pau", "La madre de Luca", "El padre de Teresa"], 0, "Their father retoma a Gina y Pau."),
+      choice("listening", "¿Dónde vive el padre de Teresa y Jo?", ["En Morelia", "En la escuela", "En casa de Luca"], 0, "Our father indica el parentesco común y el mensaje dice Morelia.")]);
+  possessives.chapters.push({ title: 'Sigue al poseedor en un texto breve', sections: [
+    section('Elige un referente claro', 'Si su puede referirse a varias personas, presenta primero al dueño con su nombre. Distingue its, posesivo, de it’s, contracción de it is. En respuestas sin un nombre a continuación, usa un pronombre posesivo como mine; esta unidad practica las formas que acompañan a un nombre.',
+      ['This is my cousin’s photo.', 'I can see your sister in the picture.', 'His daughters are at home.', 'Her son has two cousins.',
+       'The dog sits by its bowl.', 'Our aunt lives upstairs.', 'Their grandfather is in the garden.', 'Is that your grandmother?', 'My parents aren’t at the party.'],
+      [['Persona', 'Posesivo', 'Ejemplo'], ['I', 'my', 'my cousin'], ['you', 'your', 'your parents'],
+       ['he / she / it', 'his / her / its', 'her brother'], ['we / they', 'our / their', 'their home']])
+  ] });
+  addRows(possessives, 'practice', `
+Veo a tu hermana y te hablo a ti: “Is that ___ sister?”~your~Your se refiere al interlocutor.
+Ana usa she y viaja con su padre: “Ana is with ___ father”.~her~El género de father no determina el posesivo.
+Ivo comparte foto contigo y tú describes al abuelo común: “That is ___ grandfather”.~our~Our incluye a quien habla y a Ivo.
+Completa la nota “The dog is next to ___ bowl”. La taza es del perro.~its~Its es posesivo sin apóstrofo.
+Corrige solo “it’s” en “The cat is in it’s bed”.~its~It’s significa it is; el posesivo no se contrae.
+Retoma a tres hermanos: “The boys are waiting for ___ mother”.~their~El dueño gramatical es un grupo.
+Una persona comienza “I am Tere”. Completa su siguiente frase “This is ___ cousin”.~my~My expresa una relación de la hablante.
+Completa para Hugo, que usa he: “Hugo introduces ___ nieces”.~his~His se refiere a Hugo aunque nieces sea plural.
+Completa con el posesivo tras preguntar a dos invitados “Are those ___ parents?”~your~Your sirve para varios interlocutores.
+Identifica el posesivo en “Our sister studies at home”. Escríbelo.~our~Our acompaña al sustantivo sister.
+Corrige “We are visiting we grandparents”. Escribe solo el posesivo.~our~Our, no we, acompaña a grandparents.
+Nuestro hermano llega mañana. Completa “___ brother arrives tomorrow”.~Our~El hablante pertenece al grupo familiar.
+En la foto, Jess usa she y señala dos hermanas. La narradora dice “Those are ___ sisters”.~her~La narradora se refiere a Jess.
+Ari y Kim enseñan el cuarto de su hija: “Here is ___ daughter’s room”.~their~Their representa a Ari y Kim.`);
+  varied(possessives, 'match', 'Relaciona a cada persona con sus palabras en el álbum.',
+    ['my aunt', 'our aunt', 'their aunt'], ['0','1','2'], 'My se refiere a una hablante; our incluye a quien habla y their remite a un grupo ajeno.',
+    ['Nora habla ella sola de su tía', 'Dos hermanos describen a su tía', 'Tú describes a la tía de dos hermanos']);
+  addRows(possessives, 'assessmentAlternate', `
+Escribe la presentación de la madre de Leo, que usa he, como “This is ___ mother”.~his~His se refiere a Leo, con independencia de mother.
+En un aviso de equipo, habla en nombre de tus compañeros: “Please call ___ coach”.~our~Our incluye a quien escribe y a sus compañeros.
+Corrige “The bird is back in it’s cage”. Escribe la frase completa.~The bird is back in its cage~Its expresa posesión. It’s sustituye a it is.`);
+  possessives.minutes.practice = 20;
+  possessives.minutes.assessmentAlternate = 10;
   alphaContent.push(possessives);
 })();

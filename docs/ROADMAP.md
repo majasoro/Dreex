@@ -25,3 +25,7 @@ Esta fase añade cinco unidades en revisión y verifica el ciclo de evidencia co
 Se completa la conexión de Studio, las transiciones editoriales, el catálogo y las revisiones históricas. También se integran la orientación del grafo, la reevaluación, el ciclo de corrección y la configuración privada de Codespaces. La publicación se verifica con datos de prueba.
 
 Queda pendiente la validación académica independiente de las tres unidades, sus grabaciones, la nivelación de los nodos restantes y una prueba de despliegue en un Codespace real. Estos pasos preceden a la producción masiva.
+
+### Continuación de A1.1
+
+El [backlog de producción](PRODUCTION_BACKLOG.md) establece el orden de los siguientes lotes y la evaluación acumulativa. Los [criterios de entrega](RELEASE_CRITERIA.md) separan el cierre interno y la publicación editorial.

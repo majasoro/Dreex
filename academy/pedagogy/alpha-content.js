@@ -59,7 +59,7 @@ const pedagogyAuthoring = (() => {
 
 
   function addAssessmentContext(unit, reading, listening, rows) {
-    unit.stimuli = { assessment: { reading, listening, audioKind: 'synthetic' } };
+    unit.stimuli = { ...unit.stimuli, assessment: { reading, listening, audioKind: 'synthetic' } };
     unit.banks.assessment.push(...rows.map((row, index) => ({ id: unit.id + '-assessment-context-' + (index + 1), ...row })));
     unit.audioKind = 'synthetic';
   }
@@ -88,6 +88,15 @@ const pedagogyAuthoring = (() => {
     unit.minutes.assessment = 10;
   }
 
-  return { create, introductory, expand, gap, choice, section, task, varied, addAssessmentContext };
+  function addRows(unit, bank, rows) {
+    for (const [index, row] of rows.trim().split('\n').entries()) {
+      const [prompt, variants, feedback] = row.split('~');
+      unit.banks[bank].push({
+        ...gap([prompt, variants.split('/'), feedback]), id: unit.id + '-supplement-' + bank.toLowerCase() + '-' + (index + 1)
+      });
+    }
+  }
+
+  return { create, introductory, expand, gap, choice, section, task, varied, addAssessmentContext, addRows };
 })();
 const alphaContent = [];

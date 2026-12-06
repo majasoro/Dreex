@@ -70,3 +70,13 @@ Se ajustaron las pruebas de tamaño del catálogo y del prerrequisito orientativ
 - **Grafo y automatización.** El grafo conserva 344 nodos y 143 siguen sin vínculo planificado. La matriz mantiene sus referencias V1 y AVI. GitHub Actions agrega el informe académico con cobertura, conteos y resultados de pruebas como artefacto. Esta versión del flujo se comprobó con la generación local del informe.
 - **Verificación local.** Las 22 pruebas automatizadas pasaron. Brave comprobó la navegación a posesivos y la práctica ampliada de pronombres junto con los recorridos existentes. El catálogo estático contiene 21 unidades, 11 de ellas de A1.1. Los criterios de publicación y la revisión independiente se mantienen.
 - **Pendiente.** Completar los bancos del segundo lote y revisarlos antes de abrir los lotes tercero y cuarto. La evaluación acumulativa de A1.1 sigue pendiente.
+
+## Alpha 0.6 · producción modular
+
+- El catálogo se separó por idioma y subnivel. El refactor aislado produjo el mismo JSON de catálogo que el commit anterior. Los 21 registros, los IDs y las revisiones se conservaron.
+- Las primeras cinco unidades ganaron diez reactivos independientes de comprensión con estímulos originales propios. Posesivos adjetivales, posesivo con apóstrofo, Present Simple y frecuencia alcanzaron 20 prácticas y 10 reactivos independientes cada una. Servicios del barrio recibió una tarea oral separada. Sus bancos siguen por ampliar.
+- El catálogo cuenta 11 plazas A1.1 vinculadas, 184 prácticas y 105 reactivos independientes. El grafo mantiene 344 nodos y 139 sin vínculo curricular. El informe automatizado permite verificar los conteos en JSON y Markdown.
+- El piloto de léxico contiene dos entradas, tarjetas bidireccionales y recuperación activa en el repaso de la unidad. La velocidad de escucha es ajustable. Consultar la transcripción sigue excluyendo la evidencia de escucha.
+- Las 21 unidades continúan en Review. Siguen pendientes las plazas restantes, la evaluación acumulativa, la ampliación de actividades de pronunciación e interacción y la revisión académica independiente.
+
+Verificación local de este bloque. Pasaron las 24 pruebas de Node y el recorrido de Brave. Se comprobaron también la recepción de la tarea oral de Servicios del barrio, la protección del audio, la separación de estímulos y el selector de velocidad. La generación local de ambos formatos del informe terminó sin incidencias estructurales.

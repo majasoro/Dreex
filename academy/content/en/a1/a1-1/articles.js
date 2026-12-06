@@ -1,6 +1,6 @@
 // unidad original de dreex.
 (() => {
-  const { introductory, expand } = pedagogyAuthoring;
+  const { introductory, expand, choice, addAssessmentContext } = pedagogyAuthoring;
   const unit = introductory({
       slug:'classroom-objects', target:'articles', title:'Objetos del aula',
       objective:'Pide tres objetos singulares con a o an y distingue un objeto ya identificado.',
@@ -65,5 +65,38 @@ Reescribe “I need an scissors” con “pair” para pedir unas tijeras.~I nee
       'Corrige solo el artículo de “an yellow folder”.~a~Yellow arranca con el sonido consonántico /j/.',
       'Si se menciona “the only marker”, ¿ya está identificado? Responde sí o no.~sí/si~Only permite identificar cuál es el marcador.'
   ]);
+  addAssessmentContext(unit,
+    "Print room: Take an A4 envelope and a green label. The envelope goes to the main office. Keep the label for your next visit.",
+    "Pick up an extra ruler and a dry cloth. Please leave the cloth on the top shelf after class.",
+    [choice("reading", "¿Qué objeto se guarda para la próxima visita a la sala de impresión?", ["El sobre", "La etiqueta", "La carpeta"], 1, "Keep the label for your next visit pide guardar la etiqueta."),
+      choice("listening", "¿Dónde se deja el paño después de clase?", ["En el estante superior", "En la oficina principal", "En una caja"], 0, "The cloth retoma el paño mencionado y on the top shelf indica dónde dejarlo.")]);
+  unit.lexicon = [
+    { id: 'classroom-eraser', kind: 'word', expression: 'eraser', meaning: 'goma para borrar el lápiz',
+      category: 'countable noun', ipa: '/ɪˈreɪsər/', example: 'There is an eraser next to the pencil.',
+      pronunciation: 'Modelo estadounidense. La segunda sílaba lleva el acento.',
+      level: 'A1.1', regional: ['rubber (inglés británico)'], family: ['erase'],
+      combinations: ['an eraser', 'a pencil eraser'], register: 'neutral', references: ['oxfordEraser'],
+      units: [unit.id] },
+    { id: 'classroom-ruler', kind: 'word', expression: 'ruler', meaning: 'regla para medir o trazar líneas',
+      category: 'countable noun', ipa: '/ˈruːlər/', example: 'Use a ruler to draw a straight line.',
+      pronunciation: 'Modelo estadounidense. Mantén la vocal larga en la primera sílaba.',
+      level: 'A2.1', regional: [], family: [], combinations: ['a wooden ruler', 'use a ruler'],
+      register: 'neutral', references: ['oxfordRuler'], units: [unit.id] }
+  ];
+  unit.banks.diagnostic.push({
+    ...choice('choice', 'Antes de dibujar, ¿qué objeto sirve para medir diez centímetros?',
+      ['A ruler', 'An eraser', 'A folder'], 0, 'A ruler tiene una escala que sirve para medir.'),
+    id: 'classroom-ruler-recognition', dimension: 'Vocabulary'
+  });
+  unit.banks.review.push({ id: 'classroom-eraser-recall', type: 'translation', dimension: 'Vocabulary',
+    prompt: 'Recupera el nombre en inglés de la goma para borrar lápiz. Escribe el sustantivo sin artículo.',
+    variants: ['eraser', 'rubber', 'pencil eraser'],
+    feedback: { correct: 'Eraser y rubber pueden designar la goma de borrar.',
+      incorrect: 'Para la goma que borra lápiz usa eraser, o rubber en inglés británico.' } });
+  unit.banks.reviewAlternate.push({ id: 'classroom-ruler-recall', type: 'translation', dimension: 'Vocabulary',
+    prompt: 'Recupera el nombre del instrumento escolar recto que mide longitudes. Escribe el sustantivo inglés sin artículo.',
+    variants: ['ruler'],
+    feedback: { correct: 'Ruler es la regla de medir.',
+      incorrect: 'El instrumento con marcas de longitud se llama ruler. Rule suele significar regla o norma.' } });
   alphaContent.push(unit);
 })();

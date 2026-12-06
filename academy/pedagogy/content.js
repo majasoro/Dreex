@@ -7,7 +7,9 @@ const pedagogyLibrary = (() => {
     egp: 'https://englishprofile.org/',
     evp: 'https://englishprofile.org/?menu=evp-online',
     oxford: 'https://www.oxfordlearnersdictionaries.com/about/wordlists/oxford3000-5000',
-    british: 'https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2'
+    british: 'https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2',
+    oxfordEraser: 'https://www.oxfordlearnersdictionaries.com/us/definition/american_english/eraser',
+    oxfordRuler: 'https://www.oxfordlearnersdictionaries.com/us/definition/english/ruler'
   };
   const options = values => values.map((label, index) => ({ id: String(index), label }));
   const feedback = (correct, incorrect) => ({ correct, incorrect });
@@ -364,7 +366,13 @@ const pedagogyLibrary = (() => {
   townServices.banks.productionWriting = [production('present-service-directory', 'writing',
     'Escribe una ficha para un visitante. Indica qué hay cerca de la entrada, qué falta y pregunta si hay otro servicio en la planta de arriba.',
     ['Menciona un servicio y ubícalo.', 'Describe una ausencia con la concordancia adecuada.', 'Formula una pregunta completa que el visitante pueda responder.'])];
-  townServices.minutes = { ...townServices.minutes, productionWriting: 10 };
+  townServices.banks.productionSpeaking = [{
+    ...production('present-service-voice', 'speaking',
+      'Graba un aviso para una visitante que busca una farmacia y un baño. Informa qué hay, qué falta y dónde puede comprobar la información.',
+      ['Distingue claramente los dos servicios.', 'Usa una afirmación y una negativa con there is o there are.', 'Pronuncia los lugares de forma comprensible.']),
+    dimension: 'Speaking'
+  }];
+  townServices.minutes = { ...townServices.minutes, productionWriting: 10, productionSpeaking: 10 };
 
   const skills = ['linguistic', 'linguistic', 'reception', 'interaction', 'mediation', 'interaction', 'interaction', 'writing', 'mediation', 'interaction'];
   const graph = units.map((unit, index) => ({
@@ -401,7 +409,7 @@ const pedagogyLibrary = (() => {
   for (const unit of units) {
     for (const [bank, items] of Object.entries(unit.banks)) {
       for (const item of items) {
-        if (!['production', 'productionWriting'].includes(bank)) item.error = unit.knowledgeId + '.usage';
+        if (!['production', 'productionWriting', 'productionSpeaking'].includes(bank)) item.error = unit.knowledgeId + '.usage';
         if (bank === 'production' && item.type === 'conversation') item.dimension = 'Interaction';
       }
     }

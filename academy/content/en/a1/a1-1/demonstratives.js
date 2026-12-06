@@ -1,6 +1,6 @@
 // unidad original de dreex.
 (() => {
-  const { introductory, expand } = pedagogyAuthoring;
+  const { introductory, expand, choice, addAssessmentContext } = pedagogyAuthoring;
   const unit = introductory({
       slug:'pointing-to-objects', target:'demonstratives', title:'Esta carpeta, esos libros',
       objective:'Identifica objetos cercanos y lejanos y selecciona demostrativos según su número.',
@@ -65,5 +65,10 @@ Corrige “Those signs over there is in English”. Escribe la frase completa.~T
       'En “this red folders”, corrige el demostrativo para carpetas que están en tu mano.~these~These concuerda con folders y mantiene cercanía.',
       'Señala tres sillas junto a ti sin repetir chairs: “___ are free”.~These~These puede funcionar solo y marca plural cercano.'
   ]);
+  addAssessmentContext(unit,
+    "At the help desk: These keys in my hand are for Room A. That key by the window is for Room B. Those passes on the far wall are for visitors.",
+    "Use this chair beside me. Leave those chairs near the far door for the evening group.",
+    [choice("reading", "Según el aviso de recepción, ¿qué abre la sala B?", ["La llave junto a la ventana", "Las llaves en la mano", "Los pases de la pared"], 0, "That key by the window is for Room B identifica la llave correcta."),
+      choice("listening", "¿Para quién se reservan las sillas de la puerta lejana?", ["Para el grupo de la tarde", "Para la persona junto al hablante", "Para el personal de recepción"], 0, "Those chairs señala las sillas lejanas, que son para el grupo de la tarde.")]);
   alphaContent.push(unit);
 })();

@@ -1,6 +1,6 @@
 // unidad original de dreex.
 (() => {
-  const { introductory } = pedagogyAuthoring;
+  const { introductory, choice, addAssessmentContext, section, addRows, varied } = pedagogyAuthoring;
   const frequency = introductory({
     slug: 'habit-frequency', target: 'adverbs-of-frequency', title: '¿Con qué frecuencia?',
     objective: 'Compara dos hábitos y ubica los adverbios de frecuencia con verbos léxicos y con be.',
@@ -34,5 +34,40 @@ retryTransfer|Redacta que el tren normalmente está lleno. Usa usually y “the 
 sufficiency|Coloca often en “We clean the hall”.~We often clean the hall~Often precede al verbo léxico.|Coloca never en “The office is busy on Mondays”.~The office is never busy on Mondays~Never sigue a be.`
   });
 
+  addAssessmentContext(frequency,
+    "Workshop log: Mel always brings a notebook. Ava sometimes brings a camera. Our guide is usually early, but Bert is never early.",
+    "At the library I often study with Rosa. We usually meet at five. I never go there on Wednesdays.",
+    [choice("reading", "¿Quién lleva cámara en ocasiones?", ["Mel", "Ava", "Bert"], 1, "Sometimes brings a camera describe el hábito ocasional de Ava."),
+      choice("listening", "¿Qué día evita siempre la persona que habla?", ["Los lunes", "Los martes", "Los miércoles"], 2, "I never go there on Wednesdays indica frecuencia cero ese día.")]);
+  frequency.chapters.push({ title: 'Expresa y compara hábitos', sections: [
+    section('Distingue frecuencia de horario', 'Every Friday especifica un periodo concreto y suele ir al final o al principio. Usually indica que algo ocurre habitualmente sin dar una fecha. When pregunta cuándo. How often pregunta con qué frecuencia. Si modificas un verbo con can, el adverbio suele ir después del modal.',
+      ['We meet every Friday.', 'When does the club meet?', 'How often do they meet?', 'I can usually get there early.',
+       'Our teacher is often at the library.', 'She never takes the bus.', 'I sometimes work on Sunday.', 'The office is always closed at noon.', 'Do you often work late?'],
+      [['Contexto', 'Orden usual', 'Ejemplo'], ['Verbo léxico', 'sujeto + frecuencia + verbo', 'We often meet.'],
+       ['Be', 'sujeto + be + frecuencia', 'We are often early.'], ['Modal', 'sujeto + modal + frecuencia + verbo', 'We can often help.']])
+  ] });
+  addRows(frequency, 'practice', `
+Una tienda abre todos los días. Completa “The shop is ___ open at ten” con “siempre”.~always~Always señala una frecuencia sin excepciones en este contexto.
+Un miembro dice que no trae nunca su bicicleta. Completa “I ___ bring my bike”.~never~Never evita usar una negación doble.
+Coloca usually en “The library is quiet”.~The library is usually quiet~El adverbio sigue al verbo be.
+Inserta often en “I take the early train”.~I often take the early train~Often se coloca antes de take.
+Escribe la pregunta sobre frecuencia con “how often”, “you” y “read at night”.~How often do you read at night~Do introduce la pregunta de frecuencia con you.
+Una actividad se realiza un lunes cualquiera de forma ocasional. Completa “We ___ meet on Mondays” con “a veces”.~sometimes~Sometimes expresa frecuencia ocasional.
+Coloca sometimes al inicio de “He starts at seven”.~Sometimes he starts at seven~Sometimes puede ocupar la primera posición.
+Reescribe “I am late” con never en su posición habitual.~I am never late~Después de be va el adverbio.
+Completa “I can ___ help” con “normalmente”.~usually~El adverbio se sitúa después de can.
+El instructor está siempre listo. Reescribe “The instructor is ready” con always.~The instructor is always ready~Always sigue a is.
+Coloca never con el verbo léxico “We carry cash”.~We never carry cash~Never precede a carry.
+Completa “I go there every ___” con Friday en singular.~Friday~Después de every se usa el nombre singular del día.
+¿Qué pregunta busca frecuencia: “When do you play?” o “How often do you play?” Escribe la apropiada.~How often do you play~How often pregunta por la frecuencia de la actividad.
+En el formulario, ordena “often / does / walk / Jo / How” como pregunta.~How often does Jo walk~How often va al inicio y el auxiliar precede al sujeto.`);
+  varied(frequency, 'order', 'Ordena la respuesta de alguien que normalmente puede asistir.',
+    ['attend', 'can', 'I', 'usually'], ['2','1','3','0'], 'Usually se sitúa entre can y el verbo attend.');
+  addRows(frequency, 'assessmentAlternate', `
+Redacta “Mi vecina nunca conduce a la oficina” con “my neighbour” y “drive to the office”.~My neighbour never drives to the office~Never precede a drives; el verbo mantiene su -s con neighbour.
+Inserta often en “The practice rooms are cold”.~The practice rooms are often cold~Often va después del verbo be.
+Expresa que una tienda abre los sábados. Usa “the shop”, “open” y “every Saturday”.~The shop opens every Saturday/Every Saturday the shop opens~Every Saturday da el periodo y opens concuerda con the shop.`);
+  frequency.minutes.practice = 20;
+  frequency.minutes.assessmentAlternate = 10;
   alphaContent.push(frequency);
 })();

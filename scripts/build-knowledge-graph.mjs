@@ -96,6 +96,8 @@ link('grammar.possessive-s', ['grammar.singular-and-plural-nouns'],
   'El número y la forma del poseedor determinan la posición del apóstrofo.');
 link('grammar.adverbs-of-frequency', ['grammar.present-simple'],
   'La comparación de hábitos requiere reconocer el verbo léxico en presente y su posición.');
+link('grammar.verb-to-be', ['grammar.subject-pronouns'],
+  'Identificar persona y número permite elegir am, is o are al completar una ficha.');
 const pastEndings = nodes.get('pronunciation.terminaciones-ed-t-d-d');
 pastEndings.descriptor = 'Distingue y produce tres terminaciones -ed en verbos regulares conocidos.';
 pastEndings.levelBasis = 'Introducción guiada en A1.2. Discriminación y producción independiente consolidadas en A2.';

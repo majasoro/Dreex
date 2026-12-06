@@ -78,6 +78,18 @@ const pedagogyValidation = (() => {
       ? [] : [unit.id + ': capítulos o tablas inválidos'];
   }
 
+  function validLexicon(unit, library) {
+    return Array.isArray(unit.lexicon) && unique(unit.lexicon.map(entry => entry.id)) &&
+      unit.lexicon.every(entry =>
+        id(entry.id) && ['word', 'phrasal', 'collocation', 'idiom', 'word-family'].includes(entry.kind) &&
+        ['expression', 'meaning', 'category', 'ipa', 'example', 'pronunciation', 'register'].every(field => text(entry[field])) &&
+        levels.test(entry.level) &&
+        ['regional', 'family', 'combinations'].every(field => Array.isArray(entry[field]) && entry[field].every(text)) &&
+        Array.isArray(entry.references) && entry.references.length > 0 && entry.references.every(key => url(library.sources?.[key])) &&
+        Array.isArray(entry.units) && entry.units.includes(unit.id) &&
+        entry.units.every(key => library.units.some(candidate => candidate.id === key)));
+  }
+
   function validate(library) {
     const errors = graphErrors(library.graph);
     if (!Array.isArray(library.graph) || !Array.isArray(library.units) || library.schemaVersion !== 1 ||
@@ -88,13 +100,26 @@ const pedagogyValidation = (() => {
     for (const unit of library.units) {
       const node = library.graph.find(entry => entry.id === unit.knowledgeId);
       errors.push(...chapterErrors(unit));
+      if (unit.lexicon !== undefined && !validLexicon(unit, library)) errors.push(unit.id + ': léxico inválido');
       if (unit.stimuli && (typeof unit.stimuli !== 'object' || !Object.entries(unit.stimuli).every(([phase, sample]) =>
         pedagogyEngine.banks.includes(phase) && text(sample?.reading) && text(sample?.listening) &&
         ['synthetic', 'recorded'].includes(sample?.audioKind)))) errors.push(unit.id + ': estímulo o tipo de audio inválido');
+      for (const skill of ['reading', 'listening']) {
+        const practice = unit.stimuli?.practice?.[skill] ?? unit[skill];
+        for (const phase of ['assessment', 'assessmentAlternate']) {
+          const assessment = unit.stimuli?.[phase]?.[skill];
+          const shared = text(practice) && (!text(assessment) ||
+            pedagogyExercises.normalize(practice) === pedagogyExercises.normalize(assessment));
+          if (unit.chapters && unit.banks?.practice?.some(item => item.type === skill) &&
+              unit.banks?.[phase]?.some(item => item.type === skill) && shared) {
+            errors.push(unit.id + ': estímulo compartido entre práctica y ' + phase + ' (' + skill + ')');
+          }
+        }
+      }
       if (unit.chapters && (!Number.isInteger(unit.evidenceMinimum) || unit.evidenceMinimum < 2 ||
           !['assessment', 'assessmentAlternate', 'transfer', 'transferAlternate', 'retryAssessment', 'retryTransfer', 'review', 'reviewAlternate']
             .every(phase => unit.banks?.[phase]?.length >= unit.evidenceMinimum) ||
-          !unit.banks?.production?.some(item => item.type === 'speaking') ||
+          ![...(unit.banks?.production ?? []), ...(unit.banks?.productionSpeaking ?? [])].some(item => item.type === 'speaking') ||
           !unit.banks?.productionWriting?.some(item => item.type === 'writing'))) errors.push(unit.id + ': evidencia de referencia insuficiente');
       const required = ['title', 'objective', 'theory', 'structure', 'example', 'commonError', 'vocabulary', 'pronunciation', 'reading', 'listening', 'license'];
       if (!id(unit.id) || !node || node.level !== unit.level || node.difficulty !== unit.difficulty || node.language !== library.language ||
@@ -108,15 +133,17 @@ const pedagogyValidation = (() => {
       }
       for (const bank of pedagogyEngine.banks) {
         const items = unit.banks?.[bank];
+        if (bank === 'productionSpeaking' && !items) continue;
+        const openBank = pedagogyEngine.productionPhases.includes(bank);
         if (bank === 'productionWriting' && !items && !unit.chapters) continue;
         if (bank === 'sufficiency' && !items && !library.graph.some(entry => entry.prerequisites.includes(unit.knowledgeId))) continue;
-        if (!Array.isArray(items) || !items.length || (!['production', 'productionWriting'].includes(bank) && !(unit.minutes?.[bank] > 0))) {
+        if (!Array.isArray(items) || !items.length || (!openBank && !(unit.minutes?.[bank] > 0))) {
           errors.push(unit.id + ': banco incompleto ' + bank);
           continue;
         }
         for (const item of items) {
-          if (!exerciseValid(item) || ['production', 'productionWriting'].includes(bank) !== pedagogyExercises.openTypes.has(item.type) ||
-              (!['production', 'productionWriting'].includes(bank) && !node?.misconceptions?.some(error => error.id === item.error)) ||
+          if (!exerciseValid(item) || openBank !== pedagogyExercises.openTypes.has(item.type) ||
+              (!openBank && !node?.misconceptions?.some(error => error.id === item.error)) ||
               (item.hint && !['practice', 'repair'].includes(bank))) errors.push(unit.id + ': ejercicio inválido ' + item.id);
           const prompt = text(item.prompt) ? pedagogyExercises.normalize(item.prompt) : '';
           if (allItemIds.has(item.id) || allPrompts.has(prompt)) errors.push(unit.id + ': ejercicio repetido ' + item.id);

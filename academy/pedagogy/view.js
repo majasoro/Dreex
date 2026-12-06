@@ -4,7 +4,7 @@ const pedagogyView = (() => {
     diagnostic: 'Diagnóstico', intro: 'Teoría', practice: 'Práctica guiada',
     assessment: 'Evaluación independiente', assessmentAlternate: 'Evaluación alternativa',
     transfer: 'Aplicación en contexto', transferAlternate: 'Aplicación en otro contexto', review: 'Repaso de retención', reviewAlternate: 'Repaso de retención · variante',
-    production: 'Tarea comunicativa', productionWriting: 'Tarea escrita', repair: 'Práctica correctiva', retryAssessment: 'Nueva evaluación', reassessment: 'Reevaluar evidencia',
+    production: 'Tarea comunicativa', productionWriting: 'Tarea escrita', productionSpeaking: 'Tarea oral', repair: 'Práctica correctiva', retryAssessment: 'Nueva evaluación', reassessment: 'Reevaluar evidencia',
     retryTransfer: 'Nueva aplicación', sufficiency: 'Prueba de suficiencia'
   };
   const states = ['Sin evaluar', 'Introducido', 'Reconocido', 'Practicado', 'Independiente', 'Aplicado', 'Retenido'];
@@ -96,6 +96,8 @@ const pedagogyView = (() => {
       ${listening ? `<div class="lesson">${stimulus.audio && /^\/api\/learning\/catalog\/audio\/[0-9a-f]{32}$/.test(stimulus.audio) && stimulus.audioKind === 'recorded'
         ? `<audio id="pilotRecording" controls preload="none" src="${escape(stimulus.audio)}" aria-label="Grabación de la actividad"></audio>`
         : `<button class="btn secondary" type="button" data-learning-audio="${unit.id}">Escuchar audio sintético</button>`}
+        <label for="pilotAudioRate">Velocidad de reproducción</label>
+        <select id="pilotAudioRate"><option value="0.75">Lenta</option><option value="0.9" ${stimulus.audioKind !== 'recorded' ? 'selected' : ''}>Moderada</option><option value="1" ${stimulus.audioKind === 'recorded' ? 'selected' : ''}>Normal</option></select>
         <p id="pilotAudioStatus" role="status"></p><details id="pilotTranscript"><summary>Consultar transcripción</summary><p lang="en">${escape(stimulus.listening)}</p></details></div>` : ''}
       <form class="academy-form" data-pedagogy-phase="${phase}" data-pedagogy-unit="${unit.id}" data-pedagogy-form="${items.map(item => item.id).join(',')}">
         ${items.map(item => exercise(item, escape)).join('')}
@@ -175,7 +177,7 @@ const pedagogyView = (() => {
         ${available('diagnostic', 'Empezar diagnóstico')}
         ${info.latest('intro') ? button(current, 'intro', 'Volver a la teoría') : available('intro', 'Abrir teoría')}
         ${available('practice')}${available('assessment')}${available('assessmentAlternate')}
-        ${available('transfer')}${available('transferAlternate')}${available('review')}${available('reviewAlternate')}${available('production')}${available('productionWriting')}
+        ${available('transfer')}${available('transferAlternate')}${available('review')}${available('reviewAlternate')}${available('production')}${available('productionWriting')}${available('productionSpeaking')}
         ${available('repair')}${available('retryAssessment')}${available('retryTransfer')}${available('reassessment')}${available('sufficiency')}
       </div>
     </section>
@@ -184,6 +186,12 @@ const pedagogyView = (() => {
       <p class="lesson-example" lang="en">${escape(current.example)}</p>
       <p><b>Error frecuente</b> ${escape(current.commonError)}</p>
       <p><b>Vocabulario</b> <span lang="en">${escape(current.vocabulary)}</span></p>
+      ${current.lexicon?.length ? `<details><summary>Tarjetas de vocabulario</summary>
+        <ul>${current.lexicon.map(entry => `<li>
+          <details><summary lang="en">${escape(entry.expression)}</summary><p>${escape(entry.meaning)}</p></details>
+          <details><summary>${escape(entry.meaning)}</summary><p lang="en">${escape(entry.expression)} · ${escape(entry.ipa)}</p>
+          <p lang="en">${escape(entry.example)}</p></details>
+        </li>`).join('')}</ul></details>` : ''}
       <p><b>Pronunciación</b> ${escape(current.pronunciation)}</p>
       ${current.mediation ? `<p><b>Mediación</b> ${escape(current.mediation)}</p>` : ''}
       ${current.chapters ? `<details><summary>Lectura original</summary><blockquote lang="en">${escape(current.reading)}</blockquote></details>

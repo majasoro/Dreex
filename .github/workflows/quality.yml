@@ -34,8 +34,13 @@ jobs:
           DREEX_NODE_OUTCOME: ${{ steps.node_checks.outcome }}
           DREEX_BROWSER_OUTCOME: ${{ steps.browser_checks.outcome }}
         run: |
+          set +e
           mkdir -p reports
           node scripts/academic-report.mjs reports > reports/academic-production.json
+          json_status=$?
+          node scripts/academic-report.mjs reports --markdown > reports/academic-production.md
+          markdown_status=$?
+          test "$json_status" -eq 0 && test "$markdown_status" -eq 0
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

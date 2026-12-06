@@ -67,3 +67,7 @@ Para habilitar un revisor, la persona designada debe tener una cuenta de estudia
 3. Usa el flujo normal para crear una cuenta de estudiante. Si el almacén privado de ese entorno es nuevo, crea su primer administrador con la herramienta de administración descrita arriba. Las cuentas del servidor local y el almacenamiento del navegador no se trasladan automáticamente a otro origen.
 
 En localhost, ejecuta el mismo comando y abre `http://localhost:8000`. Para verificar usa `node --test` y `node qa/browser.mjs`. La suite simula el proxy de Codespaces en localhost; el despliegue real en GitHub sigue pendiente de una prueba en un Codespace.
+
+## Producción académica
+
+Consulta la [arquitectura del catálogo](docs/ARCHITECTURE.md), la [cobertura](docs/ACADEMIC_COVERAGE.md) y el [backlog](docs/PRODUCTION_BACKLOG.md). Genera el informe local con `node scripts/academic-report.mjs`. Para Markdown, ejecuta `node scripts/academic-report.mjs reports --markdown`.

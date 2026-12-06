@@ -459,7 +459,7 @@
   }
 
   // usa una voz inglesa instalada en el dispositivo para el ejercicio de escucha.
-  function playListeningLesson(transcript = studyLessons.listening.transcript, statusId = 'lessonAudioStatus', onComplete) {
+  function playListeningLesson(transcript = studyLessons.listening.transcript, statusId = 'lessonAudioStatus', onComplete, rate = 0.9) {
     const status = getElement(statusId);
     const speech = window.speechSynthesis;
     const voice = speech?.getVoices().find(item => item.localService && /^en\b/i.test(item.lang));
@@ -471,7 +471,7 @@
     const announcement = new window.SpeechSynthesisUtterance(transcript);
     announcement.voice = voice;
     announcement.lang = voice.lang;
-    announcement.rate = 0.9;
+    announcement.rate = rate;
     announcement.onstart = () => { status.textContent = 'Reproduciendo el anuncio…'; };
     announcement.onend = () => { status.textContent = 'Terminó el anuncio.'; onComplete?.(); };
     announcement.onerror = event => {
@@ -1025,7 +1025,7 @@
       const unit = pedagogyLibrary.units.find(item => item.id === d.learningAudio && item.id === currentLearningUnit);
       if (unit) playListeningLesson(unit.stimuli?.[currentLearningPhase]?.listening ?? unit.listening, 'pilotAudioStatus', () => {
         if (learningAudio !== 'transcript') learningAudio = 'heard';
-      });
+      }, Number(getElement('pilotAudioRate')?.value) || 0.9);
     } else if (d.go) {
       if (d.go === 'learning') {
         openLearningUnit('');
@@ -1108,6 +1108,11 @@
 
   // guarda las casillas y aplica el filtro de avance.
   function handleChange(e) {
+    if (e.target.id === 'pilotAudioRate') {
+      const recorded = getElement('pilotRecording');
+      if (recorded) recorded.playbackRate = Number(e.target.value);
+      return;
+    }
     const t = e.target,
       d = t.dataset;
     if (d.check !== undefined && account) {

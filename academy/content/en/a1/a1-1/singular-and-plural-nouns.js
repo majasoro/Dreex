@@ -1,6 +1,6 @@
 // unidad original de dreex.
 (() => {
-  const { introductory, expand } = pedagogyAuthoring;
+  const { introductory, expand, choice, addAssessmentContext } = pedagogyAuthoring;
   const unit = introductory({
       slug:'workshop-inventory', target:'singular-and-plural-nouns', title:'Inventario del taller',
       objective:'Distingue uno de varios objetos y escribe cantidades con plurales adecuados.',
@@ -64,5 +64,10 @@ Entrega una lista con “tres bolsas de material”. Escribe “three” seguido
       'Corrige solo “shelf” en “four shelf” para el almacén.~shelves~Shelf cambia f por v y añade -es.',
       'Escribe el singular de boxes para un registro de una unidad.~box~El singular no incluye el sufijo plural -es.'
   ]);
+  addAssessmentContext(unit,
+    "Painting table: one brush and three trays. Repair bench: two boxes and five brushes. Cupboard: one battery and two notebooks.",
+    "For the morning group, put two brushes and one tray on the table. Leave the three empty boxes at the door.",
+    [choice("reading", "¿Qué cantidad de brochas indica el inventario para la mesa de reparación?", ["Una", "Tres", "Cinco"], 2, "Repair bench incluye five brushes."),
+      choice("listening", "En la preparación del grupo de la mañana, ¿qué se deja junto a la puerta?", ["Tres cajas", "Dos brochas", "Una bandeja"], 0, "Leave the three empty boxes at the door especifica el objeto y la ubicación.")]);
   alphaContent.push(unit);
 })();

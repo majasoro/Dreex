@@ -38,3 +38,5 @@ Los vínculos nuevos se justifican por el contenido. Mi familia usa vocabulario 
 La evaluación acumulativa queda pendiente. Su diseño deberá combinar comprensión de avisos y mensajes breves, verificación de datos, un intercambio oral y una nota escrita con rúbricas separadas. La producción se abrirá cuando estén revisadas las veinte unidades y haya consignas independientes de los bancos de las lecciones.
 
 Genera la auditoría con `node scripts/academic-report.mjs`. GitHub Actions adjunta `academic-production.json` con los resultados de la ejecución. El informe se limita al catálogo en Git. Los cambios editoriales guardados en instancias locales de Studio se consultan en cada instancia.
+
+La [auditoría de cobertura](ACADEMIC_COVERAGE.md) documenta cómo obtener los conteos a partir de los módulos. Las primeras cinco unidades usan muestras de comprensión originales separadas entre práctica y evaluación.

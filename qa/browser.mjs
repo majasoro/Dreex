@@ -235,6 +235,14 @@ try {
   await click('[data-learning-phase="practice"]');
   assert.equal(await evaluate('document.querySelector("[data-pedagogy-phase=practice]").dataset.pedagogyForm.split(",").length'), 20);
   assert.equal(await evaluate('document.querySelector("[data-learning-audio]").textContent'), 'Escuchar audio sintético');
+  await exists('#pilotAudioRate');
+  assert.equal(await evaluate('document.querySelector("#pilotAudioRate").value'), '0.9');
+  await evaluate(`(() => {
+    const select = document.querySelector('#pilotAudioRate');
+    select.value = '0.75';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  assert.equal(await evaluate('document.querySelector("#pilotAudioRate").value'), '0.75');
   await openUnit('en-a11-family-possessive-adjectives');
   assert.equal(await evaluate('document.querySelector("#app").textContent.includes("Mi familia")'), true);
   console.log('Navegador real: práctica ampliada de pronombres y acceso a la unidad de posesivos.');

@@ -49,7 +49,7 @@ export function reviewStore(directory = dataDirectory, published = () => []) {
   function submit(user, payload) {
     const unit = [...catalog.units, ...published()].find(entry => entry.id === payload.unit && entry.revision === payload.revision &&
       ['Review', 'Validated', 'Published'].includes(entry.editorial));
-    const item = unit && [...unit.banks.production, ...(unit.banks.productionWriting ?? [])].find(entry => entry.id === payload.item);
+    const item = unit && [...unit.banks.production, ...(unit.banks.productionWriting ?? []), ...(unit.banks.productionSpeaking ?? [])].find(entry => entry.id === payload.item);
     if (!item) throw error(400, 'La tarea o revisión no está disponible.');
     const audio = item.type === 'speaking' ? audioValue(payload.audio) : null;
     if (item.type === 'speaking' ? !audio : !isText(payload.answer, 5000)) {
